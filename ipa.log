@@ -2,16 +2,6 @@
 Xcode 16.4
 Build version 16F6
 == kotlin framework
-
-Welcome to Gradle 8.10.2!
-
-Here are the highlights of this release:
- - Support for Java 23
- - Faster configuration cache
- - Better configuration cache reports
-
-For more details see https://docs.gradle.org/8.10.2/release-notes.html
-
 Starting a Gradle Daemon (subsequent builds will be faster)
 > Task :shared:checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :shared:compileKotlinIosArm64
@@ -22,9 +12,10 @@ Done.
 Extracting dependency: /Users/runner/.konan/dependencies/cache/libffi-3.3-1-macos-arm64.tar.gz into /Users/runner/.konan/dependencies
 
 > Task :shared:linkReleaseFrameworkIosArm64
-gradle/actions: Writing build results to /Users/runner/work/_temp/.gradle-actions/build-results/__run-1796592934935.json
+w: Cannot infer a bundle ID from packages of source files and exported dependencies, use the bundle name instead: OsuCore. Please specify the bundle ID explicitly using the -Xbinary=bundleId=<id> compiler flag.
+gradle/actions: Writing build results to /Users/runner/work/_temp/.gradle-actions/build-results/__run-1796593425521.json
 
-BUILD SUCCESSFUL in 2m 48s
+BUILD SUCCESSFUL in 1m 40s
 2 actionable tasks: 2 executed
 == xcodegen
 [32m==>[0m [1mDownloading bottle manifests[0m
@@ -73,12 +64,8 @@ ExecuteExternalTool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/X
 
 ExecuteExternalTool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
 
-Build description signature: fa69857367917a3bd5f06667a39df5a7
-Build description path: /Users/runner/work/port-test/port-test/build/Build/Intermediates.noindex/XCBuildData/fa69857367917a3bd5f06667a39df5a7.xcbuilddata
-ClangStatCache /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk /Users/runner/work/port-test/port-test/build/SDKStatCaches.noindex/iphoneos18.5-22F76-a529daf784b3616c7c04a36aeb7f5c05.sdkstatcache
-    cd /Users/runner/work/port-test/port-test/OsuDroidIOS.xcodeproj
-    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk -o /Users/runner/work/port-test/port-test/build/SDKStatCaches.noindex/iphoneos18.5-22F76-a529daf784b3616c7c04a36aeb7f5c05.sdkstatcache
-
+Build description signature: 9e9eddd81d40a1da9aba2d62d39be24c
+Build description path: /Users/runner/work/port-test/port-test/build/Build/Intermediates.noindex/XCBuildData/9e9eddd81d40a1da9aba2d62d39be24c.xcbuilddata
 CreateBuildDirectory /Users/runner/work/port-test/port-test/build/Build/Products
     cd /Users/runner/work/port-test/port-test/OsuDroidIOS.xcodeproj
     builtin-create-build-directory /Users/runner/work/port-test/port-test/build/Build/Products
@@ -87,25 +74,29 @@ CreateBuildDirectory /Users/runner/work/port-test/port-test/build/Build/Intermed
     cd /Users/runner/work/port-test/port-test/OsuDroidIOS.xcodeproj
     builtin-create-build-directory /Users/runner/work/port-test/port-test/build/Build/Intermediates.noindex
 
-CreateBuildDirectory /Users/runner/work/port-test/port-test/build/Build/Products/Release-iphoneos
+ClangStatCache /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk /Users/runner/work/port-test/port-test/build/SDKStatCaches.noindex/iphoneos18.5-22F76-a529daf784b3616c7c04a36aeb7f5c05.sdkstatcache
     cd /Users/runner/work/port-test/port-test/OsuDroidIOS.xcodeproj
-    builtin-create-build-directory /Users/runner/work/port-test/port-test/build/Build/Products/Release-iphoneos
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk -o /Users/runner/work/port-test/port-test/build/SDKStatCaches.noindex/iphoneos18.5-22F76-a529daf784b3616c7c04a36aeb7f5c05.sdkstatcache
 
 WriteAuxiliaryFile /Users/runner/work/port-test/port-test/build/Build/Intermediates.noindex/OsuDroidIOS.build/Release-iphoneos/OsuDroidIOS-6971d15e46376f0cf2ec8e7cb410331b-VFS-iphoneos/all-product-headers.yaml
     cd /Users/runner/work/port-test/port-test/OsuDroidIOS.xcodeproj
     write-file /Users/runner/work/port-test/port-test/build/Build/Intermediates.noindex/OsuDroidIOS.build/Release-iphoneos/OsuDroidIOS-6971d15e46376f0cf2ec8e7cb410331b-VFS-iphoneos/all-product-headers.yaml
 
+CreateBuildDirectory /Users/runner/work/port-test/port-test/build/Build/Products/Release-iphoneos
+    cd /Users/runner/work/port-test/port-test/OsuDroidIOS.xcodeproj
+    builtin-create-build-directory /Users/runner/work/port-test/port-test/build/Build/Products/Release-iphoneos
+
 CreateBuildDirectory /Users/runner/work/port-test/port-test/build/Build/Intermediates.noindex/EagerLinkingTBDs/Release-iphoneos
     cd /Users/runner/work/port-test/port-test/OsuDroidIOS.xcodeproj
     builtin-create-build-directory /Users/runner/work/port-test/port-test/build/Build/Intermediates.noindex/EagerLinkingTBDs/Release-iphoneos
 
-WriteAuxiliaryFile /Users/runner/work/port-test/port-test/build/Build/Intermediates.noindex/OsuDroidIOS.build/Release-iphoneos/OsuDroidIOS.build/OsuDroidIOS.DependencyStaticMetadataFileList (in target 'OsuDroidIOS' from project 'OsuDroidIOS')
-    cd /Users/runner/work/port-test/port-test
-    write-file /Users/runner/work/port-test/port-test/build/Build/Intermediates.noindex/OsuDroidIOS.build/Release-iphoneos/OsuDroidIOS.build/OsuDroidIOS.DependencyStaticMetadataFileList
-
 WriteAuxiliaryFile /Users/runner/work/port-test/port-test/build/Build/Intermediates.noindex/OsuDroidIOS.build/Release-iphoneos/OsuDroidIOS.build/OsuDroidIOS.hmap (in target 'OsuDroidIOS' from project 'OsuDroidIOS')
     cd /Users/runner/work/port-test/port-test
     write-file /Users/runner/work/port-test/port-test/build/Build/Intermediates.noindex/OsuDroidIOS.build/Release-iphoneos/OsuDroidIOS.build/OsuDroidIOS.hmap
+
+WriteAuxiliaryFile /Users/runner/work/port-test/port-test/build/Build/Intermediates.noindex/OsuDroidIOS.build/Release-iphoneos/OsuDroidIOS.build/OsuDroidIOS.DependencyStaticMetadataFileList (in target 'OsuDroidIOS' from project 'OsuDroidIOS')
+    cd /Users/runner/work/port-test/port-test
+    write-file /Users/runner/work/port-test/port-test/build/Build/Intermediates.noindex/OsuDroidIOS.build/Release-iphoneos/OsuDroidIOS.build/OsuDroidIOS.DependencyStaticMetadataFileList
 
 WriteAuxiliaryFile /Users/runner/work/port-test/port-test/build/Build/Intermediates.noindex/OsuDroidIOS.build/Release-iphoneos/OsuDroidIOS.build/OsuDroidIOS.DependencyMetadataFileList (in target 'OsuDroidIOS' from project 'OsuDroidIOS')
     cd /Users/runner/work/port-test/port-test
@@ -211,8 +202,8 @@ Ignoring --strip-bitcode because --sign was not passed
 ExtractAppIntentsMetadata (in target 'OsuDroidIOS' from project 'OsuDroidIOS')
     cd /Users/runner/work/port-test/port-test
     /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name OsuDroidIOS --sdk-root /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk --xcode-version 16F6 --platform-family iOS --deployment-target 16.6 --bundle-identifier com.example.osudroid.ios --output /Users/runner/work/port-test/port-test/build/Build/Products/Release-iphoneos/OsuDroidIOS.app --target-triple arm64-apple-ios16.6 --binary-file /Users/runner/work/port-test/port-test/build/Build/Products/Release-iphoneos/OsuDroidIOS.app/OsuDroidIOS --dependency-file /Users/runner/work/port-test/port-test/build/Build/Intermediates.noindex/OsuDroidIOS.build/Release-iphoneos/OsuDroidIOS.build/Objects-normal/arm64/OsuDroidIOS_dependency_info.dat --stringsdata-file /Users/runner/work/port-test/port-test/build/Build/Intermediates.noindex/OsuDroidIOS.build/Release-iphoneos/OsuDroidIOS.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/port-test/port-test/build/Build/Intermediates.noindex/OsuDroidIOS.build/Release-iphoneos/OsuDroidIOS.build/Objects-normal/arm64/OsuDroidIOS.SwiftFileList --metadata-file-list /Users/runner/work/port-test/port-test/build/Build/Intermediates.noindex/OsuDroidIOS.build/Release-iphoneos/OsuDroidIOS.build/OsuDroidIOS.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/port-test/port-test/build/Build/Intermediates.noindex/OsuDroidIOS.build/Release-iphoneos/OsuDroidIOS.build/OsuDroidIOS.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/port-test/port-test/build/Build/Intermediates.noindex/OsuDroidIOS.build/Release-iphoneos/OsuDroidIOS.build/Objects-normal/arm64/OsuDroidIOS.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
-2026-12-06 21:38:57.250 appintentsmetadataprocessor[4056:15394] Starting appintentsmetadataprocessor export
-2026-12-06 21:38:57.257 appintentsmetadataprocessor[4056:15394] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+2026-12-06 21:45:52.162 appintentsmetadataprocessor[3999:15307] Starting appintentsmetadataprocessor export
+2026-12-06 21:45:52.167 appintentsmetadataprocessor[3999:15307] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
 
 GenerateDSYMFile /Users/runner/work/port-test/port-test/build/Build/Products/Release-iphoneos/OsuDroidIOS.app.dSYM /Users/runner/work/port-test/port-test/build/Build/Products/Release-iphoneos/OsuDroidIOS.app/OsuDroidIOS (in target 'OsuDroidIOS' from project 'OsuDroidIOS')
     cd /Users/runner/work/port-test/port-test
@@ -221,8 +212,8 @@ GenerateDSYMFile /Users/runner/work/port-test/port-test/build/Build/Products/Rel
 AppIntentsSSUTraining (in target 'OsuDroidIOS' from project 'OsuDroidIOS')
     cd /Users/runner/work/port-test/port-test
     /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/work/port-test/port-test/build/Build/Products/Release-iphoneos/OsuDroidIOS.app/Info.plist --temp-dir-path /Users/runner/work/port-test/port-test/build/Build/Intermediates.noindex/OsuDroidIOS.build/Release-iphoneos/OsuDroidIOS.build/ssu --bundle-id com.example.osudroid.ios --product-path /Users/runner/work/port-test/port-test/build/Build/Products/Release-iphoneos/OsuDroidIOS.app --extracted-metadata-path /Users/runner/work/port-test/port-test/build/Build/Products/Release-iphoneos/OsuDroidIOS.app/Metadata.appintents --metadata-file-list /Users/runner/work/port-test/port-test/build/Build/Intermediates.noindex/OsuDroidIOS.build/Release-iphoneos/OsuDroidIOS.build/OsuDroidIOS.DependencyMetadataFileList --archive-ssu-assets
-2026-12-06 21:38:57.290 appintentsnltrainingprocessor[4061:15408] Parsing options for appintentsnltrainingprocessor
-2026-12-06 21:38:57.291 appintentsnltrainingprocessor[4061:15408] No AppShortcuts found - Skipping.
+2026-12-06 21:45:52.205 appintentsnltrainingprocessor[4004:15322] Parsing options for appintentsnltrainingprocessor
+2026-12-06 21:45:52.206 appintentsnltrainingprocessor[4004:15322] No AppShortcuts found - Skipping.
 
 RegisterExecutionPolicyException /Users/runner/work/port-test/port-test/build/Build/Products/Release-iphoneos/OsuDroidIOS.app (in target 'OsuDroidIOS' from project 'OsuDroidIOS')
     cd /Users/runner/work/port-test/port-test
@@ -241,4 +232,4 @@ note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEV
 ** BUILD SUCCEEDED **
 
 == package
--rw-r--r--  1 runner  staff  208903 Dec  6 21:38 osudroid-unsigned.ipa
+-rw-r--r--  1 runner  staff  229558 Dec  6 21:45 osudroid-unsigned.ipa
