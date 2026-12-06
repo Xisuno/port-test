@@ -2,7 +2,7 @@ package com.osudroid.math
 
 import kotlin.jvm.JvmField
 import kotlin.jvm.JvmStatic
-import android.graphics.PointF
+import com.osudroid.compat.PointF
 import kotlin.math.hypot
 import kotlin.math.sqrt
 

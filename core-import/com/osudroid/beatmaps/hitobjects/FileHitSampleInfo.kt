@@ -1,7 +1,7 @@
 package com.osudroid.beatmaps.hitobjects
 
 import kotlin.jvm.JvmField
-import java.io.File
+import com.osudroid.compat.io.File
 
 /**
  * Represents a custom gameplay hit sample that can be loaded from files.

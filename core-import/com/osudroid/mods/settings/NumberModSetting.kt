@@ -1,5 +1,6 @@
 package com.osudroid.mods.settings
 
+import kotlin.jvm.JvmName
 import kotlin.math.round
 import kotlin.math.roundToInt
 import kotlin.math.roundToLong

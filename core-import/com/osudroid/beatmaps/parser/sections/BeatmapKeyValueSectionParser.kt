@@ -1,7 +1,5 @@
 package com.osudroid.beatmaps.parser.sections
 
-import android.text.TextUtils
-import java.util.*
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ensureActive
 
@@ -33,7 +31,7 @@ abstract class BeatmapKeyValueSectionParser : BeatmapSectionParser() {
                  Pair(
                      s[0].trim { it <= ' ' },
                      if (s.size > 1)
-                         TextUtils.join(":", Arrays.copyOfRange(s, 1, s.size)).trim { it <= ' ' }
+                         s.drop(1).joinToString(":").trim { it <= ' ' }
                      else ""
                  )
              }

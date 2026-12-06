@@ -1,5 +1,6 @@
 package com.osudroid.beatmaps.sections
 
+import kotlin.jvm.JvmName
 import kotlin.jvm.JvmField
 import kotlin.jvm.JvmStatic
 import kotlin.jvm.JvmOverloads

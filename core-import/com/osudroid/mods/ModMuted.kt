@@ -1,5 +1,6 @@
 package com.osudroid.mods
 
+import kotlin.jvm.JvmName
 import com.osudroid.mods.settings.*
 import kotlin.math.max
 import kotlin.reflect.KProperty

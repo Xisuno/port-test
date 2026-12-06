@@ -3,7 +3,8 @@ package com.osudroid.utils
 import kotlin.jvm.JvmOverloads
 import com.osudroid.math.Precision.almostEquals
 import com.osudroid.math.Vector2
-import java.util.*
+import com.osudroid.compat.pop
+import com.osudroid.compat.push
 import kotlin.math.*
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ensureActive
@@ -270,7 +271,7 @@ object PathApproximation {
 
         if (count > 1) {
             scope?.ensureActive()
-            System.arraycopy(subdivisionBuffer1, 1, subdivisionBuffer2, count, count - 1)
+            subdivisionBuffer1.copyInto(subdivisionBuffer2, destinationOffset = count, startIndex = 1, endIndex = 1 + (count - 1))
         }
 
         output.add(controlPoints[0]!!)

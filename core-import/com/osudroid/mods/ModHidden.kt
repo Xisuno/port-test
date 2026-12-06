@@ -1,5 +1,6 @@
 package com.osudroid.mods
 
+import kotlin.jvm.JvmName
 import com.osudroid.beatmaps.Beatmap
 import com.osudroid.beatmaps.hitobjects.HitObject
 import com.osudroid.beatmaps.hitobjects.Slider

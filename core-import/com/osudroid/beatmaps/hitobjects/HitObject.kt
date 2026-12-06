@@ -271,7 +271,7 @@ abstract class HitObject(
      * The scale of this [HitObject] in gameplay, in screen pixels.
      */
     val screenSpaceGameplayScale
-        get() = gameplayScale * Config.getRES_HEIGHT() / 480
+        get() = gameplayScale * Config.RES_HEIGHT / 480
 
     /**
      * The radius of this [HitObject] in gameplay, in screen pixels.
@@ -443,8 +443,8 @@ abstract class HitObject(
         val yScale = Constants.MAP_ACTUAL_HEIGHT / Constants.MAP_HEIGHT.toFloat()
 
         // Center the position on the screen.
-        val xOffset = (Config.getRES_WIDTH() - Constants.MAP_ACTUAL_WIDTH) / 2f
-        val yOffset = (Config.getRES_HEIGHT() - Constants.MAP_ACTUAL_HEIGHT) / 2f
+        val xOffset = (Config.RES_WIDTH - Constants.MAP_ACTUAL_WIDTH) / 2f
+        val yOffset = (Config.RES_HEIGHT - Constants.MAP_ACTUAL_HEIGHT) / 2f
 
         return Vector2(position.x * xScale + xOffset, position.y * yScale + yOffset)
     }

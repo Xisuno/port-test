@@ -2,15 +2,13 @@ package com.osudroid.beatmaps
 
 import kotlin.jvm.JvmStatic
 import kotlin.jvm.JvmOverloads
-import com.osudroid.data.BeatmapInfo
-import com.osudroid.data.BeatmapSetInfo
 import com.osudroid.beatmaps.parser.BeatmapParser
 import com.osudroid.GameMode
 import com.osudroid.utils.LRUCache
-import java.io.File
-import java.io.IOException
-import java.util.concurrent.locks.ReentrantLock
-import kotlin.concurrent.withLock
+import com.osudroid.compat.io.File
+import com.osudroid.compat.io.IOException
+import kotlinx.atomicfu.locks.reentrantLock
+import kotlinx.atomicfu.locks.withLock
 import kotlinx.coroutines.CoroutineScope
 import ru.nsu.ccfit.zuev.osu.helper.FileUtils
 
@@ -23,7 +21,7 @@ import ru.nsu.ccfit.zuev.osu.helper.FileUtils
 object BeatmapCache {
     private const val MAX_SIZE = 20
 
-    private val lock = ReentrantLock()
+    private val lock = reentrantLock()
     private val droidCache = LRUCache<String, CachedBeatmap>(MAX_SIZE)
     private val standardCache = LRUCache<String, CachedBeatmap>(MAX_SIZE)
 
@@ -60,42 +58,6 @@ object BeatmapCache {
     }
 
     /**
-     * Obtains a [Beatmap] from the cache, or parses it if it is not present.
-     *
-     * @param beatmapInfo The [BeatmapInfo] of the beatmap to obtain.
-     * @param withHitObjects Whether to include hit objects in the returned [Beatmap].
-     * @param mode The [GameMode] of the beatmap to obtain. Defaults to [GameMode.Standard].
-     * @param scope The [CoroutineScope] to use for parsing the beatmap if it is not present in the cache.
-     * @return The [Beatmap] corresponding to the given [BeatmapInfo].
-     * @throws IOException If an I/O error occurs while parsing the beatmap.
-     * @throws IllegalArgumentException If the beatmap is not an osu!standard beatmap.
-     * @throws NumberFormatException If the beatmap's file version cannot be determined.
-     */
-    @JvmStatic
-    @JvmOverloads
-    @Throws(IOException::class, IllegalArgumentException::class, NumberFormatException::class)
-    fun getBeatmap(
-        beatmapInfo: BeatmapInfo,
-        withHitObjects: Boolean,
-        mode: GameMode = GameMode.Standard,
-        scope: CoroutineScope? = null
-    ): Beatmap {
-        val cache = getBeatmap(beatmapInfo.md5, withHitObjects, mode, scope)
-
-        if (cache != null) {
-            return cache
-        }
-
-        val file = File(beatmapInfo.path)
-
-        if (!file.exists()) {
-            throw IOException("Beatmap file does not exist: ${beatmapInfo.path}")
-        }
-
-        return cacheBeatmap(file, beatmapInfo.md5, mode, withHitObjects, scope).beatmap
-    }
-
-    /**
      * Invalidates the cache entry of a [Beatmap].
      *
      * @param md5 The MD5 hash of the beatmap to invalidate.
@@ -104,27 +66,6 @@ object BeatmapCache {
     fun invalidate(md5: String): Unit = lock.withLock {
         droidCache.remove(md5)
         standardCache.remove(md5)
-    }
-
-    /**
-     * Invalidates the cache entry of a [Beatmap].
-     *
-     * @param beatmapInfo The [BeatmapInfo] of the beatmap to invalidate.
-     */
-    @JvmStatic
-    fun invalidate(beatmapInfo: BeatmapInfo) = invalidate(beatmapInfo.md5)
-
-    /**
-     * Invalidates the cache entries of all [Beatmap]s in a [BeatmapSetInfo].
-     *
-     * @param beatmapSetInfo The [BeatmapSetInfo] of the beatmaps to invalidate.
-     */
-    @JvmStatic
-    fun invalidate(beatmapSetInfo: BeatmapSetInfo) = lock.withLock {
-        beatmapSetInfo.beatmaps.forEach {
-            droidCache.remove(it.md5)
-            standardCache.remove(it.md5)
-        }
     }
 
     /**

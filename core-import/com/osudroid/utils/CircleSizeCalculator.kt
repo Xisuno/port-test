@@ -70,7 +70,7 @@ object CircleSizeCalculator {
      */
     @JvmStatic
     fun droidCSToOldDroidGameplayScale(cs: Float) =
-        max(1e-3f, (54.42f - cs * 4.48f) / HitObject.OBJECT_RADIUS + OLD_DROID_SCALE_MULTIPLIER * 480 / max(1, Config.getRES_HEIGHT()))
+        max(1e-3f, (54.42f - cs * 4.48f) / HitObject.OBJECT_RADIUS + OLD_DROID_SCALE_MULTIPLIER * 480 / max(1, Config.RES_HEIGHT))
 
     /**
      * Converts osu!droid scale to osu!droid circle size.
@@ -99,7 +99,7 @@ object CircleSizeCalculator {
      */
     @JvmStatic
     fun droidOldGameplayScaleToDroidCS(scale: Float) =
-        (54.42f - (max(1e-3f, scale) - OLD_DROID_SCALE_MULTIPLIER * 480 / max(1, Config.getRES_HEIGHT())) * HitObject.OBJECT_RADIUS) / 4.48f
+        (54.42f - (max(1e-3f, scale) - OLD_DROID_SCALE_MULTIPLIER * 480 / max(1, Config.RES_HEIGHT)) * HitObject.OBJECT_RADIUS) / 4.48f
 
     /**
      * Converts old osu!droid difficulty scale that is in **screen pixels** to **osu!pixels**.
@@ -126,7 +126,7 @@ object CircleSizeCalculator {
      * @return The converted scale.
      */
     @JvmStatic
-    fun droidOldGameplayScaleScreenPixelsToOsuPixels(scale: Float) = scale * 480 / max(1, Config.getRES_HEIGHT())
+    fun droidOldGameplayScaleScreenPixelsToOsuPixels(scale: Float) = scale * 480 / max(1, Config.RES_HEIGHT)
 
     /**
      * Converts old osu!droid scale that is in **osu!pixels** to **screen pixels**.
@@ -135,7 +135,7 @@ object CircleSizeCalculator {
      * @return The converted scale.
      */
     @JvmStatic
-    fun droidOldGameplayScaleOsuPixelsToScreenPixels(scale: Float) = scale * max(1, Config.getRES_HEIGHT()) / 480
+    fun droidOldGameplayScaleOsuPixelsToScreenPixels(scale: Float) = scale * max(1, Config.RES_HEIGHT) / 480
 
     /**
      * Converts osu!droid scale to osu!standard radius.

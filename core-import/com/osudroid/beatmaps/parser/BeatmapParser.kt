@@ -1,7 +1,7 @@
 package com.osudroid.beatmaps.parser
 
 import kotlin.jvm.JvmOverloads
-import android.util.Log
+import com.osudroid.compat.Log
 import com.osudroid.beatmaps.Beatmap
 import com.osudroid.beatmaps.BeatmapProcessor
 import com.osudroid.GameMode
@@ -15,11 +15,10 @@ import com.osudroid.beatmaps.parser.sections.BeatmapHitObjectsParser
 import com.osudroid.beatmaps.parser.sections.BeatmapMetadataParser
 import okio.BufferedSource
 import okio.buffer
-import okio.source
+import com.osudroid.compat.io.source
 import ru.nsu.ccfit.zuev.osu.helper.FileUtils
-import java.io.File
-import java.io.IOException
-import java.util.regex.Pattern
+import com.osudroid.compat.io.File
+import com.osudroid.compat.io.IOException
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ensureActive
@@ -187,10 +186,9 @@ class BeatmapParser {
     @Throws(IOException::class, NumberFormatException::class)
     private fun getFormatVersion(source: BufferedSource): Int {
         val head = source.readUtf8Line() ?: throw IOException("Empty file")
-        val pattern = Pattern.compile("osu file format v(\\d+)")
-        val matcher = pattern.matcher(head)
+        val pattern = Regex("osu file format v(\\d+)")
 
-        if (!matcher.find()) {
+        if (!pattern.containsMatchIn(head)) {
             throw NumberFormatException("Invalid format version")
         }
 
