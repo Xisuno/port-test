@@ -1,0 +1,1175 @@
+
+Welcome to Gradle 8.10.2!
+
+Here are the highlights of this release:
+ - Support for Java 23
+ - Faster configuration cache
+ - Better configuration cache reports
+
+For more details see https://docs.gradle.org/8.10.2/release-notes.html
+
+Starting a Gradle Daemon (subsequent builds will be faster)
+> Task :shared:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :shared:compileKotlinIosArm64
+Downloading native dependencies (LLVM, sysroot etc). This is a one-time action performed only on the first run of the compiler.
+Done.
+Extracting dependency: /Users/runner/.konan/dependencies/cache/llvm-16.0.0-aarch64-macos-essentials-63.tar.gz into /Users/runner/.konan/dependencies
+Done.
+Extracting dependency: /Users/runner/.konan/dependencies/cache/libffi-3.3-1-macos-arm64.tar.gz into /Users/runner/.konan/dependencies
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/Beatmap.kt:22:21 Unresolved reference 'scoring'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/Beatmap.kt:34:48 Unresolved reference 'Cloneable'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/Beatmap.kt:67:49 Unresolved reference 'ScoreMultiplierCalculator'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/Beatmap.kt:67:105 Unresolved reference 'values'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/Beatmap.kt:69:47 Overload resolution ambiguity between candidates:
+fun contains(key: KClass<out Mod>): Boolean
+fun contains(key: <ERROR TYPE REF: Symbol not found for Class>): Boolean
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/Beatmap.kt:82:60 Unresolved reference 'values'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/Beatmap.kt:137:6 Unresolved reference 'JvmOverloads'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/Beatmap.kt:151:6 Unresolved reference 'JvmOverloads'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/Beatmap.kt:166:6 Unresolved reference 'JvmOverloads'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/Beatmap.kt:226:12 'clone' overrides nothing.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/Beatmap.kt:226:41 Unresolved reference 'clone'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/BeatmapCache.kt:3:21 Unresolved reference 'data'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/BeatmapCache.kt:4:21 Unresolved reference 'data'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/BeatmapCache.kt:8:8 Unresolved reference 'java'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/BeatmapCache.kt:9:8 Unresolved reference 'java'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/BeatmapCache.kt:10:8 Unresolved reference 'java'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/BeatmapCache.kt:11:26 Unresolved reference 'withLock'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/BeatmapCache.kt:13:8 Unresolved reference 'ru'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/BeatmapCache.kt:24:24 Unresolved reference 'ReentrantLock'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/BeatmapCache.kt:40:6 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/BeatmapCache.kt:41:6 Unresolved reference 'JvmOverloads'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/BeatmapCache.kt:42:13 Unresolved reference 'IOException'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/BeatmapCache.kt:42:13 Annotation argument must be a compile-time constant.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/BeatmapCache.kt:44:15 Unresolved reference 'File'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/BeatmapCache.kt:50:19 Unresolved reference 'FileUtils'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/BeatmapCache.kt:54:20 Return type mismatch: expected 'com.osudroid.beatmaps.Beatmap', actual 'kotlin.Any'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/BeatmapCache.kt:72:6 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/BeatmapCache.kt:73:6 Unresolved reference 'JvmOverloads'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/BeatmapCache.kt:74:13 Unresolved reference 'IOException'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/BeatmapCache.kt:74:13 Annotation argument must be a compile-time constant.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/BeatmapCache.kt:76:22 Unresolved reference 'BeatmapInfo'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/BeatmapCache.kt:81:44 Unresolved reference 'md5'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/BeatmapCache.kt:84:20 Return type mismatch: expected 'com.osudroid.beatmaps.Beatmap', actual 'kotlin.Any'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/BeatmapCache.kt:87:20 Unresolved reference 'File'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/BeatmapCache.kt:87:37 Unresolved reference 'path'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/BeatmapCache.kt:90:19 Unresolved reference 'IOException'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/BeatmapCache.kt:90:19 Type mismatch: inferred type is 'ERROR CLASS: Unresolved name: IOException', but 'kotlin.Throwable' was expected.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/BeatmapCache.kt:90:75 Unresolved reference 'path'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/BeatmapCache.kt:93:47 Unresolved reference 'md5'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/BeatmapCache.kt:101:6 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/BeatmapCache.kt:112:6 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/BeatmapCache.kt:113:33 Unresolved reference 'BeatmapInfo'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/BeatmapCache.kt:113:71 Unresolved reference 'md5'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/BeatmapCache.kt:120:6 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/BeatmapCache.kt:121:36 Unresolved reference 'BeatmapSetInfo'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/BeatmapCache.kt:122:24 Unresolved reference 'beatmaps'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/BeatmapCache.kt:123:31 Unresolved reference 'it'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/BeatmapCache.kt:124:34 Unresolved reference 'it'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/BeatmapCache.kt:131:6 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/BeatmapCache.kt:179:13 Unresolved reference 'IOException'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/BeatmapCache.kt:179:13 Annotation argument must be a compile-time constant.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/BeatmapCache.kt:180:36 Unresolved reference 'File'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/BeatmapCache.kt:181:55 Unresolved reference 'parse'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/BeatmapConverter.kt:15:25 Unresolved reference 'JvmOverloads'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/BeatmapConverter.kt:19:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/BeatmapProcessor.kt:14:25 Unresolved reference 'JvmOverloads'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/BeatmapProcessor.kt:18:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/ComboColor.kt:3:12 Unresolved reference 'reco1l'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/ComboColor.kt:12:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/ComboColor.kt:17:16 Unresolved reference 'Color4'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/DroidHitWindow.kt:6:23 Unresolved reference 'JvmOverloads'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/DroidHitWindow.kt:36:10 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/DroidHitWindow.kt:45:10 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/DroidHitWindow.kt:54:10 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/DroidPlayableBeatmap.kt:10:29 Unresolved reference 'JvmOverloads'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/DroidPlayableBeatmap.kt:15:31 Overload resolution ambiguity between candidates:
+fun contains(key: KClass<out Mod>): Boolean
+fun contains(key: <ERROR TYPE REF: Symbol not found for Class>): Boolean
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/HitWindow.kt:6:27 Unresolved reference 'JvmOverloads'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/HitWindow.kt:23:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/PlayableBeatmap.kt:11:33 Unresolved reference 'JvmOverloads'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/PlayableBeatmap.kt:18:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/PlayableBeatmap.kt:36:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/PreciseDroidHitWindow.kt:8:30 Unresolved reference 'JvmOverloads'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/PreciseDroidHitWindow.kt:38:10 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/PreciseDroidHitWindow.kt:47:10 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/PreciseDroidHitWindow.kt:56:10 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/StandardHitWindow.kt:8:26 Unresolved reference 'JvmOverloads'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/StandardPlayableBeatmap.kt:9:32 Unresolved reference 'JvmOverloads'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/constants/BeatmapCountdown.kt:10:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/constants/BeatmapCountdown.kt:25:10 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/constants/BeatmapSection.kt:23:10 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/constants/HitObjectType.kt:10:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/constants/HitObjectType.kt:22:10 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/constants/SampleBank.kt:10:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/constants/SampleBank.kt:25:10 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/constants/SampleBank.kt:40:10 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/hitobjects/BankHitSampleInfo.kt:12:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/hitobjects/BankHitSampleInfo.kt:18:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/hitobjects/BankHitSampleInfo.kt:26:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/hitobjects/BankHitSampleInfo.kt:41:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/hitobjects/FileHitSampleInfo.kt:3:8 Unresolved reference 'java'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/hitobjects/FileHitSampleInfo.kt:12:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/hitobjects/FileHitSampleInfo.kt:24:16 Unresolved reference 'File'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/hitobjects/HitObject.kt:16:8 Unresolved reference 'ru'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/hitobjects/HitObject.kt:17:8 Unresolved reference 'ru'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/hitobjects/HitObject.kt:26:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/hitobjects/HitObject.kt:37:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/hitobjects/HitObject.kt:48:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/hitobjects/HitObject.kt:109:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/hitobjects/HitObject.kt:115:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/hitobjects/HitObject.kt:134:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/hitobjects/HitObject.kt:140:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/hitobjects/HitObject.kt:198:46 Cannot infer type for this parameter. Please specify it explicitly.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/hitobjects/HitObject.kt:198:53 Overload resolution ambiguity between candidates:
+constructor(value: Int): Vector2
+constructor(pointF: <ERROR TYPE REF: Symbol not found for PointF>): Vector2
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/hitobjects/HitObject.kt:207:21 Overload resolution ambiguity between candidates:
+constructor(value: Float): Vector2
+constructor(pointF: <ERROR TYPE REF: Symbol not found for PointF>): Vector2
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/hitobjects/HitObject.kt:272:33 Unresolved reference 'Config'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/hitobjects/HitObject.kt:272:56 Unresolved reference 'div' for operator '/'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/hitobjects/HitObject.kt:280:44 Cannot infer type for this parameter. Please specify it explicitly.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/hitobjects/HitObject.kt:280:51 Overload resolution ambiguity between candidates:
+constructor(value: Int): Vector2
+constructor(pointF: <ERROR TYPE REF: Symbol not found for PointF>): Vector2
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/hitobjects/HitObject.kt:288:50 Overload resolution ambiguity between candidates:
+constructor(value: Float): Vector2
+constructor(pointF: <ERROR TYPE REF: Symbol not found for PointF>): Vector2
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/hitobjects/HitObject.kt:359:6 Unresolved reference 'JvmOverloads'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/hitobjects/HitObject.kt:398:6 Unresolved reference 'JvmOverloads'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/hitobjects/HitObject.kt:440:22 Unresolved reference 'Constants'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/hitobjects/HitObject.kt:440:51 Unresolved reference 'Constants'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/hitobjects/HitObject.kt:441:22 Unresolved reference 'Constants'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/hitobjects/HitObject.kt:441:52 Unresolved reference 'Constants'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/hitobjects/HitObject.kt:444:24 Unresolved reference 'Config'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/hitobjects/HitObject.kt:444:48 Unresolved reference 'Constants'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/hitobjects/HitObject.kt:444:76 Unresolved reference 'div' for operator '/'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/hitobjects/HitObject.kt:445:24 Unresolved reference 'Config'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/hitobjects/HitObject.kt:445:49 Unresolved reference 'Constants'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/hitobjects/HitObject.kt:445:78 Unresolved reference 'div' for operator '/'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/hitobjects/HitSampleInfo.kt:12:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/hitobjects/SequenceHitSampleInfo.kt:10:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/hitobjects/Slider.kt:68:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/hitobjects/Slider.kt:155:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/hitobjects/Slider.kt:163:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/hitobjects/SliderPath.kt:13:19 Unresolved reference 'JvmOverloads'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/hitobjects/SliderPath.kt:69:6 Unresolved reference 'JvmOverloads'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/hitobjects/SliderPath.kt:219:20 Overload resolution ambiguity between candidates:
+constructor(value: Float): Vector2
+constructor(pointF: <ERROR TYPE REF: Symbol not found for PointF>): Vector2
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/hitobjects/SliderPathType.kt:13:10 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/parser/BeatmapParser.kt:3:8 Unresolved reference 'android'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/parser/BeatmapParser.kt:15:8 Unresolved reference 'okio'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/parser/BeatmapParser.kt:16:8 Unresolved reference 'okio'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/parser/BeatmapParser.kt:17:8 Unresolved reference 'okio'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/parser/BeatmapParser.kt:18:8 Unresolved reference 'ru'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/parser/BeatmapParser.kt:19:8 Unresolved reference 'java'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/parser/BeatmapParser.kt:20:8 Unresolved reference 'java'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/parser/BeatmapParser.kt:21:8 Unresolved reference 'java'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/parser/BeatmapParser.kt:33:13 Property must be initialized or be abstract.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/parser/BeatmapParser.kt:33:23 Unresolved reference 'File'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/parser/BeatmapParser.kt:38:13 Property must be initialized or be abstract.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/parser/BeatmapParser.kt:45:13 Property must be initialized or be abstract.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/parser/BeatmapParser.kt:51:6 Unresolved reference 'JvmOverloads'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/parser/BeatmapParser.kt:52:23 Unresolved reference 'File'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/parser/BeatmapParser.kt:62:6 Unresolved reference 'JvmOverloads'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/parser/BeatmapParser.kt:63:101 Unresolved reference 'File'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/parser/BeatmapParser.kt:75:6 Unresolved reference 'JvmOverloads'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/parser/BeatmapParser.kt:76:13 Unresolved reference 'IOException'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/parser/BeatmapParser.kt:76:13 Annotation argument must be a compile-time constant.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/parser/BeatmapParser.kt:77:89 Cannot infer type for this parameter. Please specify it explicitly.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/parser/BeatmapParser.kt:77:95 Cannot infer type for this parameter. Please specify it explicitly.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/parser/BeatmapParser.kt:87:40 Unresolved reference 'FileUtils'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/parser/BeatmapParser.kt:88:32 Unresolved reference 'path'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/parser/BeatmapParser.kt:92:23 Unresolved reference 'readUtf8Line'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/parser/BeatmapParser.kt:92:38 Cannot infer type for this parameter. Please specify it explicitly.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/parser/BeatmapParser.kt:92:43 Cannot infer type for this parameter. Please specify it explicitly.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/parser/BeatmapParser.kt:164:17 Unresolved reference 'Log'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/parser/BeatmapParser.kt:184:35 Unresolved reference 'source'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/parser/BeatmapParser.kt:186:13 Unresolved reference 'IOException'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/parser/BeatmapParser.kt:186:13 Annotation argument must be a compile-time constant.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/parser/BeatmapParser.kt:187:42 Unresolved reference 'BufferedSource'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/parser/BeatmapParser.kt:188:27 Unresolved reference 'readUtf8Line'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/parser/BeatmapParser.kt:188:51 Unresolved reference 'IOException'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/parser/BeatmapParser.kt:188:51 Type mismatch: inferred type is 'ERROR CLASS: Unresolved name: IOException', but 'kotlin.Throwable' was expected.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/parser/BeatmapParser.kt:189:23 Unresolved reference 'Pattern'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/parser/BeatmapParser.kt:192:13 Unresolved reference 'not' for operator '!'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/parser/sections/BeatmapColorParser.kt:5:12 Unresolved reference 'reco1l'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/parser/sections/BeatmapColorParser.kt:23:21 Unresolved reference 'Color4'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/parser/sections/BeatmapEventsParser.kt:5:12 Unresolved reference 'reco1l'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/parser/sections/BeatmapEventsParser.kt:42:50 Unresolved reference 'Color4'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/parser/sections/BeatmapHitObjectsParser.kt:108:64 Overload resolution ambiguity between candidates:
+constructor(value: Float): Vector2
+constructor(pointF: <ERROR TYPE REF: Symbol not found for PointF>): Vector2
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/parser/sections/BeatmapHitObjectsParser.kt:323:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/parser/sections/BeatmapHitObjectsParser.kt:329:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/parser/sections/BeatmapHitObjectsParser.kt:335:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/parser/sections/BeatmapHitObjectsParser.kt:343:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/parser/sections/BeatmapHitObjectsParser.kt:351:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/parser/sections/BeatmapHitObjectsParser.kt:362:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/parser/sections/BeatmapKeyValueSectionParser.kt:3:8 Unresolved reference 'android'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/parser/sections/BeatmapKeyValueSectionParser.kt:4:8 Unresolved reference 'java'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/parser/sections/BeatmapKeyValueSectionParser.kt:36:26 Unresolved reference 'TextUtils'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/parser/sections/BeatmapKeyValueSectionParser.kt:36:46 Unresolved reference 'Arrays'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/parser/sections/BeatmapSectionParser.kt:49:6 Unresolved reference 'JvmOverloads'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/parser/sections/BeatmapSectionParser.kt:78:6 Unresolved reference 'JvmOverloads'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/parser/sections/BeatmapSectionParser.kt:99:10 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/parser/sections/BeatmapSectionParser.kt:102:10 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/sections/BeatmapColor.kt:4:12 Unresolved reference 'reco1l'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/sections/BeatmapColor.kt:13:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/sections/BeatmapColor.kt:19:28 Unresolved reference 'Color4'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/sections/BeatmapControlPoints.kt:20:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/sections/BeatmapControlPoints.kt:26:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/sections/BeatmapControlPoints.kt:32:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/sections/BeatmapControlPoints.kt:38:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/sections/BeatmapControlPoints.kt:69:10 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/sections/BeatmapDifficulty.kt:8:26 Unresolved reference 'JvmOverloads'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/sections/BeatmapDifficulty.kt:22:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/sections/BeatmapDifficulty.kt:28:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/sections/BeatmapDifficulty.kt:30:5 Unresolved reference 'Cloneable'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/sections/BeatmapDifficulty.kt:41:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/sections/BeatmapDifficulty.kt:54:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/sections/BeatmapDifficulty.kt:60:10 Unresolved reference 'JvmName'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/sections/BeatmapDifficulty.kt:61:10 Unresolved reference 'JvmName'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/sections/BeatmapDifficulty.kt:68:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/sections/BeatmapDifficulty.kt:74:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/sections/BeatmapDifficulty.kt:87:12 'clone' overrides nothing.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/sections/BeatmapDifficulty.kt:87:35 Unresolved reference 'Cloneable'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/sections/BeatmapDifficulty.kt:87:41 Unresolved reference 'clone'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/sections/BeatmapDifficulty.kt:98:10 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/sections/BeatmapDifficulty.kt:116:10 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/sections/BeatmapDifficulty.kt:130:10 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/sections/BeatmapEvents.kt:4:12 Unresolved reference 'reco1l'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/sections/BeatmapEvents.kt:13:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/sections/BeatmapEvents.kt:19:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/sections/BeatmapEvents.kt:25:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/sections/BeatmapEvents.kt:31:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/sections/BeatmapEvents.kt:37:26 Unresolved reference 'Color4'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/sections/BeatmapGeneral.kt:13:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/sections/BeatmapGeneral.kt:19:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/sections/BeatmapGeneral.kt:27:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/sections/BeatmapGeneral.kt:33:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/sections/BeatmapGeneral.kt:39:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/sections/BeatmapGeneral.kt:45:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/sections/BeatmapGeneral.kt:52:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/sections/BeatmapGeneral.kt:58:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/sections/BeatmapGeneral.kt:64:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/sections/BeatmapGeneral.kt:70:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/sections/BeatmapGeneral.kt:76:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/sections/BeatmapHitObjects.kt:14:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/sections/BeatmapMetadata.kt:10:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/sections/BeatmapMetadata.kt:16:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/sections/BeatmapMetadata.kt:22:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/sections/BeatmapMetadata.kt:28:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/sections/BeatmapMetadata.kt:34:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/sections/BeatmapMetadata.kt:40:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/sections/BeatmapMetadata.kt:46:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/sections/BeatmapMetadata.kt:52:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/sections/BeatmapMetadata.kt:58:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/sections/BeatmapMetadata.kt:64:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/timings/BreakPeriod.kt:10:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/timings/BreakPeriod.kt:16:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/timings/ControlPoint.kt:10:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/timings/ControlPointManager.kt:10:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/timings/ControlPointManager.kt:16:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/timings/DifficultyControlPoint.kt:17:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/timings/DifficultyControlPoint.kt:25:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/timings/EffectControlPoint.kt:15:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/timings/SampleControlPoint.kt:20:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/timings/SampleControlPoint.kt:26:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/timings/SampleControlPoint.kt:34:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/timings/TimingControlPoint.kt:15:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/timings/TimingControlPoint.kt:21:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/timings/TimingControlPoint.kt:27:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:11:21 Unresolved reference 'replay'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:12:21 Unresolved reference 'replay'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:13:21 Unresolved reference 'replay'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:16:8 Unresolved reference 'ru'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:17:8 Unresolved reference 'ru'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:19:8 Unresolved reference 'ru'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:44:6 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:45:70 Unresolved reference 'StatisticV2'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:45:92 Cannot infer type for this parameter. Please specify it explicitly.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:45:92 Unresolved reference. None of the following candidates is applicable because of a receiver type mismatch:
+fun <T, R> T.run(block: T.() -> R): R
+    [R|Contract description]
+     <
+        CallsInPlace(block, EXACTLY_ONCE)
+    >
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:45:96 Cannot infer type for this parameter. Please specify it explicitly.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:47:34 Cannot infer type for this parameter. Please specify it explicitly.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:59:6 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:60:73 Unresolved reference 'StatisticV2'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:60:95 Cannot infer type for this parameter. Please specify it explicitly.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:60:95 Unresolved reference. None of the following candidates is applicable because of a receiver type mismatch:
+fun <T, R> T.run(block: T.() -> R): R
+    [R|Contract description]
+     <
+        CallsInPlace(block, EXACTLY_ONCE)
+    >
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:60:99 Cannot infer type for this parameter. Please specify it explicitly.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:62:34 Cannot infer type for this parameter. Please specify it explicitly.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:74:6 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:75:6 Unresolved reference 'JvmOverloads'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:89:6 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:90:6 Unresolved reference 'JvmOverloads'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:104:6 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:105:6 Unresolved reference 'JvmOverloads'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:107:99 Unresolved reference 'values'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:120:6 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:121:6 Unresolved reference 'JvmOverloads'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:136:6 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:137:6 Unresolved reference 'JvmOverloads'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:139:104 Unresolved reference 'values'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:149:6 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:150:6 Unresolved reference 'JvmOverloads'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:163:6 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:164:6 Unresolved reference 'JvmOverloads'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:166:102 Unresolved reference 'values'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:179:6 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:180:6 Unresolved reference 'JvmOverloads'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:194:6 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:195:6 Unresolved reference 'JvmOverloads'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:197:107 Unresolved reference 'values'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:209:6 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:210:6 Unresolved reference 'JvmOverloads'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:214:15 Unresolved reference 'StatisticV2'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:226:6 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:227:6 Unresolved reference 'JvmOverloads'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:253:6 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:254:6 Unresolved reference 'JvmOverloads'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:255:6 Unresolved reference 'JvmName'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:259:17 Unresolved reference 'Replay'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:260:15 Unresolved reference 'StatisticV2'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:277:6 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:278:6 Unresolved reference 'JvmOverloads'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:279:6 Unresolved reference 'JvmName'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:283:17 Unresolved reference 'Replay'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:302:6 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:303:6 Unresolved reference 'JvmOverloads'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:304:6 Unresolved reference 'JvmName'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:308:17 Unresolved reference 'Replay'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:309:15 Unresolved reference 'StatisticV2'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:311:9 Type checking has run into a recursive problem. Easiest workaround: specify the types of your declarations explicitly.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:324:6 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:325:6 Unresolved reference 'JvmOverloads'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:326:6 Unresolved reference 'JvmName'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:330:17 Unresolved reference 'Replay'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:336:36 Unresolved reference 'createCursorGroups'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:336:62 Unresolved reference 'cursorMoves'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:338:33 Unresolved reference 'ThreeFingerChecker'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:339:49 Unresolved reference 'replayVersion'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:339:85 Unresolved reference 'objectData'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:342:42 Unresolved reference 'SliderCheeseChecker'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:343:49 Unresolved reference 'replayVersion'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:343:85 Unresolved reference 'objectData'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:346:73 Unresolved reference 'objectData'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:367:6 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:368:6 Unresolved reference 'JvmOverloads'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:370:76 Unresolved reference 'StatisticV2'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:381:6 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:382:6 Unresolved reference 'JvmOverloads'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:408:6 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:409:6 Unresolved reference 'JvmOverloads'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:410:6 Unresolved reference 'JvmName'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:414:33 Unresolved reference 'ReplayObjectData'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:415:15 Unresolved reference 'StatisticV2'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:432:6 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:433:6 Unresolved reference 'JvmOverloads'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:434:6 Unresolved reference 'JvmName'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:438:33 Unresolved reference 'ReplayObjectData'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:457:6 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:458:6 Unresolved reference 'JvmOverloads'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:459:6 Unresolved reference 'JvmName'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:463:33 Unresolved reference 'ReplayObjectData'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:484:6 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:512:6 Unresolved reference 'JvmName'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:526:6 Unresolved reference 'JvmName'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:570:6 Unresolved reference 'JvmName'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:579:6 Unresolved reference 'JvmName'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/DifficultyHitObject.kt:23:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/DifficultyHitObject.kt:46:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/DifficultyHitObject.kt:52:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/DifficultyHitObject.kt:62:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/DifficultyHitObject.kt:81:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/DifficultyHitObject.kt:92:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/DifficultyHitObject.kt:98:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/DifficultyHitObject.kt:105:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/DifficultyHitObject.kt:112:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/DifficultyHitObject.kt:118:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/DifficultyHitObject.kt:126:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/DifficultyHitObject.kt:141:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/DifficultyHitObject.kt:147:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/DifficultyHitObject.kt:154:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/DifficultyHitObject.kt:161:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/DifficultyHitObject.kt:169:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/DifficultyHitObject.kt:175:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/DifficultyHitObject.kt:181:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/DifficultyHitObject.kt:187:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/DifficultyHitObject.kt:268:6 Unresolved reference 'JvmOverloads'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/DifficultyHitObject.kt:553:10 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/DroidDifficultyHitObject.kt:64:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/attributes/DifficultSlider.kt:13:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/attributes/DifficultSlider.kt:23:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/attributes/DifficultyAttributes.kt:16:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/attributes/DifficultyAttributes.kt:22:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/attributes/DifficultyAttributes.kt:28:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/attributes/DifficultyAttributes.kt:34:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/attributes/DifficultyAttributes.kt:40:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/attributes/DifficultyAttributes.kt:46:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/attributes/DifficultyAttributes.kt:52:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/attributes/DifficultyAttributes.kt:60:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/attributes/DifficultyAttributes.kt:70:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/attributes/DifficultyAttributes.kt:76:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/attributes/DifficultyAttributes.kt:82:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/attributes/DifficultyAttributes.kt:92:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/attributes/DifficultyAttributes.kt:98:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/attributes/DifficultyAttributes.kt:106:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/attributes/DifficultyAttributes.kt:112:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/attributes/DifficultyAttributes.kt:118:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/attributes/DifficultyAttributes.kt:124:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/attributes/DroidDifficultyAttributes.kt:13:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/attributes/DroidDifficultyAttributes.kt:19:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/attributes/DroidDifficultyAttributes.kt:25:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/attributes/DroidDifficultyAttributes.kt:35:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/attributes/DroidDifficultyAttributes.kt:41:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/attributes/DroidDifficultyAttributes.kt:47:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/attributes/DroidDifficultyAttributes.kt:53:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/attributes/DroidPerformanceAttributes.kt:10:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/attributes/DroidPerformanceAttributes.kt:16:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/attributes/DroidPerformanceAttributes.kt:22:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/attributes/DroidPerformanceAttributes.kt:28:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/attributes/DroidPerformanceAttributes.kt:34:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/attributes/DroidPerformanceAttributes.kt:40:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/attributes/HighStrainSection.kt:13:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/attributes/HighStrainSection.kt:19:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/attributes/HighStrainSection.kt:25:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/attributes/PerformanceAttributes.kt:10:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/attributes/PerformanceAttributes.kt:16:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/attributes/PerformanceAttributes.kt:22:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/attributes/PerformanceAttributes.kt:28:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/attributes/PerformanceAttributes.kt:34:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/attributes/PerformanceAttributes.kt:40:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/attributes/StandardDifficultyAttributes.kt:15:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/attributes/StandardDifficultyAttributes.kt:21:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/attributes/StandardDifficultyAttributes.kt:31:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/attributes/StandardDifficultyAttributes.kt:39:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/attributes/StandardPerformanceAttributes.kt:10:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/attributes/TimedDifficultyAttributes.kt:14:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/attributes/TimedDifficultyAttributes.kt:20:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/attributes/TimedDifficultyAttributes.kt:26:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/attributes/TimedDifficultyAttributes.kt:32:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/attributes/TimedDifficultyAttributes.kt:38:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/calculator/DifficultyCalculator.kt:48:6 Unresolved reference 'JvmOverloads'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/calculator/DifficultyCalculator.kt:60:6 Unresolved reference 'JvmOverloads'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/calculator/DifficultyCalculator.kt:84:6 Unresolved reference 'JvmOverloads'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/calculator/DifficultyCalculator.kt:97:6 Unresolved reference 'JvmOverloads'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/calculator/DifficultyCalculator.kt:121:6 Unresolved reference 'JvmOverloads'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/calculator/DifficultyCalculator.kt:143:6 Unresolved reference 'JvmOverloads'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/calculator/DifficultyCalculator.kt:254:51 Unresolved reference 'values'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/calculator/DroidDifficultyCalculator.kt:55:37 Unresolved reference 'values'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/calculator/DroidDifficultyCalculator.kt:92:33 Unresolved reference 'values'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/calculator/DroidDifficultyCalculator.kt:95:33 Overload resolution ambiguity between candidates:
+fun contains(key: KClass<out Mod>): Boolean
+fun contains(key: <ERROR TYPE REF: Symbol not found for Class>): Boolean
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/calculator/DroidDifficultyCalculator.kt:95:33 Unresolved reference 'not' for operator '!'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/calculator/DroidDifficultyCalculator.kt:100:29 Overload resolution ambiguity between candidates:
+fun contains(key: KClass<out Mod>): Boolean
+fun contains(key: <ERROR TYPE REF: Symbol not found for Class>): Boolean
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/calculator/DroidDifficultyCalculator.kt:100:29 Unresolved reference 'not' for operator '!'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/calculator/DroidDifficultyCalculator.kt:110:34 Overload resolution ambiguity between candidates:
+fun contains(key: KClass<out Mod>): Boolean
+fun contains(key: <ERROR TYPE REF: Symbol not found for Class>): Boolean
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/calculator/DroidDifficultyCalculator.kt:301:10 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/calculator/DroidPerformanceCalculationParameters.kt:3:21 Unresolved reference 'replay'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/calculator/DroidPerformanceCalculationParameters.kt:4:8 Unresolved reference 'ru'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/calculator/DroidPerformanceCalculationParameters.kt:13:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/calculator/DroidPerformanceCalculationParameters.kt:19:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/calculator/DroidPerformanceCalculationParameters.kt:20:31 Unresolved reference 'SliderCheesePenalty'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/calculator/DroidPerformanceCalculationParameters.kt:25:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/calculator/DroidPerformanceCalculationParameters.kt:28:33 Unresolved reference 'StatisticV2'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/calculator/DroidPerformanceCalculationParameters.kt:31:27 Unresolved reference 'totalScoreWithMultiplier'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/calculator/DroidPerformanceCalculationParameters.kt:33:52 Unresolved reference 'sliderHeadHits'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/calculator/DroidPerformanceCalculationParameters.kt:33:80 Unresolved reference 'sliderTickHits'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/calculator/DroidPerformanceCalculationParameters.kt:33:108 Unresolved reference 'sliderRepeatHits'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/calculator/DroidPerformanceCalculationParameters.kt:35:27 Unresolved reference 'sliderHeadHits'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/calculator/DroidPerformanceCalculationParameters.kt:35:49 Unresolved reference 'sliderTickHits'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/calculator/DroidPerformanceCalculationParameters.kt:35:71 Unresolved reference 'sliderRepeatHits'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/calculator/DroidPerformanceCalculator.kt:20:21 Unresolved reference 'replay'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/calculator/DroidPerformanceCalculator.kt:43:39 Unresolved reference 'SliderCheesePenalty'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/calculator/DroidPerformanceCalculator.kt:443:50 Unresolved reference 'Math'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/calculator/PerformanceCalculationParameters.kt:10:8 Unresolved reference 'ru'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/calculator/PerformanceCalculationParameters.kt:11:8 Unresolved reference 'ru'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/calculator/PerformanceCalculationParameters.kt:20:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/calculator/PerformanceCalculationParameters.kt:26:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/calculator/PerformanceCalculationParameters.kt:32:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/calculator/PerformanceCalculationParameters.kt:38:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/calculator/PerformanceCalculationParameters.kt:44:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/calculator/PerformanceCalculationParameters.kt:50:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/calculator/PerformanceCalculationParameters.kt:56:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/calculator/PerformanceCalculationParameters.kt:71:48 Unresolved reference 'StatisticV2'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/calculator/PerformanceCalculationParameters.kt:74:29 Unresolved reference 'StatisticV2'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/calculator/PerformanceCalculationParameters.kt:75:25 Unresolved reference 'getScoreMaxCombo'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/calculator/PerformanceCalculationParameters.kt:76:27 Unresolved reference 'hit300'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/calculator/PerformanceCalculationParameters.kt:77:24 Unresolved reference 'hit100'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/calculator/PerformanceCalculationParameters.kt:78:25 Unresolved reference 'hit50'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/calculator/PerformanceCalculationParameters.kt:79:26 Unresolved reference 'misses'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/calculator/PerformanceCalculationParameters.kt:82:22 Unresolved reference 'sliderEndHits'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/calculator/PerformanceCalculationParameters.kt:82:61 Unresolved reference 'sliderEndHits'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/calculator/PerformanceCalculationParameters.kt:94:33 Unresolved reference 'ReplayObjectData'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/calculator/PerformanceCalculationParameters.kt:108:26 Unresolved reference 'tickSet'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/calculator/PerformanceCalculationParameters.kt:118:21 Condition type mismatch: inferred type is 'kotlin.Boolean?' but 'Boolean' was expected.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/calculator/PerformanceCalculationParameters.kt:118:29 Unresolved reference 'tickSet'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/calculator/PerformanceCalculator.kt:18:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/calculator/PerformanceCalculator.kt:104:6 Unresolved reference 'JvmOverloads'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/calculator/StandardDifficultyCalculator.kt:38:37 Unresolved reference 'values'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/calculator/StandardDifficultyCalculator.kt:109:33 Unresolved reference 'values'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/calculator/StandardDifficultyCalculator.kt:112:33 Overload resolution ambiguity between candidates:
+fun contains(key: KClass<out Mod>): Boolean
+fun contains(key: <ERROR TYPE REF: Symbol not found for Class>): Boolean
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/calculator/StandardDifficultyCalculator.kt:112:33 Unresolved reference 'not' for operator '!'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/calculator/StandardDifficultyCalculator.kt:117:29 Overload resolution ambiguity between candidates:
+fun contains(key: KClass<out Mod>): Boolean
+fun contains(key: <ERROR TYPE REF: Symbol not found for Class>): Boolean
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/calculator/StandardDifficultyCalculator.kt:117:29 Unresolved reference 'not' for operator '!'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/calculator/StandardDifficultyCalculator.kt:121:34 Overload resolution ambiguity between candidates:
+fun contains(key: KClass<out Mod>): Boolean
+fun contains(key: <ERROR TYPE REF: Symbol not found for Class>): Boolean
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/calculator/StandardDifficultyCalculator.kt:167:10 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/calculator/StandardPerformanceCalculationParameters.kt:3:8 Unresolved reference 'ru'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/calculator/StandardPerformanceCalculationParameters.kt:9:33 Unresolved reference 'StatisticV2'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/calculator/StandardPerformanceCalculationParameters.kt:12:52 Unresolved reference 'sliderTickHits'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/calculator/StandardPerformanceCalculationParameters.kt:12:80 Unresolved reference 'sliderRepeatHits'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/calculator/StandardPerformanceCalculationParameters.kt:13:57 Unresolved reference 'sliderTickHits'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/calculator/StandardPerformanceCalculationParameters.kt:13:79 Unresolved reference 'sliderRepeatHits'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/calculator/StandardPerformanceCalculator.kt:302:50 Unresolved reference 'Math'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/evaluators/DroidAgilityEvaluator.kt:17:6 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/evaluators/DroidFlashlightEvaluator.kt:40:6 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/evaluators/DroidFlowAimEvaluator.kt:21:6 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/evaluators/DroidReadingEvaluator.kt:37:6 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/evaluators/DroidRhythmEvaluator.kt:26:6 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/evaluators/DroidSnapAimEvaluator.kt:40:6 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/evaluators/DroidSnapAimEvaluator.kt:198:6 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/evaluators/DroidTapEvaluator.kt:24:6 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/evaluators/StandardAgilityEvaluator.kt:17:6 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/evaluators/StandardFlashlightEvaluator.kt:29:6 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/evaluators/StandardFlowAimEvaluator.kt:21:6 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/evaluators/StandardReadingEvaluator.kt:32:6 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/evaluators/StandardSnapAimEvaluator.kt:40:6 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/evaluators/StandardSnapAimEvaluator.kt:198:6 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/skills/DroidFlashlight.kt:72:10 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/skills/DroidTap.kt:25:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/skills/HarmonicSkill.kt:122:10 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/skills/StandardAim.kt:32:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/skills/StandardFlashlight.kt:81:10 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/skills/VariableLengthStrainSkill.kt:250:10 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/utils/DifficultyCalculationUtils.kt:3:8 Unresolved reference 'androidx'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/utils/DifficultyCalculationUtils.kt:19:6 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/utils/DifficultyCalculationUtils.kt:20:6 Unresolved reference 'JvmOverloads'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/utils/DifficultyCalculationUtils.kt:21:41 Illegal annotation class 'IntRange'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/utils/DifficultyCalculationUtils.kt:31:6 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/utils/DifficultyCalculationUtils.kt:32:6 Unresolved reference 'JvmOverloads'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/utils/DifficultyCalculationUtils.kt:33:50 Illegal annotation class 'IntRange'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/utils/DifficultyCalculationUtils.kt:44:6 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/utils/DifficultyCalculationUtils.kt:45:6 Unresolved reference 'JvmOverloads'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/utils/DifficultyCalculationUtils.kt:58:6 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/utils/DifficultyCalculationUtils.kt:59:6 Unresolved reference 'JvmOverloads'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/utils/DifficultyCalculationUtils.kt:71:6 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/utils/DifficultyCalculationUtils.kt:86:6 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/utils/DifficultyCalculationUtils.kt:102:6 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/utils/DifficultyCalculationUtils.kt:103:6 Unresolved reference 'JvmOverloads'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/utils/DifficultyCalculationUtils.kt:118:6 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/utils/DroidScoreUtils.kt:6:21 Unresolved reference 'scoring'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/utils/DroidScoreUtils.kt:22:6 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/utils/DroidScoreUtils.kt:30:31 Unresolved reference 'ScoreMultiplierCalculator'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/utils/DroidScoreUtils.kt:30:111 Unresolved reference 'values'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/math/AngleConversions.kt:1:7 Unresolved reference 'JvmName'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/math/AngleConversions.kt:8:33 Unresolved reference 'Math'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/math/AngleConversions.kt:8:41 Unresolved reference 'div' for operator '/'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/math/AngleConversions.kt:13:32 Unresolved reference 'Math'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/math/AngleConversions.kt:28:39 Unresolved reference 'Math'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/math/AngleConversions.kt:33:38 Unresolved reference 'Math'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/math/ErrorFunction.kt:557:27 Unresolved reference 'Math'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/math/Interpolation.kt:17:6 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/math/Interpolation.kt:28:6 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/math/Interpolation.kt:39:6 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/math/Interpolation.kt:54:6 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/math/Interpolation.kt:66:6 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/math/Interpolation.kt:80:6 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/math/Interpolation.kt:102:6 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/math/Numbers.kt:1:7 Unresolved reference 'JvmName'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/math/Numbers.kt:5:8 Unresolved reference 'androidx'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/math/Numbers.kt:6:8 Unresolved reference 'java'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/math/Numbers.kt:7:8 Unresolved reference 'java'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/math/Numbers.kt:23:27 Illegal annotation class 'IntRange'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/math/Numbers.kt:27:13 Unresolved reference 'toBigDecimal'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/math/Numbers.kt:27:48 Unresolved reference 'RoundingMode'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/math/Numbers.kt:42:28 Illegal annotation class 'IntRange'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/math/Numbers.kt:46:13 Unresolved reference 'toBigDecimal'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/math/Numbers.kt:46:48 Unresolved reference 'RoundingMode'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/math/Precision.kt:27:6 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/math/Precision.kt:28:6 Unresolved reference 'JvmOverloads'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/math/Precision.kt:40:6 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/math/Precision.kt:41:6 Unresolved reference 'JvmOverloads'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/math/Precision.kt:52:6 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/math/Precision.kt:53:6 Unresolved reference 'JvmOverloads'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/math/Precision.kt:64:6 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/math/Precision.kt:65:6 Unresolved reference 'JvmOverloads'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/math/Random.kt:85:10 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/math/Vector2.kt:3:8 Unresolved reference 'android'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/math/Vector2.kt:14:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/math/Vector2.kt:20:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/math/Vector2.kt:26:25 Unresolved reference 'PointF'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/math/Vector2.kt:26:47 Unresolved reference 'x'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/math/Vector2.kt:26:57 Unresolved reference 'y'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/math/Vector2.kt:109:22 Unresolved reference 'PointF'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/math/Vector2.kt:265:10 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/math/Vector2Ext.kt:1:7 Unresolved reference 'JvmName'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/math/Vector4.kt:10:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/math/Vector4.kt:16:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/math/Vector4.kt:22:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/math/Vector4.kt:28:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/APIMod.kt:4:23 Unresolved reference 'full'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/APIMod.kt:12:20 Unresolved reference 'JvmOverloads'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/APIMod.kt:29:53 Unresolved reference 'createInstance'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:10:23 Unresolved reference 'full'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:11:8 Unresolved reference 'ru'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:20:25 Unresolved reference 'GameMod'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:20:53 Cannot infer type for this parameter. Please specify it explicitly.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:21:9 Unresolved reference 'GameMod'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:21:9 Argument type mismatch: actual type is 'kotlin.Pair<A, B>', but 'kotlin.Pair<K, V>' was expected.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:21:26 Cannot infer type for this parameter. Please specify it explicitly.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:22:9 Unresolved reference 'GameMod'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:22:9 Argument type mismatch: actual type is 'kotlin.Pair<A, B>', but 'kotlin.Pair<K, V>' was expected.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:22:31 Cannot infer type for this parameter. Please specify it explicitly.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:23:9 Unresolved reference 'GameMod'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:23:9 Argument type mismatch: actual type is 'kotlin.Pair<A, B>', but 'kotlin.Pair<K, V>' was expected.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:23:32 Cannot infer type for this parameter. Please specify it explicitly.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:24:9 Unresolved reference 'GameMod'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:24:9 Argument type mismatch: actual type is 'kotlin.Pair<A, B>', but 'kotlin.Pair<K, V>' was expected.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:24:26 Cannot infer type for this parameter. Please specify it explicitly.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:25:9 Unresolved reference 'GameMod'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:25:9 Argument type mismatch: actual type is 'kotlin.Pair<A, B>', but 'kotlin.Pair<K, V>' was expected.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:25:32 Cannot infer type for this parameter. Please specify it explicitly.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:26:9 Unresolved reference 'GameMod'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:26:9 Argument type mismatch: actual type is 'kotlin.Pair<A, B>', but 'kotlin.Pair<K, V>' was expected.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:26:30 Cannot infer type for this parameter. Please specify it explicitly.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:27:9 Unresolved reference 'GameMod'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:27:9 Argument type mismatch: actual type is 'kotlin.Pair<A, B>', but 'kotlin.Pair<K, V>' was expected.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:27:30 Cannot infer type for this parameter. Please specify it explicitly.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:28:9 Unresolved reference 'GameMod'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:28:9 Argument type mismatch: actual type is 'kotlin.Pair<A, B>', but 'kotlin.Pair<K, V>' was expected.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:28:28 Cannot infer type for this parameter. Please specify it explicitly.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:29:9 Unresolved reference 'GameMod'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:29:9 Argument type mismatch: actual type is 'kotlin.Pair<A, B>', but 'kotlin.Pair<K, V>' was expected.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:29:31 Cannot infer type for this parameter. Please specify it explicitly.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:30:9 Unresolved reference 'GameMod'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:30:9 Argument type mismatch: actual type is 'kotlin.Pair<A, B>', but 'kotlin.Pair<K, V>' was expected.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:30:31 Cannot infer type for this parameter. Please specify it explicitly.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:31:9 Unresolved reference 'GameMod'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:31:9 Argument type mismatch: actual type is 'kotlin.Pair<A, B>', but 'kotlin.Pair<K, V>' was expected.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:31:28 Cannot infer type for this parameter. Please specify it explicitly.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:32:9 Unresolved reference 'GameMod'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:32:9 Argument type mismatch: actual type is 'kotlin.Pair<A, B>', but 'kotlin.Pair<K, V>' was expected.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:32:29 Cannot infer type for this parameter. Please specify it explicitly.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:33:9 Unresolved reference 'GameMod'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:33:9 Argument type mismatch: actual type is 'kotlin.Pair<A, B>', but 'kotlin.Pair<K, V>' was expected.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:33:29 Cannot infer type for this parameter. Please specify it explicitly.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:34:9 Unresolved reference 'GameMod'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:34:9 Argument type mismatch: actual type is 'kotlin.Pair<A, B>', but 'kotlin.Pair<K, V>' was expected.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:34:32 Cannot infer type for this parameter. Please specify it explicitly.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:35:9 Unresolved reference 'GameMod'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:35:9 Argument type mismatch: actual type is 'kotlin.Pair<A, B>', but 'kotlin.Pair<K, V>' was expected.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:35:27 Cannot infer type for this parameter. Please specify it explicitly.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:36:9 Unresolved reference 'GameMod'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:36:9 Argument type mismatch: actual type is 'kotlin.Pair<A, B>', but 'kotlin.Pair<K, V>' was expected.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:36:29 Cannot infer type for this parameter. Please specify it explicitly.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:37:9 Unresolved reference 'GameMod'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:37:9 Argument type mismatch: actual type is 'kotlin.Pair<A, B>', but 'kotlin.Pair<K, V>' was expected.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:37:33 Cannot infer type for this parameter. Please specify it explicitly.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:38:9 Unresolved reference 'GameMod'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:38:9 Argument type mismatch: actual type is 'kotlin.Pair<A, B>', but 'kotlin.Pair<K, V>' was expected.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:38:33 Cannot infer type for this parameter. Please specify it explicitly.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:74:6 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:75:6 Unresolved reference 'JvmOverloads'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:76:32 Unresolved reference 'GameMod'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:79:38 Unresolved reference 'it'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:79:43 Unresolved reference 'createInstance'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:80:87 Unresolved reference 'it'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:100:6 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:101:6 Unresolved reference 'JvmOverloads'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:108:46 Unresolved reference 'createInstance'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/Mod.kt:5:23 Unresolved reference 'full'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/Mod.kt:6:23 Unresolved reference 'jvm'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/Mod.kt:96:48 Unresolved reference 'memberProperties'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/Mod.kt:96:78 Cannot infer type for this parameter. Please specify it explicitly.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/Mod.kt:98:22 Unresolved reference 'isAccessible'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/Mod.kt:99:22 Unresolved reference 'getDelegate'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/Mod.kt:100:20 Unresolved reference. None of the following candidates is applicable because of a receiver type mismatch:
+fun <T> T.also(block: (T) -> Unit): T
+    [R|Contract description]
+     <
+        CallsInPlace(block, EXACTLY_ONCE)
+    >
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/Mod.kt:128:80 Unresolved reference 'java'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/Mod.kt:128:117 Unresolved reference 'java'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/Mod.kt:161:17 Unresolved reference 'isAccessible'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/Mod.kt:164:24 Unresolved reference 'getDelegate'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/Mod.kt:235:34 Unresolved reference 'createInstance'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/Mod.kt:235:51 Cannot infer type for this parameter. Please specify it explicitly.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/Mod.kt:235:56 Cannot infer type for this parameter. Please specify it explicitly.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/Mod.kt:235:61 Unresolved reference 'copyFrom'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModApproachDifferent.kt:3:12 Unresolved reference 'edlplan'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModApproachDifferent.kt:4:12 Unresolved reference 'reco1l'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModApproachDifferent.kt:29:31 Unresolved reference 'roundBy'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModApproachDifferent.kt:52:38 Unresolved reference 'Easing'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModApproachDifferent.kt:53:39 Unresolved reference 'Easing'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModApproachDifferent.kt:54:38 Unresolved reference 'Easing'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModApproachDifferent.kt:55:38 Unresolved reference 'Easing'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModApproachDifferent.kt:56:43 Unresolved reference 'Easing'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModApproachDifferent.kt:57:43 Unresolved reference 'Easing'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModApproachDifferent.kt:58:43 Unresolved reference 'Easing'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModApproachDifferent.kt:59:43 Unresolved reference 'Easing'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModApproachDifferent.kt:60:43 Unresolved reference 'Easing'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModApproachDifferent.kt:61:43 Unresolved reference 'Easing'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModApproachDifferent.kt:62:40 Unresolved reference 'Easing'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModApproachDifferent.kt:63:41 Unresolved reference 'Easing'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModApproachDifferent.kt:64:43 Unresolved reference 'Easing'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModCustomSpeed.kt:8:23 Unresolved reference 'JvmOverloads'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModCustomSpeed.kt:17:25 Unresolved reference 'format'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModDifficultyAdjust.kt:3:12 Unresolved reference 'reco1l'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModDifficultyAdjust.kt:16:28 Unresolved reference 'JvmOverloads'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModDifficultyAdjust.kt:29:50 Unresolved reference 'roundBy'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModDifficultyAdjust.kt:43:50 Unresolved reference 'roundBy'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModDifficultyAdjust.kt:57:50 Unresolved reference 'roundBy'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModDifficultyAdjust.kt:71:50 Unresolved reference 'roundBy'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModDifficultyAdjust.kt:179:38 Unresolved reference 'format'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModDifficultyAdjust.kt:183:38 Unresolved reference 'format'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModDifficultyAdjust.kt:187:38 Unresolved reference 'format'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModDifficultyAdjust.kt:191:38 Unresolved reference 'format'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModFlashlight.kt:3:12 Unresolved reference 'reco1l'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModFlashlight.kt:40:34 Unresolved reference 'roundBy'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModFlashlight.kt:52:10 Unresolved reference 'JvmName'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModFlashlight.kt:63:48 Unresolved reference 'roundBy'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModFlashlight.kt:67:42 Unresolved reference 'roundBy'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModHidden.kt:36:10 Unresolved reference 'JvmName'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModMuted.kt:19:10 Unresolved reference 'JvmName'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModMuted.kt:45:10 Unresolved reference 'JvmName'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModMuted.kt:66:10 Unresolved reference 'JvmName'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModRandom.kt:3:12 Unresolved reference 'reco1l'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModRandom.kt:45:31 Unresolved reference 'roundBy'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModRandom.kt:87:75 Unresolved reference 'Math'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModRandom.kt:87:85 Unresolved reference 'Math'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModRandom.kt:153:29 Unresolved reference 'Math'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModRateAdjust.kt:3:12 Unresolved reference 'reco1l'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModRateAdjust.kt:17:34 Unresolved reference 'roundBy'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModSynesthesia.kt:3:12 Unresolved reference 'reco1l'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModSynesthesia.kt:21:10 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModSynesthesia.kt:22:44 Unresolved reference 'Color4'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModSynesthesia.kt:24:41 Cannot infer type for this parameter. Please specify it explicitly.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModSynesthesia.kt:24:41 Not enough information to infer type argument for 'V'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModSynesthesia.kt:25:15 Cannot infer type for this parameter. Please specify it explicitly.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModSynesthesia.kt:25:15 Not enough information to infer type argument for 'B'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModSynesthesia.kt:25:18 Unresolved reference 'Color4'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModSynesthesia.kt:26:15 Cannot infer type for this parameter. Please specify it explicitly.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModSynesthesia.kt:26:15 Not enough information to infer type argument for 'B'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModSynesthesia.kt:26:18 Unresolved reference 'Color4'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModSynesthesia.kt:27:15 Cannot infer type for this parameter. Please specify it explicitly.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModSynesthesia.kt:27:15 Not enough information to infer type argument for 'B'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModSynesthesia.kt:27:18 Unresolved reference 'Color4'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModSynesthesia.kt:28:15 Cannot infer type for this parameter. Please specify it explicitly.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModSynesthesia.kt:28:15 Not enough information to infer type argument for 'B'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModSynesthesia.kt:28:18 Unresolved reference 'Color4'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModSynesthesia.kt:29:15 Cannot infer type for this parameter. Please specify it explicitly.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModSynesthesia.kt:29:15 Not enough information to infer type argument for 'B'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModSynesthesia.kt:29:18 Unresolved reference 'Color4'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModSynesthesia.kt:30:15 Cannot infer type for this parameter. Please specify it explicitly.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModSynesthesia.kt:30:15 Not enough information to infer type argument for 'B'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModSynesthesia.kt:30:18 Unresolved reference 'Color4'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModSynesthesia.kt:31:16 Cannot infer type for this parameter. Please specify it explicitly.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModSynesthesia.kt:31:16 Not enough information to infer type argument for 'B'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModSynesthesia.kt:31:19 Unresolved reference 'Color4'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModSynesthesia.kt:32:16 Cannot infer type for this parameter. Please specify it explicitly.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModSynesthesia.kt:32:16 Not enough information to infer type argument for 'B'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModSynesthesia.kt:32:19 Unresolved reference 'Color4'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModSynesthesia.kt:35:43 Unresolved reference 'Color4'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModTimeRamp.kt:48:33 Unresolved reference 'format'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModType.kt:3:8 Unresolved reference 'androidx'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModType.kt:4:21 Unresolved reference 'resources'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModType.kt:13:6 Unresolved reference 'StringRes'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModType.kt:15:25 Unresolved reference 'R'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModType.kt:16:24 Unresolved reference 'R'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModType.kt:17:16 Unresolved reference 'R'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModType.kt:18:16 Unresolved reference 'R'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModType.kt:19:9 Unresolved reference 'R'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModType.kt:20:12 Unresolved reference 'R'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModWindDown.kt:3:12 Unresolved reference 'reco1l'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModWindDown.kt:16:34 Unresolved reference 'roundBy'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModWindDown.kt:40:34 Unresolved reference 'roundBy'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModWindUp.kt:3:12 Unresolved reference 'reco1l'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModWindUp.kt:19:34 Unresolved reference 'roundBy'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModWindUp.kt:43:34 Unresolved reference 'roundBy'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/settings/EnumModSetting.kt:17:41 Unresolved reference 'javaClass'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/settings/ModSetting.kt:9:8 Unresolved reference 'org'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/settings/NumberModSetting.kt:36:10 Unresolved reference 'JvmName'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/CircleSizeCalculator.kt:6:8 Unresolved reference 'ru'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/CircleSizeCalculator.kt:50:6 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/CircleSizeCalculator.kt:59:6 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/CircleSizeCalculator.kt:69:6 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/CircleSizeCalculator.kt:71:112 Unresolved reference 'Config'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/CircleSizeCalculator.kt:79:6 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/CircleSizeCalculator.kt:88:6 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/CircleSizeCalculator.kt:98:6 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/CircleSizeCalculator.kt:100:82 Unresolved reference 'Config'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/CircleSizeCalculator.kt:108:6 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/CircleSizeCalculator.kt:117:6 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/CircleSizeCalculator.kt:126:6 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/CircleSizeCalculator.kt:127:91 Unresolved reference 'Config'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/CircleSizeCalculator.kt:135:6 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/CircleSizeCalculator.kt:136:85 Unresolved reference 'Config'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/CircleSizeCalculator.kt:144:6 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/CircleSizeCalculator.kt:154:6 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/CircleSizeCalculator.kt:164:6 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/CircleSizeCalculator.kt:175:6 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/CircleSizeCalculator.kt:176:6 Unresolved reference 'JvmOverloads'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/CircleSizeCalculator.kt:187:6 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/CircleSizeCalculator.kt:188:6 Unresolved reference 'JvmOverloads'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/CircleSizeCalculator.kt:199:6 Unresolved reference 'JvmStatic'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/CircleSizeCalculator.kt:200:6 Unresolved reference 'JvmOverloads'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ExecutionOverloads.kt:1:7 Unresolved reference 'JvmName'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ExecutionOverloads.kt:5:8 Unresolved reference 'java'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ExecutionOverloads.kt:15:27 Unresolved reference 'future'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ExecutionOverloads.kt:17:8 Unresolved reference 'ru'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ExecutionOverloads.kt:86:35 Unresolved reference 'GlobalManager'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ExecutionOverloads.kt:91:37 Unresolved reference 'GlobalManager'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ExecutionOverloads.kt:99:23 Unresolved reference 'CompletableFuture'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ExecutionOverloads.kt:100:75 Unresolved reference 'future'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ExecutionOverloads.kt:100:99 Suspend function 'suspend fun Job.cancelAndJoin(): Unit' should be called only from a coroutine or another suspend function.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ExecutionOverloads.kt:101:10 Unresolved reference 'CompletableFuture'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/HitObjectGenerationUtils.kt:57:6 Unresolved reference 'JvmOverloads'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/HitObjectGenerationUtils.kt:100:24 Unresolved reference 'Math'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/HitObjectGenerationUtils.kt:101:25 Unresolved reference 'Math'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/HitObjectGenerationUtils.kt:104:23 Unresolved reference 'Math'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/HitObjectGenerationUtils.kt:105:25 Unresolved reference 'Math'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/HitObjectGenerationUtils.kt:120:6 Unresolved reference 'JvmOverloads'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/HitObjectGenerationUtils.kt:135:6 Unresolved reference 'JvmOverloads'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/HitObjectGenerationUtils.kt:150:6 Unresolved reference 'JvmOverloads'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/HitObjectGenerationUtils.kt:180:6 Unresolved reference 'JvmOverloads'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/HitObjectGenerationUtils.kt:219:6 Unresolved reference 'JvmOverloads'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/HitObjectGenerationUtils.kt:248:25 Overload resolution ambiguity between candidates:
+constructor(value: Int): Vector2
+constructor(pointF: <ERROR TYPE REF: Symbol not found for PointF>): Vector2
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/HitObjectGenerationUtils.kt:281:6 Unresolved reference 'JvmOverloads'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/HitObjectGenerationUtils.kt:318:6 Unresolved reference 'JvmOverloads'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/HitObjectGenerationUtils.kt:325:53 Unresolved reference 'Math'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/HitObjectGenerationUtils.kt:325:61 Unresolved reference 'times' for operator '*'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/HitObjectGenerationUtils.kt:434:77 Unresolved reference 'Math'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/HitObjectGenerationUtils.kt:439:71 Unresolved reference 'Math'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/HitObjectGenerationUtils.kt:510:6 Unresolved reference 'JvmOverloads'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/HitObjectGenerationUtils.kt:558:6 Unresolved reference 'JvmOverloads'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/HitObjectGenerationUtils.kt:578:19 Overload resolution ambiguity between candidates:
+constructor(value: Int): Vector2
+constructor(pointF: <ERROR TYPE REF: Symbol not found for PointF>): Vector2
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/HitObjectGenerationUtils.kt:587:20 Unresolved reference 'div' for operator '/'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/HitObjectGenerationUtils.kt:598:48 Unresolved reference 'Math'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/HitObjectGenerationUtils.kt:600:30 Unresolved reference 'Math'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/HitObjectGenerationUtils.kt:610:10 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/HitObjectGenerationUtils.kt:622:10 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/HitObjectGenerationUtils.kt:630:10 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/HitObjectGenerationUtils.kt:639:10 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/LRUCache.kt:14:5 This type is final, so it cannot be extended.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/LRUCache.kt:14:5 Cannot access 'constructor<K, V>(keysArray: Array<K>, valuesArray: Array<V>?, presenceArray: IntArray, hashArray: IntArray, maxProbeDistance: Int, length: Int): HashMap<K, V>': it is private in 'kotlin/collections/HashMap'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/LRUCache.kt:15:5 'removeEldestEntry' overrides nothing.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ModHashMap.kt:4:8 Unresolved reference 'java'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ModHashMap.kt:7:23 Unresolved reference 'full'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ModHashMap.kt:13:25 Unresolved reference 'ConcurrentHashMap'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ModHashMap.kt:13:43 Unresolved reference 'Class'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ModHashMap.kt:15:30 Unresolved reference 'Class'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ModHashMap.kt:15:60 Too many arguments for 'constructor(): Any'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ModHashMap.kt:17:47 Too many arguments for 'constructor(): Any'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ModHashMap.kt:18:66 Too many arguments for 'constructor(): Any'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ModHashMap.kt:18:83 Too many arguments for 'constructor(): Any'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ModHashMap.kt:21:39 Unresolved reference 'java'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ModHashMap.kt:33:48 Unresolved reference 'java'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ModHashMap.kt:44:53 Unresolved reference 'java'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ModHashMap.kt:44:63 Unresolved reference 'createInstance'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ModHashMap.kt:55:28 Unresolved reference 'Class'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ModHashMap.kt:55:57 Unresolved reference 'getDeclaredConstructor'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ModHashMap.kt:57:5 'put' overrides nothing.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ModHashMap.kt:57:27 Unresolved reference 'Class'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ModHashMap.kt:59:33 Unresolved reference 'java'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ModHashMap.kt:65:24 Cannot infer type for this parameter. Please specify it explicitly.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ModHashMap.kt:65:32 No value passed for parameter 'block'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ModHashMap.kt:67:28 Function 'component1()' is ambiguous for this expression: 
+fun <T> Array<out T>.component1(): T
+fun ByteArray.component1(): Byte
+fun ShortArray.component1(): Short
+fun IntArray.component1(): Int
+fun LongArray.component1(): Long
+fun FloatArray.component1(): Float
+fun DoubleArray.component1(): Double
+fun BooleanArray.component1(): Boolean
+fun CharArray.component1(): Char
+fun <T> List<T>.component1(): T
+fun UIntArray.component1(): UInt
+fun ULongArray.component1(): ULong
+fun UByteArray.component1(): UByte
+fun UShortArray.component1(): UShort
+fun <K, V> Map.Entry<K, V>.component1(): K.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ModHashMap.kt:67:28 Function 'component2()' is ambiguous for this expression: 
+fun <T> Array<out T>.component2(): T
+fun ByteArray.component2(): Byte
+fun ShortArray.component2(): Short
+fun IntArray.component2(): Int
+fun LongArray.component2(): Long
+fun FloatArray.component2(): Float
+fun DoubleArray.component2(): Double
+fun BooleanArray.component2(): Boolean
+fun CharArray.component2(): Char
+fun <T> List<T>.component2(): T
+fun UIntArray.component2(): UInt
+fun ULongArray.component2(): ULong
+fun UByteArray.component2(): UByte
+fun UShortArray.component2(): UShort
+fun <K, V> Map.Entry<K, V>.component2(): V.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ModHashMap.kt:69:54 Unresolved reference 'isCompatibleWith'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ModHashMap.kt:74:16 Unresolved reference 'ConcurrentHashMap'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ModHashMap.kt:74:22 Unresolved reference 'put'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ModHashMap.kt:83:51 Cannot infer type for this parameter. Please specify it explicitly.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ModHashMap.kt:83:51 Unresolved reference. None of the following candidates is applicable because of a receiver type mismatch:
+fun <K> Map<out K, *>.containsKey(key: K): Boolean
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ModHashMap.kt:83:67 Unresolved reference 'java'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ModHashMap.kt:91:32 Unresolved reference 'Class'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ModHashMap.kt:91:50 Cannot infer type for this parameter. Please specify it explicitly.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ModHashMap.kt:91:50 Unresolved reference. None of the following candidates is applicable because of a receiver type mismatch:
+fun <K> Map<out K, *>.containsKey(key: K): Boolean
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ModHashMap.kt:101:54 Overload resolution ambiguity between candidates:
+fun contains(key: KClass<out Mod>): Boolean
+fun contains(key: <ERROR TYPE REF: Symbol not found for Class>): Boolean
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ModHashMap.kt:101:65 Overload resolution ambiguity between candidates:
+fun <T : Mod> get(key: KClass<out T>): T?
+fun <T : Mod> get(key: <ERROR TYPE REF: Symbol not found for Class>): T?
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ModHashMap.kt:109:6 Unresolved reference 'JvmName'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ModHashMap.kt:111:62 Unresolved reference 'java'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ModHashMap.kt:119:6 Unresolved reference 'JvmName'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ModHashMap.kt:121:37 Unresolved reference 'Class'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ModHashMap.kt:128:45 Overload resolution ambiguity between candidates:
+fun <T : Mod> get(key: KClass<out T>): T?
+fun <T : Mod> get(key: <ERROR TYPE REF: Symbol not found for Class>): T?
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ModHashMap.kt:137:40 Overload resolution ambiguity between candidates:
+fun <T : Mod> get(key: KClass<out T>): T?
+fun <T : Mod> get(key: <ERROR TYPE REF: Symbol not found for Class>): T?
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ModHashMap.kt:137:83 Unresolved reference 'java'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ModHashMap.kt:146:59 Unresolved reference 'java'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ModHashMap.kt:154:6 Unresolved reference 'JvmName'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ModHashMap.kt:156:31 Unresolved reference 'Class'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ModHashMap.kt:168:6 Unresolved reference 'JvmOverloads'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ModHashMap.kt:171:9 Cannot access 'val values: Array<String>': it is private in file.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ModHashMap.kt:171:16 Unresolved reference. None of the following candidates is applicable because of a receiver type mismatch:
+fun Iterable<Mod>.serialize(includeNonUserPlayable: Boolean = ..., includeIrrelevantMods: Boolean = ...): String
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ModHashMap.kt:186:29 Unresolved reference 'format'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ModHashMap.kt:186:48 Unresolved reference 'trackRateMultiplier'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ModHashMap.kt:189:27 Cannot infer type for this parameter. Please specify it explicitly.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ModHashMap.kt:189:27 Unresolved reference. None of the following candidates is applicable because of a receiver type mismatch:
+fun <T, R> T.let(block: (T) -> R): R
+    [R|Contract description]
+     <
+        CallsInPlace(block, EXACTLY_ONCE)
+    >
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ModHashMap.kt:189:31 Cannot infer type for this parameter. Please specify it explicitly.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ModHashMap.kt:190:20 Unresolved reference 'ar'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ModHashMap.kt:191:34 Unresolved reference 'format'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ModHashMap.kt:191:44 Unresolved reference 'ar'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ModHashMap.kt:194:20 Unresolved reference 'od'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ModHashMap.kt:195:34 Unresolved reference 'format'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ModHashMap.kt:195:44 Unresolved reference 'od'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ModHashMap.kt:198:20 Unresolved reference 'cs'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ModHashMap.kt:199:34 Unresolved reference 'format'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ModHashMap.kt:199:44 Unresolved reference 'cs'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ModHashMap.kt:202:20 Unresolved reference 'hp'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ModHashMap.kt:203:34 Unresolved reference 'format'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ModHashMap.kt:203:44 Unresolved reference 'hp'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ModHashMap.kt:207:46 Unresolved reference 'followDelay'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ModHashMap.kt:208:31 Unresolved reference 'format'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ModHashMap.kt:208:49 Unresolved reference 'followDelay'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ModHashMap.kt:212:5 'equals' overrides nothing.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ModHashMap.kt:221:13 Unresolved reference 'size'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ModHashMap.kt:221:27 Unresolved reference 'size'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ModHashMap.kt:225:24 Function 'component1()' is ambiguous for this expression: 
+fun <T> Array<out T>.component1(): T
+fun ByteArray.component1(): Byte
+fun ShortArray.component1(): Short
+fun IntArray.component1(): Int
+fun LongArray.component1(): Long
+fun FloatArray.component1(): Float
+fun DoubleArray.component1(): Double
+fun BooleanArray.component1(): Boolean
+fun CharArray.component1(): Char
+fun <T> List<T>.component1(): T
+fun UIntArray.component1(): UInt
+fun ULongArray.component1(): ULong
+fun UByteArray.component1(): UByte
+fun UShortArray.component1(): UShort
+fun <K, V> Map.Entry<K, V>.component1(): K.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ModHashMap.kt:225:24 Function 'component2()' is ambiguous for this expression: 
+fun <T> Array<out T>.component2(): T
+fun ByteArray.component2(): Byte
+fun ShortArray.component2(): Short
+fun IntArray.component2(): Int
+fun LongArray.component2(): Long
+fun FloatArray.component2(): Float
+fun DoubleArray.component2(): Double
+fun BooleanArray.component2(): Boolean
+fun CharArray.component2(): Char
+fun <T> List<T>.component2(): T
+fun UIntArray.component2(): UInt
+fun ULongArray.component2(): ULong
+fun UByteArray.component2(): UByte
+fun UShortArray.component2(): UShort
+fun <K, V> Map.Entry<K, V>.component2(): V.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ModHashMap.kt:225:24 Method 'iterator()' is ambiguous for this expression. Applicable candidates:
+fun <T> Iterator<T>.iterator(): Iterator<T>
+fun <K, V> Map<out K, V>.iterator(): Iterator<Map.Entry<K, V>>
+fun <K, V> MutableMap<K, V>.iterator(): MutableIterator<MutableMap.MutableEntry<K, V>>
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ModHashMap.kt:234:5 'hashCode' overrides nothing.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ModHashMap.kt:237:24 Function 'component1()' is ambiguous for this expression: 
+fun <T> Array<out T>.component1(): T
+fun ByteArray.component1(): Byte
+fun ShortArray.component1(): Short
+fun IntArray.component1(): Int
+fun LongArray.component1(): Long
+fun FloatArray.component1(): Float
+fun DoubleArray.component1(): Double
+fun BooleanArray.component1(): Boolean
+fun CharArray.component1(): Char
+fun <T> List<T>.component1(): T
+fun UIntArray.component1(): UInt
+fun ULongArray.component1(): ULong
+fun UByteArray.component1(): UByte
+fun UShortArray.component1(): UShort
+fun <K, V> Map.Entry<K, V>.component1(): K.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ModHashMap.kt:237:24 Function 'component2()' is ambiguous for this expression: 
+fun <T> Array<out T>.component2(): T
+fun ByteArray.component2(): Byte
+fun ShortArray.component2(): Short
+fun IntArray.component2(): Int
+fun LongArray.component2(): Long
+fun FloatArray.component2(): Float
+fun DoubleArray.component2(): Double
+fun BooleanArray.component2(): Boolean
+fun CharArray.component2(): Char
+fun <T> List<T>.component2(): T
+fun UIntArray.component2(): UInt
+fun ULongArray.component2(): ULong
+fun UByteArray.component2(): UByte
+fun UShortArray.component2(): UShort
+fun <K, V> Map.Entry<K, V>.component2(): V.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ModHashMap.kt:237:24 Method 'iterator()' is ambiguous for this expression. Applicable candidates:
+fun <T> Iterator<T>.iterator(): Iterator<T>
+fun <K, V> Map<out K, V>.iterator(): Iterator<Map.Entry<K, V>>
+fun <K, V> MutableMap<K, V>.iterator(): MutableIterator<MutableMap.MutableEntry<K, V>>
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ModHashMap.kt:249:27 Overload resolution ambiguity between candidates:
+fun contains(key: KClass<out Mod>): Boolean
+fun contains(key: <ERROR TYPE REF: Symbol not found for Class>): Boolean
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ModHashMap.kt:251:38 Overload resolution ambiguity between candidates:
+fun <T : Mod> get(key: KClass<out T>): T?
+fun <T : Mod> get(key: <ERROR TYPE REF: Symbol not found for Class>): T?
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ModHashMap.kt:269:6 Unresolved reference 'JvmOverloads'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ModHashMap.kt:276:27 Overload resolution ambiguity between candidates:
+fun contains(key: KClass<out Mod>): Boolean
+fun contains(key: <ERROR TYPE REF: Symbol not found for Class>): Boolean
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ModHashMap.kt:277:24 Overload resolution ambiguity between candidates:
+fun <T : Mod> get(key: KClass<out T>): T?
+fun <T : Mod> get(key: <ERROR TYPE REF: Symbol not found for Class>): T?
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ModHashMap.kt:284:13 'fun StringBuilder.deleteCharAt(index: Int): StringBuilder' is deprecated. Use deleteAt(index: Int) instead.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ModHashMap.kt:292:24 Function 'component1()' is ambiguous for this expression: 
+fun <T> Array<out T>.component1(): T
+fun ByteArray.component1(): Byte
+fun ShortArray.component1(): Short
+fun IntArray.component1(): Int
+fun LongArray.component1(): Long
+fun FloatArray.component1(): Float
+fun DoubleArray.component1(): Double
+fun BooleanArray.component1(): Boolean
+fun CharArray.component1(): Char
+fun <T> List<T>.component1(): T
+fun UIntArray.component1(): UInt
+fun ULongArray.component1(): ULong
+fun UByteArray.component1(): UByte
+fun UShortArray.component1(): UShort
+fun <K, V> Map.Entry<K, V>.component1(): K.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ModHashMap.kt:292:24 Function 'component2()' is ambiguous for this expression: 
+fun <T> Array<out T>.component2(): T
+fun ByteArray.component2(): Byte
+fun ShortArray.component2(): Short
+fun IntArray.component2(): Int
+fun LongArray.component2(): Long
+fun FloatArray.component2(): Float
+fun DoubleArray.component2(): Double
+fun BooleanArray.component2(): Boolean
+fun CharArray.component2(): Char
+fun <T> List<T>.component2(): T
+fun UIntArray.component2(): UInt
+fun ULongArray.component2(): ULong
+fun UByteArray.component2(): UByte
+fun UShortArray.component2(): UShort
+fun <K, V> Map.Entry<K, V>.component2(): V.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ModHashMap.kt:292:24 Method 'iterator()' is ambiguous for this expression. Applicable candidates:
+fun <T> Iterator<T>.iterator(): Iterator<T>
+fun <K, V> Map<out K, V>.iterator(): Iterator<Map.Entry<K, V>>
+fun <K, V> MutableMap<K, V>.iterator(): MutableIterator<MutableMap.MutableEntry<K, V>>
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ModHashMap.kt:293:13 Unresolved reference. None of the following candidates is applicable because of a receiver type mismatch:
+fun StringBuilder.set(index: Int, value: Char): Unit
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ModHashMap.kt:293:23 Unresolved reference 'deepCopy'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/Mods.kt:1:7 Unresolved reference 'JvmName'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/Mods.kt:69:2 Unresolved reference 'JvmOverloads'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/Mods.kt:103:2 Unresolved reference 'JvmOverloads'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/Mods.kt:126:2 Unresolved reference 'JvmOverloads'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/Mods.kt:127:2 Unresolved reference 'JvmName'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/Mods.kt:146:2 Unresolved reference 'JvmOverloads'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/Mods.kt:157:2 Unresolved reference 'JvmOverloads'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/Mods.kt:158:2 Unresolved reference 'JvmName'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/Mods.kt:178:2 Unresolved reference 'JvmOverloads'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/Mods.kt:179:2 Unresolved reference 'JvmName'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/PathApproximation.kt:5:8 Unresolved reference 'java'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/PathApproximation.kt:31:6 Unresolved reference 'JvmOverloads'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/PathApproximation.kt:50:19 Unresolved reference 'push'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/PathApproximation.kt:57:36 Unresolved reference 'pop'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/PathApproximation.kt:65:29 Unresolved reference 'push'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/PathApproximation.kt:71:72 Unresolved reference 'pop'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/PathApproximation.kt:71:83 Cannot infer type for this parameter. Please specify it explicitly.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/PathApproximation.kt:80:23 Unresolved reference 'push'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/PathApproximation.kt:81:23 Unresolved reference 'push'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/PathApproximation.kt:95:6 Unresolved reference 'JvmOverloads'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/PathApproximation.kt:131:6 Unresolved reference 'JvmOverloads'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/PathApproximation.kt:162:29 Unresolved reference 'Math'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/PathApproximation.kt:175:30 Unresolved reference 'Math'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/PathApproximation.kt:272:13 Unresolved reference 'System'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/Strings.kt:1:7 Unresolved reference 'JvmName'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/Strings.kt:4:8 Unresolved reference 'java'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/Strings.kt:5:8 Unresolved reference 'java'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/Strings.kt:6:8 Unresolved reference 'java'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/Strings.kt:18:2 Unresolved reference 'JvmOverloads'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/Strings.kt:56:19 Unresolved reference 'DecimalFormatSymbols'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/Strings.kt:56:40 Unresolved reference 'Locale'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/Strings.kt:57:18 Unresolved reference 'DecimalFormat'.
+
+> Task :shared:compileKotlinIosArm64 FAILED
+gradle/actions: Writing build results to /Users/runner/work/_temp/.gradle-actions/build-results/__run-1796592926825.json
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':shared:compileKotlinIosArm64'.
+> Compilation finished with errors
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 1m 35s
+1 actionable task: 1 executed
