@@ -1,5 +1,6 @@
 package com.osudroid.beatmaps
 
+import kotlin.jvm.JvmField
 import com.reco1l.framework.*
 
 /**

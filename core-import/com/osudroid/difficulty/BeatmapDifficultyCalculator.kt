@@ -1,5 +1,8 @@
 package com.osudroid.difficulty
 
+import kotlin.jvm.JvmStatic
+import kotlin.jvm.JvmOverloads
+import kotlin.jvm.JvmName
 import com.osudroid.GameMode
 import com.osudroid.beatmaps.Beatmap
 import com.osudroid.beatmaps.DroidPlayableBeatmap

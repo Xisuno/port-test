@@ -554,7 +554,7 @@ object ErrorFunction {
             val absZ = abs(z)
 
             val ln = ln(1 - absZ * absZ)
-            val t1 = 2 / (Math.PI * a) + ln / 2
+            val t1 = 2 / (kotlin.math.PI * a) + ln / 2
             val t2 = ln / a
             val baseApprox = sqrt(t1 * t1 - t2) - t1
 

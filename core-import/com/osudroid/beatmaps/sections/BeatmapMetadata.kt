@@ -1,5 +1,8 @@
 package com.osudroid.beatmaps.sections
 
+import kotlin.jvm.JvmField
+
+
 /**
  * Contains information used to identify a beatmap.
  */

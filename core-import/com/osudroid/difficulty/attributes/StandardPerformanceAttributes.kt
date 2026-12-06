@@ -1,5 +1,8 @@
 package com.osudroid.difficulty.attributes
 
+import kotlin.jvm.JvmField
+
+
 /**
  * A structure containing the osu!standard performance values of a score.
  */

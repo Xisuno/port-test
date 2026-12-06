@@ -2,6 +2,8 @@
 
 package com.osudroid.mods
 
+import kotlin.jvm.JvmStatic
+import kotlin.jvm.JvmOverloads
 import com.osudroid.beatmaps.sections.BeatmapDifficulty
 import com.osudroid.utils.ModHashMap
 import com.osudroid.utils.toFloatWithCommaSeparator

@@ -1,5 +1,7 @@
 package com.osudroid.beatmaps.parser.sections
 
+import kotlin.jvm.JvmStatic
+import kotlin.jvm.JvmOverloads
 import com.osudroid.beatmaps.Beatmap
 import kotlinx.coroutines.CoroutineScope
 

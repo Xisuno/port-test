@@ -1,5 +1,6 @@
 package com.osudroid.utils
 
+import kotlin.jvm.JvmOverloads
 import com.osudroid.math.Precision.almostEquals
 import com.osudroid.math.Vector2
 import java.util.*
@@ -159,7 +160,7 @@ object PathApproximation {
 
         while (thetaEnd < thetaStart) {
             scope?.ensureActive()
-            thetaEnd += 2 * Math.PI
+            thetaEnd += 2 * kotlin.math.PI
         }
 
         var direction = 1.0
@@ -172,7 +173,7 @@ object PathApproximation {
 
         if (orthoX * (b.x - a.x) + orthoY * (b.y - a.y) < 0) {
             direction = -direction
-            thetaRange = 2 * Math.PI - thetaRange
+            thetaRange = 2 * kotlin.math.PI - thetaRange
         }
 
         // We select the amount of points for the approximation by requiring the discrete curvature

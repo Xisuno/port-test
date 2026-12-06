@@ -1,5 +1,6 @@
 package com.osudroid.difficulty.skills
 
+import kotlin.jvm.JvmStatic
 import com.osudroid.difficulty.DifficultyHitObject
 import com.osudroid.difficulty.utils.DifficultyCalculationUtils
 import com.osudroid.mods.Mod

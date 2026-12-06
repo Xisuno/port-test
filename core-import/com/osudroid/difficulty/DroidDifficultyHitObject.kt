@@ -1,5 +1,6 @@
 package com.osudroid.difficulty
 
+import kotlin.jvm.JvmField
 import com.osudroid.beatmaps.DroidHitWindow
 import com.osudroid.beatmaps.PreciseDroidHitWindow
 import com.osudroid.beatmaps.hitobjects.HitCircle

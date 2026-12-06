@@ -1,5 +1,6 @@
 package com.osudroid.beatmaps
 
+import kotlin.jvm.JvmOverloads
 import com.osudroid.GameMode
 import com.osudroid.beatmaps.hitobjects.HitObject
 import com.osudroid.beatmaps.hitobjects.Slider
@@ -31,7 +32,7 @@ import kotlinx.coroutines.ensureActive
  *
  * @param mode The [GameMode] this [Beatmap] was parsed as.
  */
-open class Beatmap(mode: GameMode) : IBeatmap, Cloneable {
+open class Beatmap(mode: GameMode) : IBeatmap {
     /**
      * The [GameMode] this [Beatmap] was parsed as.
      */
@@ -39,12 +40,17 @@ open class Beatmap(mode: GameMode) : IBeatmap, Cloneable {
         private set
 
     override var formatVersion = 14
-    override val general = BeatmapGeneral()
-    override val metadata = BeatmapMetadata()
+    override var general = BeatmapGeneral()
+        private set
+    override var metadata = BeatmapMetadata()
+        private set
     override var difficulty = BeatmapDifficulty()
-    override val events = BeatmapEvents()
-    override val colors = BeatmapColor()
-    override val controlPoints = BeatmapControlPoints()
+    override var events = BeatmapEvents()
+        private set
+    override var colors = BeatmapColor()
+        private set
+    override var controlPoints = BeatmapControlPoints()
+        private set
     override var hitObjects = BeatmapHitObjects()
     override var filePath = ""
     override var md5 = ""
@@ -223,5 +229,20 @@ open class Beatmap(mode: GameMode) : IBeatmap, Cloneable {
         return converted
     }
 
-    public override fun clone() = super.clone() as Beatmap
+    /**
+     * Creates a copy of this [Beatmap]. Like the JVM's `Object.clone`, this is shallow: sections and hit objects are
+     * shared with the original.
+     */
+    fun clone() = Beatmap(mode).also {
+        it.formatVersion = formatVersion
+        it.general = general
+        it.metadata = metadata
+        it.difficulty = difficulty
+        it.events = events
+        it.colors = colors
+        it.controlPoints = controlPoints
+        it.hitObjects = hitObjects
+        it.filePath = filePath
+        it.md5 = md5
+    }
 }

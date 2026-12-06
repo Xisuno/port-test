@@ -1,5 +1,8 @@
 package com.osudroid.beatmaps.timings
 
+import kotlin.jvm.JvmField
+
+
 /**
  * A manager for a type of control point.
  */

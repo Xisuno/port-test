@@ -1,5 +1,8 @@
 package com.osudroid.beatmaps.hitobjects
 
+import kotlin.jvm.JvmStatic
+
+
 /**
  * Types of slider paths.
  */

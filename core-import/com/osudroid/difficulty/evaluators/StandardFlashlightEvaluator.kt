@@ -1,5 +1,6 @@
 package com.osudroid.difficulty.evaluators
 
+import kotlin.jvm.JvmStatic
 import com.osudroid.beatmaps.hitobjects.Slider
 import com.osudroid.beatmaps.hitobjects.Spinner
 import com.osudroid.difficulty.StandardDifficultyHitObject

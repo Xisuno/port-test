@@ -1,5 +1,7 @@
 package com.osudroid.math
 
+import kotlin.jvm.JvmStatic
+import kotlin.jvm.JvmOverloads
 import kotlin.math.abs
 
 /**

@@ -1,5 +1,6 @@
 package com.osudroid.beatmaps
 
+import kotlin.jvm.JvmOverloads
 import kotlin.math.floor
 
 /**

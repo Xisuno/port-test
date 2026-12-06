@@ -299,7 +299,7 @@ class StandardPerformanceCalculator(
 
             // Subtract the deviation provided by tails that land outside the ok hit window from the deviation computed above.
             // This is equivalent to calculating the deviation of a normal distribution truncated at +-okHitWindow.
-            val okHitWindowTailAmount = sqrt(2 / Math.PI) * okWindow *
+            val okHitWindowTailAmount = sqrt(2 / kotlin.math.PI) * okWindow *
                 exp(-0.5 * (okWindow / deviation).pow(2)) / (deviation * ErrorFunction.erfFast(okWindow / (sqrt(2.0) * deviation)))
 
             deviation *= sqrt(1 - okHitWindowTailAmount)

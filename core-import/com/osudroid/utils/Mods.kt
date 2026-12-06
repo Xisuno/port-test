@@ -2,6 +2,8 @@
 
 package com.osudroid.utils
 
+import kotlin.jvm.JvmOverloads
+import kotlin.jvm.JvmName
 import com.osudroid.GameMode
 import com.osudroid.beatmaps.DroidHitWindow
 import com.osudroid.beatmaps.PreciseDroidHitWindow

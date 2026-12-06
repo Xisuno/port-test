@@ -1,5 +1,6 @@
 package com.osudroid.beatmaps.hitobjects
 
+import kotlin.jvm.JvmField
 import java.io.File
 
 /**

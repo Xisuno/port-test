@@ -1,5 +1,6 @@
 package com.osudroid.difficulty.calculator
 
+import kotlin.jvm.JvmField
 import com.osudroid.beatmaps.IBeatmap
 import com.osudroid.beatmaps.hitobjects.Slider
 import com.osudroid.beatmaps.hitobjects.sliderobject.SliderRepeat

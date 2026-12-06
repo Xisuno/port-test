@@ -1,5 +1,8 @@
 package com.osudroid.beatmaps.constants
 
+import kotlin.jvm.JvmStatic
+
+
 /**
  * Available sections in a `.osu` beatmap file.
  */

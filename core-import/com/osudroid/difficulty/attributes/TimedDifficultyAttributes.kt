@@ -1,5 +1,6 @@
 package com.osudroid.difficulty.attributes
 
+import kotlin.jvm.JvmField
 import com.osudroid.difficulty.calculator.DifficultyCalculator
 
 /**

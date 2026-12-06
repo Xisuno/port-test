@@ -1,5 +1,8 @@
 package com.osudroid.beatmaps.sections
 
+import kotlin.jvm.JvmField
+import kotlin.jvm.JvmStatic
+import kotlin.jvm.JvmOverloads
 import kotlin.math.sign
 
 /**
@@ -27,7 +30,7 @@ class BeatmapDifficulty @JvmOverloads constructor(
      */
     @JvmField
     var hp: Float = 5f
-) : Cloneable {
+) {
     /**
      * The circle size of this beatmap in difficulty calculation.
      *
@@ -84,7 +87,7 @@ class BeatmapDifficulty @JvmOverloads constructor(
         sliderTickRate = other.sliderTickRate
     }
 
-    public override fun clone() = super.clone() as BeatmapDifficulty
+    fun clone() = BeatmapDifficulty().also { it.apply(this) }
 
     companion object {
         /**

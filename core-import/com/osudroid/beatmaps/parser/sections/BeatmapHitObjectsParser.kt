@@ -1,5 +1,6 @@
 package com.osudroid.beatmaps.parser.sections
 
+import kotlin.jvm.JvmField
 import com.osudroid.beatmaps.Beatmap
 import com.osudroid.beatmaps.constants.HitObjectType
 import com.osudroid.beatmaps.constants.SampleBank

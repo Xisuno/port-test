@@ -1,5 +1,6 @@
 package com.osudroid.difficulty.calculator
 
+import kotlin.jvm.JvmField
 import com.osudroid.replay.SliderCheesePenalty
 import ru.nsu.ccfit.zuev.osu.scoring.StatisticV2
 

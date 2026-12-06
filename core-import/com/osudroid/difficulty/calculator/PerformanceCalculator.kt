@@ -1,5 +1,7 @@
 package com.osudroid.difficulty.calculator
 
+import kotlin.jvm.JvmField
+import kotlin.jvm.JvmOverloads
 import com.osudroid.beatmaps.Beatmap
 import com.osudroid.difficulty.attributes.DifficultyAttributes
 import com.osudroid.difficulty.attributes.PerformanceAttributes

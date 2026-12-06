@@ -1,5 +1,7 @@
 package com.osudroid.utils
 
+import kotlin.jvm.JvmStatic
+import kotlin.jvm.JvmOverloads
 import com.osudroid.GameMode
 import com.osudroid.beatmaps.hitobjects.HitObject
 import kotlin.math.max

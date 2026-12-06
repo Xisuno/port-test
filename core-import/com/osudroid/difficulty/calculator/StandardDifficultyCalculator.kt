@@ -1,5 +1,6 @@
 package com.osudroid.difficulty.calculator
 
+import kotlin.jvm.JvmStatic
 import com.osudroid.beatmaps.Beatmap
 import com.osudroid.beatmaps.PlayableBeatmap
 import com.osudroid.beatmaps.StandardPlayableBeatmap

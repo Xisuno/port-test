@@ -1,5 +1,9 @@
 package com.osudroid.beatmaps.constants
 
+import kotlin.jvm.JvmField
+import kotlin.jvm.JvmStatic
+
+
 /**
  * Represents various hit object types.
  */

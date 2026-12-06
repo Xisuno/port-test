@@ -1,9 +1,8 @@
 @file:JvmName("StringUtils")
 package com.osudroid.utils
 
-import java.text.DecimalFormat
-import java.text.DecimalFormatSymbols
-import java.util.Locale
+import kotlin.jvm.JvmOverloads
+import kotlin.jvm.JvmName
 
 /**
  * Performs a search of [needle] in this [String] considering cases where other characters exist between consecutive
@@ -49,12 +48,8 @@ fun String.searchContiguously(needle: String, ignoreCase: Boolean = false): Bool
  *
  * @return The parsed [Float] value.
  */
-fun String.toFloatWithCommaSeparator() = try {
-    toFloat()
-} catch (_: Exception) {
-    // Locale.GERMAN uses comma as decimal separator, so we use it for sample
-    val symbols = DecimalFormatSymbols(Locale.GERMAN)
-    val format = DecimalFormat("#,##0.00", symbols)
-
-    format.parse(this)!!.toFloat()
+fun String.toFloatWithCommaSeparator() = toFloatOrNull() ?: run {
+    // Same as the German locale: '.' groups thousands and ',' is the decimal separator.
+    replace(".", "").replace(',', '.').toFloatOrNull()
+        ?: throw NumberFormatException("Unparseable number: \"$this\"")
 }

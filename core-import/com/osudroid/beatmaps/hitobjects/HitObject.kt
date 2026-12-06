@@ -1,5 +1,7 @@
 package com.osudroid.beatmaps.hitobjects
 
+import kotlin.jvm.JvmField
+import kotlin.jvm.JvmOverloads
 import com.osudroid.GameMode
 import com.osudroid.beatmaps.DroidHitWindow
 import com.osudroid.beatmaps.HitWindow

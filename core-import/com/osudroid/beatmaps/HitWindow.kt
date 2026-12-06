@@ -1,5 +1,9 @@
 package com.osudroid.beatmaps
 
+import kotlin.jvm.JvmField
+import kotlin.jvm.JvmOverloads
+
+
 /**
  * Represents a hit window.
  */

@@ -1,5 +1,6 @@
 package com.osudroid.beatmaps.timings
 
+import kotlin.jvm.JvmField
 import com.osudroid.beatmaps.hitobjects.sliderobject.SliderTick
 
 /**

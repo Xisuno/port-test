@@ -1,5 +1,8 @@
 package com.osudroid.beatmaps.hitobjects
 
+import kotlin.jvm.JvmField
+
+
 /**
  * Represents a gameplay hit sample.
  */

@@ -1,5 +1,6 @@
 package com.osudroid.mods
 
+import com.osudroid.compat.format
 import com.osudroid.beatmaps.Beatmap
 import com.osudroid.math.Interpolation
 import kotlin.math.max

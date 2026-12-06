@@ -1,5 +1,6 @@
 package com.osudroid.beatmaps.hitobjects
 
+import kotlin.jvm.JvmOverloads
 import com.osudroid.math.Precision.almostEquals
 import com.osudroid.math.Vector2
 import com.osudroid.utils.PathApproximation

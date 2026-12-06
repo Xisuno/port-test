@@ -1,5 +1,6 @@
 package com.osudroid.difficulty.attributes
 
+import kotlin.jvm.JvmField
 import com.osudroid.beatmaps.hitobjects.HitCircle
 import com.osudroid.beatmaps.hitobjects.Slider
 

@@ -84,7 +84,7 @@ class ModRandom : Mod(), IModApplicableToBeatmap {
                 positionInfo.distanceFromPrevious =
                     (random!!.nextDouble() * HitObjectGenerationUtils.playfieldCenter.y).toFloat()
 
-                positionInfo.relativeAngle = (random!!.nextDouble() * 2 * Math.PI - Math.PI).toFloat()
+                positionInfo.relativeAngle = (random!!.nextDouble() * 2 * kotlin.math.PI - kotlin.math.PI).toFloat()
             } else {
                 // Offsets only the angle of the current hit object if a flow change occurs.
                 var flowChangeOffset = 0f
@@ -150,7 +150,7 @@ class ModRandom : Mod(), IModApplicableToBeatmap {
             (2.16 / (1 + 200 * exp(0.036 * (targetDistance + customOffsetX * 2 - 310))) + 0.5).toFloat() +
             offset + customOffsetY
 
-        val relativeAngle = Math.PI.toFloat() - angle
+        val relativeAngle = kotlin.math.PI.toFloat() - angle
 
         return if (flowDirection) -relativeAngle else relativeAngle
     }

@@ -1,5 +1,6 @@
 package com.osudroid.beatmaps.sections
 
+import kotlin.jvm.JvmField
 import com.osudroid.beatmaps.ComboColor
 import com.reco1l.framework.*
 

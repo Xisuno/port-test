@@ -1,5 +1,9 @@
 package com.osudroid.beatmaps
 
+import kotlin.jvm.JvmStatic
+import kotlin.jvm.JvmOverloads
+
+
 /**
  * Represents an osu!droid hit window.
  */

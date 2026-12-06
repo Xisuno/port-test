@@ -1,5 +1,6 @@
 package com.osudroid.mods
 
+import kotlin.jvm.JvmStatic
 import com.reco1l.framework.*
 
 /**

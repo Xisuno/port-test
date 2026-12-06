@@ -1,5 +1,6 @@
 package com.osudroid.math
 
+import kotlin.jvm.JvmStatic
 import kotlin.math.abs
 import kotlin.random.Random
 

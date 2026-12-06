@@ -1,5 +1,6 @@
 package com.osudroid.beatmaps
 
+import kotlin.jvm.JvmOverloads
 import com.osudroid.GameMode
 import com.osudroid.mods.Mod
 import com.osudroid.mods.ModPrecise

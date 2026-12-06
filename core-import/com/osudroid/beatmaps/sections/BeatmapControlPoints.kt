@@ -1,5 +1,7 @@
 package com.osudroid.beatmaps.sections
 
+import kotlin.jvm.JvmField
+import kotlin.jvm.JvmStatic
 import com.osudroid.beatmaps.timings.DifficultyControlPointManager
 import com.osudroid.beatmaps.timings.EffectControlPointManager
 import com.osudroid.beatmaps.timings.SampleControlPointManager

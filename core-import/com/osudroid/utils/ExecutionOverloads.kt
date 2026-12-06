@@ -2,6 +2,7 @@
 
 package com.osudroid.utils
 
+import kotlin.jvm.JvmName
 import java.util.concurrent.CompletableFuture
 import kotlin.coroutines.EmptyCoroutineContext
 import kotlin.time.Duration.Companion.milliseconds

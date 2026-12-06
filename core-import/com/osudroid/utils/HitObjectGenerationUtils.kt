@@ -1,5 +1,7 @@
 package com.osudroid.utils
 
+import kotlin.jvm.JvmField
+import kotlin.jvm.JvmOverloads
 import com.osudroid.beatmaps.Beatmap
 import com.osudroid.beatmaps.hitobjects.HitCircle
 import com.osudroid.beatmaps.hitobjects.HitObject
@@ -97,12 +99,12 @@ object HitObjectGenerationUtils {
         var diff = destinationAngle - initialAngle
 
         // Normalize angle
-        while (diff < -Math.PI) {
-            diff += 2 * Math.PI.toFloat()
+        while (diff < -kotlin.math.PI) {
+            diff += 2 * kotlin.math.PI.toFloat()
         }
 
-        while (diff > Math.PI) {
-            diff -= 2 * Math.PI.toFloat()
+        while (diff > kotlin.math.PI) {
+            diff -= 2 * kotlin.math.PI.toFloat()
         }
 
         val finalAngle = initialAngle + rotationRatio * diff
@@ -322,7 +324,7 @@ object HitObjectGenerationUtils {
         val x1 = 1 - random.nextDouble()
         val x2 = 1 - random.nextDouble()
 
-        val stdNormal = sqrt(-2 * ln(x1)) * sin(2 * Math.PI * x2)
+        val stdNormal = sqrt(-2 * ln(x1)) * sin(2 * kotlin.math.PI * x2)
 
         return mean + stdDev * stdNormal.toFloat()
     }
@@ -431,12 +433,12 @@ object HitObjectGenerationUtils {
         if (possibleMovementBounds.width < 0 || possibleMovementBounds.height < 0) {
             val currentRotation = getSliderRotation(slider)
             val diff1 = getAngleDifference(workingObject.rotationOriginal, currentRotation)
-            val diff2 = getAngleDifference(workingObject.rotationOriginal + Math.PI.toFloat(), currentRotation)
+            val diff2 = getAngleDifference(workingObject.rotationOriginal + kotlin.math.PI.toFloat(), currentRotation)
 
             if (diff1 < diff2) {
                 rotateSlider(slider, workingObject.rotationOriginal - currentRotation)
             } else {
-                rotateSlider(slider, workingObject.rotationOriginal + Math.PI.toFloat() - currentRotation)
+                rotateSlider(slider, workingObject.rotationOriginal + kotlin.math.PI.toFloat() - currentRotation)
             }
 
             possibleMovementBounds = calculatePossibleMovementBounds(slider, scope)
@@ -592,12 +594,12 @@ object HitObjectGenerationUtils {
      *
      * @param angle1 The first angle.
      * @param angle2 The second angle.
-     * @return THe absolute difference within interval `[0, Math.PI]`.
+     * @return THe absolute difference within interval `[0, kotlin.math.PI]`.
      */
     private fun getAngleDifference(angle1: Float, angle2: Float): Float {
-        val diff = abs(angle1 - angle2) % (2 * Math.PI.toFloat())
+        val diff = abs(angle1 - angle2) % (2 * kotlin.math.PI.toFloat())
 
-        return min(diff, 2 * Math.PI.toFloat() - diff)
+        return min(diff, 2 * kotlin.math.PI.toFloat() - diff)
     }
 
     /**

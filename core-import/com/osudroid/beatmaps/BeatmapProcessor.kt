@@ -1,5 +1,7 @@
 package com.osudroid.beatmaps
 
+import kotlin.jvm.JvmField
+import kotlin.jvm.JvmOverloads
 import com.osudroid.beatmaps.hitobjects.HitCircle
 import com.osudroid.beatmaps.hitobjects.HitObject
 import com.osudroid.beatmaps.hitobjects.Slider

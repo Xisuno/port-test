@@ -1,5 +1,6 @@
 package com.osudroid.difficulty.skills
 
+import kotlin.jvm.JvmField
 import com.osudroid.beatmaps.hitobjects.Slider
 import com.osudroid.difficulty.StandardDifficultyHitObject
 import com.osudroid.difficulty.evaluators.StandardAgilityEvaluator
