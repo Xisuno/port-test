@@ -1,146 +1,38 @@
 Starting a Gradle Daemon (subsequent builds will be faster)
 > Task :shared:checkKotlinGradlePluginConfigurationErrors SKIPPED
+
 > Task :shared:compileKotlinIosArm64
 Downloading native dependencies (LLVM, sysroot etc). This is a one-time action performed only on the first run of the compiler.
 Done.
 Extracting dependency: /Users/runner/.konan/dependencies/cache/llvm-16.0.0-aarch64-macos-essentials-63.tar.gz into /Users/runner/.konan/dependencies
 Done.
 Extracting dependency: /Users/runner/.konan/dependencies/cache/libffi-3.3-1-macos-arm64.tar.gz into /Users/runner/.konan/dependencies
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/Beatmap.kt:23:21 Unresolved reference 'scoring'.
 e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/Beatmap.kt:44:9 Private setters for open properties are prohibited.
 e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/Beatmap.kt:46:9 Private setters for open properties are prohibited.
 e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/Beatmap.kt:49:9 Private setters for open properties are prohibited.
 e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/Beatmap.kt:51:9 Private setters for open properties are prohibited.
 e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/Beatmap.kt:53:9 Private setters for open properties are prohibited.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/Beatmap.kt:73:49 Unresolved reference 'ScoreMultiplierCalculator'.
 e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/Beatmap.kt:73:105 Unresolved reference 'values'.
 e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/Beatmap.kt:75:47 Overload resolution ambiguity between candidates:
 fun contains(key: KClass<out Mod>): Boolean
 fun contains(key: <ERROR TYPE REF: Symbol not found for Class>): Boolean
 e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/Beatmap.kt:88:60 Unresolved reference 'values'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/BeatmapCache.kt:5:21 Unresolved reference 'data'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/BeatmapCache.kt:6:21 Unresolved reference 'data'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/BeatmapCache.kt:10:8 Unresolved reference 'java'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/BeatmapCache.kt:11:8 Unresolved reference 'java'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/BeatmapCache.kt:12:8 Unresolved reference 'java'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/BeatmapCache.kt:13:26 Unresolved reference 'withLock'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/BeatmapCache.kt:15:8 Unresolved reference 'ru'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/BeatmapCache.kt:26:24 Unresolved reference 'ReentrantLock'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/BeatmapCache.kt:44:13 Unresolved reference 'IOException'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/BeatmapCache.kt:44:13 Annotation argument must be a compile-time constant.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/BeatmapCache.kt:46:15 Unresolved reference 'File'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/BeatmapCache.kt:52:19 Unresolved reference 'FileUtils'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/BeatmapCache.kt:56:20 Return type mismatch: expected 'com.osudroid.beatmaps.Beatmap', actual 'kotlin.Any'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/BeatmapCache.kt:76:13 Unresolved reference 'IOException'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/BeatmapCache.kt:76:13 Annotation argument must be a compile-time constant.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/BeatmapCache.kt:78:22 Unresolved reference 'BeatmapInfo'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/BeatmapCache.kt:83:44 Unresolved reference 'md5'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/BeatmapCache.kt:86:20 Return type mismatch: expected 'com.osudroid.beatmaps.Beatmap', actual 'kotlin.Any'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/BeatmapCache.kt:89:20 Unresolved reference 'File'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/BeatmapCache.kt:89:37 Unresolved reference 'path'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/BeatmapCache.kt:92:19 Unresolved reference 'IOException'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/BeatmapCache.kt:92:19 Type mismatch: inferred type is 'ERROR CLASS: Unresolved name: IOException', but 'kotlin.Throwable' was expected.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/BeatmapCache.kt:92:75 Unresolved reference 'path'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/BeatmapCache.kt:95:47 Unresolved reference 'md5'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/BeatmapCache.kt:115:33 Unresolved reference 'BeatmapInfo'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/BeatmapCache.kt:115:71 Unresolved reference 'md5'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/BeatmapCache.kt:123:36 Unresolved reference 'BeatmapSetInfo'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/BeatmapCache.kt:124:24 Unresolved reference 'beatmaps'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/BeatmapCache.kt:125:31 Unresolved reference 'it'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/BeatmapCache.kt:126:34 Unresolved reference 'it'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/BeatmapCache.kt:181:13 Unresolved reference 'IOException'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/BeatmapCache.kt:181:13 Annotation argument must be a compile-time constant.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/BeatmapCache.kt:182:36 Unresolved reference 'File'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/BeatmapCache.kt:183:55 Unresolved reference 'parse'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/ComboColor.kt:18:16 Unresolved reference 'Color4'.
 e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/DroidPlayableBeatmap.kt:16:31 Overload resolution ambiguity between candidates:
 fun contains(key: KClass<out Mod>): Boolean
 fun contains(key: <ERROR TYPE REF: Symbol not found for Class>): Boolean
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/hitobjects/FileHitSampleInfo.kt:4:8 Unresolved reference 'java'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/hitobjects/FileHitSampleInfo.kt:25:16 Unresolved reference 'File'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/hitobjects/HitObject.kt:18:8 Unresolved reference 'ru'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/hitobjects/HitObject.kt:19:8 Unresolved reference 'ru'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/hitobjects/HitObject.kt:200:46 Cannot infer type for this parameter. Please specify it explicitly.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/hitobjects/HitObject.kt:200:53 Overload resolution ambiguity between candidates:
-constructor(value: Int): Vector2
-constructor(pointF: <ERROR TYPE REF: Symbol not found for PointF>): Vector2
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/hitobjects/HitObject.kt:209:21 Overload resolution ambiguity between candidates:
-constructor(value: Float): Vector2
-constructor(pointF: <ERROR TYPE REF: Symbol not found for PointF>): Vector2
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/hitobjects/HitObject.kt:274:33 Unresolved reference 'Config'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/hitobjects/HitObject.kt:274:56 Unresolved reference 'div' for operator '/'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/hitobjects/HitObject.kt:282:44 Cannot infer type for this parameter. Please specify it explicitly.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/hitobjects/HitObject.kt:282:51 Overload resolution ambiguity between candidates:
-constructor(value: Int): Vector2
-constructor(pointF: <ERROR TYPE REF: Symbol not found for PointF>): Vector2
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/hitobjects/HitObject.kt:290:50 Overload resolution ambiguity between candidates:
-constructor(value: Float): Vector2
-constructor(pointF: <ERROR TYPE REF: Symbol not found for PointF>): Vector2
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/hitobjects/HitObject.kt:442:22 Unresolved reference 'Constants'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/hitobjects/HitObject.kt:442:51 Unresolved reference 'Constants'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/hitobjects/HitObject.kt:443:22 Unresolved reference 'Constants'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/hitobjects/HitObject.kt:443:52 Unresolved reference 'Constants'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/hitobjects/HitObject.kt:446:24 Unresolved reference 'Config'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/hitobjects/HitObject.kt:446:48 Unresolved reference 'Constants'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/hitobjects/HitObject.kt:446:76 Unresolved reference 'div' for operator '/'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/hitobjects/HitObject.kt:447:24 Unresolved reference 'Config'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/hitobjects/HitObject.kt:447:49 Unresolved reference 'Constants'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/hitobjects/HitObject.kt:447:78 Unresolved reference 'div' for operator '/'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/hitobjects/SliderPath.kt:220:20 Overload resolution ambiguity between candidates:
-constructor(value: Float): Vector2
-constructor(pointF: <ERROR TYPE REF: Symbol not found for PointF>): Vector2
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/parser/BeatmapParser.kt:4:8 Unresolved reference 'android'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/parser/BeatmapParser.kt:16:8 Unresolved reference 'okio'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/parser/BeatmapParser.kt:17:8 Unresolved reference 'okio'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/parser/BeatmapParser.kt:18:8 Unresolved reference 'okio'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/parser/BeatmapParser.kt:19:8 Unresolved reference 'ru'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/parser/BeatmapParser.kt:20:8 Unresolved reference 'java'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/parser/BeatmapParser.kt:21:8 Unresolved reference 'java'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/parser/BeatmapParser.kt:22:8 Unresolved reference 'java'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/parser/BeatmapParser.kt:34:13 Property must be initialized or be abstract.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/parser/BeatmapParser.kt:34:23 Unresolved reference 'File'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/parser/BeatmapParser.kt:39:13 Property must be initialized or be abstract.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/parser/BeatmapParser.kt:46:13 Property must be initialized or be abstract.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/parser/BeatmapParser.kt:53:23 Unresolved reference 'File'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/parser/BeatmapParser.kt:64:101 Unresolved reference 'File'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/parser/BeatmapParser.kt:77:13 Unresolved reference 'IOException'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/parser/BeatmapParser.kt:77:13 Annotation argument must be a compile-time constant.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/parser/BeatmapParser.kt:78:89 Cannot infer type for this parameter. Please specify it explicitly.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/parser/BeatmapParser.kt:78:95 Cannot infer type for this parameter. Please specify it explicitly.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/parser/BeatmapParser.kt:88:40 Unresolved reference 'FileUtils'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/parser/BeatmapParser.kt:89:32 Unresolved reference 'path'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/parser/BeatmapParser.kt:93:23 Unresolved reference 'readUtf8Line'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/parser/BeatmapParser.kt:93:38 Cannot infer type for this parameter. Please specify it explicitly.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/parser/BeatmapParser.kt:93:43 Cannot infer type for this parameter. Please specify it explicitly.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/parser/BeatmapParser.kt:165:17 Unresolved reference 'Log'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/parser/BeatmapParser.kt:185:35 Unresolved reference 'source'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/parser/BeatmapParser.kt:187:13 Unresolved reference 'IOException'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/parser/BeatmapParser.kt:187:13 Annotation argument must be a compile-time constant.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/parser/BeatmapParser.kt:188:42 Unresolved reference 'BufferedSource'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/parser/BeatmapParser.kt:189:27 Unresolved reference 'readUtf8Line'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/parser/BeatmapParser.kt:189:51 Unresolved reference 'IOException'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/parser/BeatmapParser.kt:189:51 Type mismatch: inferred type is 'ERROR CLASS: Unresolved name: IOException', but 'kotlin.Throwable' was expected.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/parser/BeatmapParser.kt:190:23 Unresolved reference 'Pattern'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/parser/BeatmapParser.kt:193:13 Unresolved reference 'not' for operator '!'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/parser/sections/BeatmapColorParser.kt:23:21 Unresolved reference 'Color4'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/parser/sections/BeatmapEventsParser.kt:42:50 Unresolved reference 'Color4'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/parser/sections/BeatmapHitObjectsParser.kt:109:64 Overload resolution ambiguity between candidates:
-constructor(value: Float): Vector2
-constructor(pointF: <ERROR TYPE REF: Symbol not found for PointF>): Vector2
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/parser/sections/BeatmapKeyValueSectionParser.kt:3:8 Unresolved reference 'android'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/parser/sections/BeatmapKeyValueSectionParser.kt:4:8 Unresolved reference 'java'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/parser/sections/BeatmapKeyValueSectionParser.kt:36:26 Unresolved reference 'TextUtils'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/parser/sections/BeatmapKeyValueSectionParser.kt:36:46 Unresolved reference 'Arrays'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/sections/BeatmapColor.kt:20:28 Unresolved reference 'Color4'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/sections/BeatmapDifficulty.kt:63:10 Unresolved reference 'JvmName'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/sections/BeatmapDifficulty.kt:64:10 Unresolved reference 'JvmName'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/sections/BeatmapEvents.kt:38:26 Unresolved reference 'Color4'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:14:21 Unresolved reference 'replay'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:15:21 Unresolved reference 'replay'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:16:21 Unresolved reference 'replay'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:19:8 Unresolved reference 'ru'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:20:8 Unresolved reference 'ru'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:22:8 Unresolved reference 'ru'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/parser/BeatmapParser.kt:77:89 Cannot infer type for this parameter. Please specify it explicitly.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/parser/BeatmapParser.kt:77:89 Unresolved reference. None of the following candidates is applicable because of a receiver type mismatch:
+fun <T : AutoCloseable?, R> T.use(block: (T) -> R): R
+    [R|Contract description]
+     <
+        CallsInPlace(block, EXACTLY_ONCE)
+    >
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:14:28 Unresolved reference 'SliderCheeseChecker'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:15:28 Unresolved reference 'ThreeFingerChecker'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:16:28 Unresolved reference 'createCursorGroups'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:19:30 Unresolved reference 'scoring'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:20:30 Unresolved reference 'scoring'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:22:30 Unresolved reference 'scoring'.
 e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:48:70 Unresolved reference 'StatisticV2'.
 e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:48:92 Cannot infer type for this parameter. Please specify it explicitly.
 e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:48:92 Unresolved reference. None of the following candidates is applicable because of a receiver type mismatch:
@@ -187,6 +79,18 @@ e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/diffic
 e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:418:15 Unresolved reference 'StatisticV2'.
 e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:441:33 Unresolved reference 'ReplayObjectData'.
 e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:466:33 Unresolved reference 'ReplayObjectData'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:558:63 Argument type mismatch: actual type is 'com.osudroid.utils.LRUCache<kotlin.collections.Set<com.osudroid.mods.Mod>, com.osudroid.difficulty.BeatmapDifficultyCache<com.osudroid.difficulty.attributes.DroidDifficultyAttributes>>', but 'kotlin.collections.HashMap<kotlin.collections.Set<com.osudroid.mods.Mod>, com.osudroid.difficulty.BeatmapDifficultyCache<T>>' was expected.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:566:66 Argument type mismatch: actual type is 'com.osudroid.utils.LRUCache<kotlin.collections.Set<com.osudroid.mods.Mod>, com.osudroid.difficulty.BeatmapDifficultyCache<com.osudroid.difficulty.attributes.StandardDifficultyAttributes>>', but 'kotlin.collections.HashMap<kotlin.collections.Set<com.osudroid.mods.Mod>, com.osudroid.difficulty.BeatmapDifficultyCache<T>>' was expected.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:575:82 Argument type mismatch: actual type is 'com.osudroid.utils.LRUCache<kotlin.collections.Set<com.osudroid.mods.Mod>, com.osudroid.difficulty.BeatmapDifficultyCache<kotlin.Array<com.osudroid.difficulty.attributes.TimedDifficultyAttributes<com.osudroid.difficulty.attributes.DroidDifficultyAttributes>>>>', but 'kotlin.collections.HashMap<kotlin.collections.Set<com.osudroid.mods.Mod>, com.osudroid.difficulty.BeatmapDifficultyCache<T>>' was expected.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:584:85 Argument type mismatch: actual type is 'com.osudroid.utils.LRUCache<kotlin.collections.Set<com.osudroid.mods.Mod>, com.osudroid.difficulty.BeatmapDifficultyCache<kotlin.Array<com.osudroid.difficulty.attributes.TimedDifficultyAttributes<com.osudroid.difficulty.attributes.StandardDifficultyAttributes>>>>', but 'kotlin.collections.HashMap<kotlin.collections.Set<com.osudroid.mods.Mod>, com.osudroid.difficulty.BeatmapDifficultyCache<T>>' was expected.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:593:77 Cannot infer type for this parameter. Please specify it explicitly.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:593:108 Argument type mismatch: actual type is 'com.osudroid.utils.LRUCache<kotlin.collections.Set<com.osudroid.mods.Mod>, com.osudroid.difficulty.BeatmapDifficultyCache<com.osudroid.difficulty.attributes.DroidDifficultyAttributes>>', but 'kotlin.collections.HashMap<kotlin.collections.Set<com.osudroid.mods.Mod>, com.osudroid.difficulty.BeatmapDifficultyCache<T>>' was expected.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:601:62 Cannot infer type for this parameter. Please specify it explicitly.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:601:93 Argument type mismatch: actual type is 'com.osudroid.utils.LRUCache<kotlin.collections.Set<com.osudroid.mods.Mod>, com.osudroid.difficulty.BeatmapDifficultyCache<kotlin.Array<com.osudroid.difficulty.attributes.TimedDifficultyAttributes<com.osudroid.difficulty.attributes.DroidDifficultyAttributes>>>>', but 'kotlin.collections.HashMap<kotlin.collections.Set<com.osudroid.mods.Mod>, com.osudroid.difficulty.BeatmapDifficultyCache<T>>' was expected.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:609:60 Cannot infer type for this parameter. Please specify it explicitly.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:609:94 Argument type mismatch: actual type is 'com.osudroid.utils.LRUCache<kotlin.collections.Set<com.osudroid.mods.Mod>, com.osudroid.difficulty.BeatmapDifficultyCache<com.osudroid.difficulty.attributes.StandardDifficultyAttributes>>', but 'kotlin.collections.HashMap<kotlin.collections.Set<com.osudroid.mods.Mod>, com.osudroid.difficulty.BeatmapDifficultyCache<T>>' was expected.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:617:65 Cannot infer type for this parameter. Please specify it explicitly.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/BeatmapDifficultyCalculator.kt:617:99 Argument type mismatch: actual type is 'com.osudroid.utils.LRUCache<kotlin.collections.Set<com.osudroid.mods.Mod>, com.osudroid.difficulty.BeatmapDifficultyCache<kotlin.Array<com.osudroid.difficulty.attributes.TimedDifficultyAttributes<com.osudroid.difficulty.attributes.StandardDifficultyAttributes>>>>', but 'kotlin.collections.HashMap<kotlin.collections.Set<com.osudroid.mods.Mod>, com.osudroid.difficulty.BeatmapDifficultyCache<T>>' was expected.
 e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/calculator/DifficultyCalculator.kt:255:51 Unresolved reference 'values'.
 e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/calculator/DroidDifficultyCalculator.kt:56:37 Unresolved reference 'values'.
 e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/calculator/DroidDifficultyCalculator.kt:93:33 Unresolved reference 'values'.
@@ -201,9 +105,7 @@ e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/diffic
 e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/calculator/DroidDifficultyCalculator.kt:111:34 Overload resolution ambiguity between candidates:
 fun contains(key: KClass<out Mod>): Boolean
 fun contains(key: <ERROR TYPE REF: Symbol not found for Class>): Boolean
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/calculator/DroidPerformanceCalculationParameters.kt:4:21 Unresolved reference 'replay'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/calculator/DroidPerformanceCalculationParameters.kt:5:8 Unresolved reference 'ru'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/calculator/DroidPerformanceCalculationParameters.kt:21:31 Unresolved reference 'SliderCheesePenalty'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/calculator/DroidPerformanceCalculationParameters.kt:5:30 Unresolved reference 'scoring'.
 e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/calculator/DroidPerformanceCalculationParameters.kt:29:33 Unresolved reference 'StatisticV2'.
 e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/calculator/DroidPerformanceCalculationParameters.kt:32:27 Unresolved reference 'totalScoreWithMultiplier'.
 e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/calculator/DroidPerformanceCalculationParameters.kt:34:52 Unresolved reference 'sliderHeadHits'.
@@ -212,10 +114,8 @@ e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/diffic
 e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/calculator/DroidPerformanceCalculationParameters.kt:36:27 Unresolved reference 'sliderHeadHits'.
 e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/calculator/DroidPerformanceCalculationParameters.kt:36:49 Unresolved reference 'sliderTickHits'.
 e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/calculator/DroidPerformanceCalculationParameters.kt:36:71 Unresolved reference 'sliderRepeatHits'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/calculator/DroidPerformanceCalculator.kt:20:21 Unresolved reference 'replay'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/calculator/DroidPerformanceCalculator.kt:43:39 Unresolved reference 'SliderCheesePenalty'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/calculator/PerformanceCalculationParameters.kt:11:8 Unresolved reference 'ru'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/calculator/PerformanceCalculationParameters.kt:12:8 Unresolved reference 'ru'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/calculator/PerformanceCalculationParameters.kt:11:30 Unresolved reference 'scoring'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/calculator/PerformanceCalculationParameters.kt:12:30 Unresolved reference 'scoring'.
 e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/calculator/PerformanceCalculationParameters.kt:72:48 Unresolved reference 'StatisticV2'.
 e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/calculator/PerformanceCalculationParameters.kt:75:29 Unresolved reference 'StatisticV2'.
 e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/calculator/PerformanceCalculationParameters.kt:76:25 Unresolved reference 'getScoreMaxCombo'.
@@ -242,84 +142,17 @@ e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/diffic
 e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/calculator/StandardDifficultyCalculator.kt:122:34 Overload resolution ambiguity between candidates:
 fun contains(key: KClass<out Mod>): Boolean
 fun contains(key: <ERROR TYPE REF: Symbol not found for Class>): Boolean
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/calculator/StandardPerformanceCalculationParameters.kt:3:8 Unresolved reference 'ru'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/calculator/StandardPerformanceCalculationParameters.kt:3:30 Unresolved reference 'scoring'.
 e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/calculator/StandardPerformanceCalculationParameters.kt:9:33 Unresolved reference 'StatisticV2'.
 e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/calculator/StandardPerformanceCalculationParameters.kt:12:52 Unresolved reference 'sliderTickHits'.
 e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/calculator/StandardPerformanceCalculationParameters.kt:12:80 Unresolved reference 'sliderRepeatHits'.
 e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/calculator/StandardPerformanceCalculationParameters.kt:13:57 Unresolved reference 'sliderTickHits'.
 e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/calculator/StandardPerformanceCalculationParameters.kt:13:79 Unresolved reference 'sliderRepeatHits'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/utils/DroidScoreUtils.kt:7:21 Unresolved reference 'scoring'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/utils/DroidScoreUtils.kt:31:31 Unresolved reference 'ScoreMultiplierCalculator'.
 e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/difficulty/utils/DroidScoreUtils.kt:31:111 Unresolved reference 'values'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/math/Vector2.kt:5:8 Unresolved reference 'android'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/math/Vector2.kt:28:25 Unresolved reference 'PointF'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/math/Vector2.kt:28:47 Unresolved reference 'x'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/math/Vector2.kt:28:57 Unresolved reference 'y'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/math/Vector2.kt:111:22 Unresolved reference 'PointF'.
 e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/APIMod.kt:5:23 Unresolved reference 'full'.
 e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/APIMod.kt:30:53 Unresolved reference 'createInstance'.
 e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:12:23 Unresolved reference 'full'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:13:8 Unresolved reference 'ru'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:22:25 Unresolved reference 'GameMod'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:22:53 Cannot infer type for this parameter. Please specify it explicitly.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:23:9 Unresolved reference 'GameMod'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:23:9 Argument type mismatch: actual type is 'kotlin.Pair<A, B>', but 'kotlin.Pair<K, V>' was expected.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:23:26 Cannot infer type for this parameter. Please specify it explicitly.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:24:9 Unresolved reference 'GameMod'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:24:9 Argument type mismatch: actual type is 'kotlin.Pair<A, B>', but 'kotlin.Pair<K, V>' was expected.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:24:31 Cannot infer type for this parameter. Please specify it explicitly.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:25:9 Unresolved reference 'GameMod'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:25:9 Argument type mismatch: actual type is 'kotlin.Pair<A, B>', but 'kotlin.Pair<K, V>' was expected.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:25:32 Cannot infer type for this parameter. Please specify it explicitly.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:26:9 Unresolved reference 'GameMod'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:26:9 Argument type mismatch: actual type is 'kotlin.Pair<A, B>', but 'kotlin.Pair<K, V>' was expected.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:26:26 Cannot infer type for this parameter. Please specify it explicitly.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:27:9 Unresolved reference 'GameMod'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:27:9 Argument type mismatch: actual type is 'kotlin.Pair<A, B>', but 'kotlin.Pair<K, V>' was expected.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:27:32 Cannot infer type for this parameter. Please specify it explicitly.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:28:9 Unresolved reference 'GameMod'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:28:9 Argument type mismatch: actual type is 'kotlin.Pair<A, B>', but 'kotlin.Pair<K, V>' was expected.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:28:30 Cannot infer type for this parameter. Please specify it explicitly.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:29:9 Unresolved reference 'GameMod'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:29:9 Argument type mismatch: actual type is 'kotlin.Pair<A, B>', but 'kotlin.Pair<K, V>' was expected.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:29:30 Cannot infer type for this parameter. Please specify it explicitly.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:30:9 Unresolved reference 'GameMod'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:30:9 Argument type mismatch: actual type is 'kotlin.Pair<A, B>', but 'kotlin.Pair<K, V>' was expected.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:30:28 Cannot infer type for this parameter. Please specify it explicitly.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:31:9 Unresolved reference 'GameMod'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:31:9 Argument type mismatch: actual type is 'kotlin.Pair<A, B>', but 'kotlin.Pair<K, V>' was expected.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:31:31 Cannot infer type for this parameter. Please specify it explicitly.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:32:9 Unresolved reference 'GameMod'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:32:9 Argument type mismatch: actual type is 'kotlin.Pair<A, B>', but 'kotlin.Pair<K, V>' was expected.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:32:31 Cannot infer type for this parameter. Please specify it explicitly.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:33:9 Unresolved reference 'GameMod'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:33:9 Argument type mismatch: actual type is 'kotlin.Pair<A, B>', but 'kotlin.Pair<K, V>' was expected.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:33:28 Cannot infer type for this parameter. Please specify it explicitly.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:34:9 Unresolved reference 'GameMod'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:34:9 Argument type mismatch: actual type is 'kotlin.Pair<A, B>', but 'kotlin.Pair<K, V>' was expected.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:34:29 Cannot infer type for this parameter. Please specify it explicitly.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:35:9 Unresolved reference 'GameMod'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:35:9 Argument type mismatch: actual type is 'kotlin.Pair<A, B>', but 'kotlin.Pair<K, V>' was expected.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:35:29 Cannot infer type for this parameter. Please specify it explicitly.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:36:9 Unresolved reference 'GameMod'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:36:9 Argument type mismatch: actual type is 'kotlin.Pair<A, B>', but 'kotlin.Pair<K, V>' was expected.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:36:32 Cannot infer type for this parameter. Please specify it explicitly.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:37:9 Unresolved reference 'GameMod'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:37:9 Argument type mismatch: actual type is 'kotlin.Pair<A, B>', but 'kotlin.Pair<K, V>' was expected.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:37:27 Cannot infer type for this parameter. Please specify it explicitly.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:38:9 Unresolved reference 'GameMod'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:38:9 Argument type mismatch: actual type is 'kotlin.Pair<A, B>', but 'kotlin.Pair<K, V>' was expected.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:38:29 Cannot infer type for this parameter. Please specify it explicitly.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:39:9 Unresolved reference 'GameMod'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:39:9 Argument type mismatch: actual type is 'kotlin.Pair<A, B>', but 'kotlin.Pair<K, V>' was expected.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:39:33 Cannot infer type for this parameter. Please specify it explicitly.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:40:9 Unresolved reference 'GameMod'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:40:9 Argument type mismatch: actual type is 'kotlin.Pair<A, B>', but 'kotlin.Pair<K, V>' was expected.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:40:33 Cannot infer type for this parameter. Please specify it explicitly.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:78:32 Unresolved reference 'GameMod'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:81:38 Unresolved reference 'it'.
 e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:81:43 Unresolved reference 'createInstance'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:82:87 Unresolved reference 'it'.
 e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/LegacyModConverter.kt:110:46 Unresolved reference 'createInstance'.
 e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/Mod.kt:5:23 Unresolved reference 'full'.
 e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/Mod.kt:6:23 Unresolved reference 'jvm'.
@@ -341,80 +174,422 @@ e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/M
 e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/Mod.kt:235:51 Cannot infer type for this parameter. Please specify it explicitly.
 e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/Mod.kt:235:56 Cannot infer type for this parameter. Please specify it explicitly.
 e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/Mod.kt:235:61 Unresolved reference 'copyFrom'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModApproachDifferent.kt:3:12 Unresolved reference 'edlplan'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModApproachDifferent.kt:52:38 Unresolved reference 'Easing'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModApproachDifferent.kt:53:39 Unresolved reference 'Easing'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModApproachDifferent.kt:54:38 Unresolved reference 'Easing'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModApproachDifferent.kt:55:38 Unresolved reference 'Easing'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModApproachDifferent.kt:56:43 Unresolved reference 'Easing'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModApproachDifferent.kt:57:43 Unresolved reference 'Easing'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModApproachDifferent.kt:58:43 Unresolved reference 'Easing'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModApproachDifferent.kt:59:43 Unresolved reference 'Easing'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModApproachDifferent.kt:60:43 Unresolved reference 'Easing'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModApproachDifferent.kt:61:43 Unresolved reference 'Easing'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModApproachDifferent.kt:62:40 Unresolved reference 'Easing'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModApproachDifferent.kt:63:41 Unresolved reference 'Easing'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModApproachDifferent.kt:64:43 Unresolved reference 'Easing'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModFlashlight.kt:52:10 Unresolved reference 'JvmName'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModHidden.kt:36:10 Unresolved reference 'JvmName'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModMuted.kt:19:10 Unresolved reference 'JvmName'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModMuted.kt:45:10 Unresolved reference 'JvmName'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModMuted.kt:66:10 Unresolved reference 'JvmName'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModSynesthesia.kt:23:44 Unresolved reference 'Color4'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModSynesthesia.kt:25:41 Cannot infer type for this parameter. Please specify it explicitly.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModSynesthesia.kt:25:41 Not enough information to infer type argument for 'V'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModSynesthesia.kt:26:15 Cannot infer type for this parameter. Please specify it explicitly.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModSynesthesia.kt:26:15 Not enough information to infer type argument for 'B'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModSynesthesia.kt:26:18 Unresolved reference 'Color4'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModSynesthesia.kt:27:15 Cannot infer type for this parameter. Please specify it explicitly.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModSynesthesia.kt:27:15 Not enough information to infer type argument for 'B'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModSynesthesia.kt:27:18 Unresolved reference 'Color4'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModSynesthesia.kt:28:15 Cannot infer type for this parameter. Please specify it explicitly.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModSynesthesia.kt:28:15 Not enough information to infer type argument for 'B'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModSynesthesia.kt:28:18 Unresolved reference 'Color4'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModSynesthesia.kt:29:15 Cannot infer type for this parameter. Please specify it explicitly.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModSynesthesia.kt:29:15 Not enough information to infer type argument for 'B'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModSynesthesia.kt:29:18 Unresolved reference 'Color4'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModSynesthesia.kt:30:15 Cannot infer type for this parameter. Please specify it explicitly.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModSynesthesia.kt:30:15 Not enough information to infer type argument for 'B'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModSynesthesia.kt:30:18 Unresolved reference 'Color4'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModSynesthesia.kt:31:15 Cannot infer type for this parameter. Please specify it explicitly.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModSynesthesia.kt:31:15 Not enough information to infer type argument for 'B'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModSynesthesia.kt:31:18 Unresolved reference 'Color4'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModSynesthesia.kt:32:16 Cannot infer type for this parameter. Please specify it explicitly.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModSynesthesia.kt:32:16 Not enough information to infer type argument for 'B'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModSynesthesia.kt:32:19 Unresolved reference 'Color4'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModSynesthesia.kt:33:16 Cannot infer type for this parameter. Please specify it explicitly.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModSynesthesia.kt:33:16 Not enough information to infer type argument for 'B'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModSynesthesia.kt:33:19 Unresolved reference 'Color4'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/ModSynesthesia.kt:36:43 Unresolved reference 'Color4'.
 e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/settings/EnumModSetting.kt:17:41 Unresolved reference 'javaClass'.
 e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/settings/ModSetting.kt:9:8 Unresolved reference 'org'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/settings/NumberModSetting.kt:36:10 Unresolved reference 'JvmName'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/CircleSizeCalculator.kt:8:8 Unresolved reference 'ru'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/CircleSizeCalculator.kt:73:112 Unresolved reference 'Config'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/CircleSizeCalculator.kt:102:82 Unresolved reference 'Config'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/CircleSizeCalculator.kt:129:91 Unresolved reference 'Config'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/CircleSizeCalculator.kt:138:85 Unresolved reference 'Config'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ExecutionOverloads.kt:6:8 Unresolved reference 'java'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ExecutionOverloads.kt:16:27 Unresolved reference 'future'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ExecutionOverloads.kt:18:8 Unresolved reference 'ru'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ExecutionOverloads.kt:87:35 Unresolved reference 'GlobalManager'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ExecutionOverloads.kt:92:37 Unresolved reference 'GlobalManager'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ExecutionOverloads.kt:100:23 Unresolved reference 'CompletableFuture'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ExecutionOverloads.kt:101:75 Unresolved reference 'future'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ExecutionOverloads.kt:101:99 Suspend function 'suspend fun Job.cancelAndJoin(): Unit' should be called only from a coroutine or another suspend function.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ExecutionOverloads.kt:102:10 Unresolved reference 'CompletableFuture'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/HitObjectGenerationUtils.kt:250:25 Overload resolution ambiguity between candidates:
-constructor(value: Int): Vector2
-constructor(pointF: <ERROR TYPE REF: Symbol not found for PointF>): Vector2
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/HitObjectGenerationUtils.kt:580:19 Overload resolution ambiguity between candidates:
-constructor(value: Int): Vector2
-constructor(pointF: <ERROR TYPE REF: Symbol not found for PointF>): Vector2
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/HitObjectGenerationUtils.kt:589:20 Unresolved reference 'div' for operator '/'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/LRUCache.kt:14:5 This type is final, so it cannot be extended.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/LRUCache.kt:14:5 Cannot access 'constructor<K, V>(keysArray: Array<K>, valuesArray: Array<V>?, presenceArray: IntArray, hashArray: IntArray, maxProbeDistance: Int, length: Int): HashMap<K, V>': it is private in 'kotlin/collections/HashMap'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/LRUCache.kt:15:5 'removeEldestEntry' overrides nothing.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/replay/SliderCheesePenalty.kt:14:6 Unresolved reference 'JvmField'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/scoring/ScoreMultiplierCalculator.kt:15:34 Unresolved reference 'JvmOverloads'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/scoring/ScoreMultiplierCalculator.kt:16:5 Unresolved reference 'BaseScoreMultiplierCalculator'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/scoring/ScoreMultiplierCalculator.kt:23:9 None of the following candidates is applicable:
+fun <T> Array<out T>.single(): T
+fun ByteArray.single(): Byte
+fun ShortArray.single(): Short
+fun IntArray.single(): Int
+fun LongArray.single(): Long
+fun FloatArray.single(): Float
+fun DoubleArray.single(): Double
+fun BooleanArray.single(): Boolean
+fun CharArray.single(): Char
+fun <T> Array<out T>.single(predicate: (T) -> Boolean): T
+fun ByteArray.single(predicate: (Byte) -> Boolean): Byte
+fun ShortArray.single(predicate: (Short) -> Boolean): Short
+fun IntArray.single(predicate: (Int) -> Boolean): Int
+fun LongArray.single(predicate: (Long) -> Boolean): Long
+fun FloatArray.single(predicate: (Float) -> Boolean): Float
+fun DoubleArray.single(predicate: (Double) -> Boolean): Double
+fun BooleanArray.single(predicate: (Boolean) -> Boolean): Boolean
+fun CharArray.single(predicate: (Char) -> Boolean): Char
+fun UIntArray.single(predicate: (UInt) -> Boolean): UInt
+fun ULongArray.single(predicate: (ULong) -> Boolean): ULong
+fun UByteArray.single(predicate: (UByte) -> Boolean): UByte
+fun UShortArray.single(predicate: (UShort) -> Boolean): UShort
+fun CharSequence.single(predicate: (Char) -> Boolean): Char
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/scoring/ScoreMultiplierCalculator.kt:24:9 None of the following candidates is applicable:
+fun <T> Array<out T>.single(): T
+fun ByteArray.single(): Byte
+fun ShortArray.single(): Short
+fun IntArray.single(): Int
+fun LongArray.single(): Long
+fun FloatArray.single(): Float
+fun DoubleArray.single(): Double
+fun BooleanArray.single(): Boolean
+fun CharArray.single(): Char
+fun <T> Array<out T>.single(predicate: (T) -> Boolean): T
+fun ByteArray.single(predicate: (Byte) -> Boolean): Byte
+fun ShortArray.single(predicate: (Short) -> Boolean): Short
+fun IntArray.single(predicate: (Int) -> Boolean): Int
+fun LongArray.single(predicate: (Long) -> Boolean): Long
+fun FloatArray.single(predicate: (Float) -> Boolean): Float
+fun DoubleArray.single(predicate: (Double) -> Boolean): Double
+fun BooleanArray.single(predicate: (Boolean) -> Boolean): Boolean
+fun CharArray.single(predicate: (Char) -> Boolean): Char
+fun UIntArray.single(predicate: (UInt) -> Boolean): UInt
+fun ULongArray.single(predicate: (ULong) -> Boolean): ULong
+fun UByteArray.single(predicate: (UByte) -> Boolean): UByte
+fun UShortArray.single(predicate: (UShort) -> Boolean): UShort
+fun CharSequence.single(predicate: (Char) -> Boolean): Char
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/scoring/ScoreMultiplierCalculator.kt:25:9 None of the following candidates is applicable:
+fun <T> Array<out T>.single(): T
+fun ByteArray.single(): Byte
+fun ShortArray.single(): Short
+fun IntArray.single(): Int
+fun LongArray.single(): Long
+fun FloatArray.single(): Float
+fun DoubleArray.single(): Double
+fun BooleanArray.single(): Boolean
+fun CharArray.single(): Char
+fun <T> Array<out T>.single(predicate: (T) -> Boolean): T
+fun ByteArray.single(predicate: (Byte) -> Boolean): Byte
+fun ShortArray.single(predicate: (Short) -> Boolean): Short
+fun IntArray.single(predicate: (Int) -> Boolean): Int
+fun LongArray.single(predicate: (Long) -> Boolean): Long
+fun FloatArray.single(predicate: (Float) -> Boolean): Float
+fun DoubleArray.single(predicate: (Double) -> Boolean): Double
+fun BooleanArray.single(predicate: (Boolean) -> Boolean): Boolean
+fun CharArray.single(predicate: (Char) -> Boolean): Char
+fun UIntArray.single(predicate: (UInt) -> Boolean): UInt
+fun ULongArray.single(predicate: (ULong) -> Boolean): ULong
+fun UByteArray.single(predicate: (UByte) -> Boolean): UByte
+fun UShortArray.single(predicate: (UShort) -> Boolean): UShort
+fun CharSequence.single(predicate: (Char) -> Boolean): Char
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/scoring/ScoreMultiplierCalculator.kt:31:9 None of the following candidates is applicable:
+fun <T> Array<out T>.single(): T
+fun ByteArray.single(): Byte
+fun ShortArray.single(): Short
+fun IntArray.single(): Int
+fun LongArray.single(): Long
+fun FloatArray.single(): Float
+fun DoubleArray.single(): Double
+fun BooleanArray.single(): Boolean
+fun CharArray.single(): Char
+fun <T> Array<out T>.single(predicate: (T) -> Boolean): T
+fun ByteArray.single(predicate: (Byte) -> Boolean): Byte
+fun ShortArray.single(predicate: (Short) -> Boolean): Short
+fun IntArray.single(predicate: (Int) -> Boolean): Int
+fun LongArray.single(predicate: (Long) -> Boolean): Long
+fun FloatArray.single(predicate: (Float) -> Boolean): Float
+fun DoubleArray.single(predicate: (Double) -> Boolean): Double
+fun BooleanArray.single(predicate: (Boolean) -> Boolean): Boolean
+fun CharArray.single(predicate: (Char) -> Boolean): Char
+fun UIntArray.single(predicate: (UInt) -> Boolean): UInt
+fun ULongArray.single(predicate: (ULong) -> Boolean): ULong
+fun UByteArray.single(predicate: (UByte) -> Boolean): UByte
+fun UShortArray.single(predicate: (UShort) -> Boolean): UShort
+fun CharSequence.single(predicate: (Char) -> Boolean): Char
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/scoring/ScoreMultiplierCalculator.kt:32:9 None of the following candidates is applicable:
+fun <T> Array<out T>.single(): T
+fun ByteArray.single(): Byte
+fun ShortArray.single(): Short
+fun IntArray.single(): Int
+fun LongArray.single(): Long
+fun FloatArray.single(): Float
+fun DoubleArray.single(): Double
+fun BooleanArray.single(): Boolean
+fun CharArray.single(): Char
+fun <T> Array<out T>.single(predicate: (T) -> Boolean): T
+fun ByteArray.single(predicate: (Byte) -> Boolean): Byte
+fun ShortArray.single(predicate: (Short) -> Boolean): Short
+fun IntArray.single(predicate: (Int) -> Boolean): Int
+fun LongArray.single(predicate: (Long) -> Boolean): Long
+fun FloatArray.single(predicate: (Float) -> Boolean): Float
+fun DoubleArray.single(predicate: (Double) -> Boolean): Double
+fun BooleanArray.single(predicate: (Boolean) -> Boolean): Boolean
+fun CharArray.single(predicate: (Char) -> Boolean): Char
+fun UIntArray.single(predicate: (UInt) -> Boolean): UInt
+fun ULongArray.single(predicate: (ULong) -> Boolean): ULong
+fun UByteArray.single(predicate: (UByte) -> Boolean): UByte
+fun UShortArray.single(predicate: (UShort) -> Boolean): UShort
+fun CharSequence.single(predicate: (Char) -> Boolean): Char
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/scoring/ScoreMultiplierCalculator.kt:33:9 None of the following candidates is applicable:
+fun <T> Array<out T>.single(): T
+fun ByteArray.single(): Byte
+fun ShortArray.single(): Short
+fun IntArray.single(): Int
+fun LongArray.single(): Long
+fun FloatArray.single(): Float
+fun DoubleArray.single(): Double
+fun BooleanArray.single(): Boolean
+fun CharArray.single(): Char
+fun <T> Array<out T>.single(predicate: (T) -> Boolean): T
+fun ByteArray.single(predicate: (Byte) -> Boolean): Byte
+fun ShortArray.single(predicate: (Short) -> Boolean): Short
+fun IntArray.single(predicate: (Int) -> Boolean): Int
+fun LongArray.single(predicate: (Long) -> Boolean): Long
+fun FloatArray.single(predicate: (Float) -> Boolean): Float
+fun DoubleArray.single(predicate: (Double) -> Boolean): Double
+fun BooleanArray.single(predicate: (Boolean) -> Boolean): Boolean
+fun CharArray.single(predicate: (Char) -> Boolean): Char
+fun UIntArray.single(predicate: (UInt) -> Boolean): UInt
+fun ULongArray.single(predicate: (ULong) -> Boolean): ULong
+fun UByteArray.single(predicate: (UByte) -> Boolean): UByte
+fun UShortArray.single(predicate: (UShort) -> Boolean): UShort
+fun CharSequence.single(predicate: (Char) -> Boolean): Char
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/scoring/ScoreMultiplierCalculator.kt:33:29 Unresolved reference. None of the following candidates is applicable because of a receiver type mismatch:
+fun ModHidden.hiddenMultiplier(): Double
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/scoring/ScoreMultiplierCalculator.kt:34:9 None of the following candidates is applicable:
+fun <T> Array<out T>.single(): T
+fun ByteArray.single(): Byte
+fun ShortArray.single(): Short
+fun IntArray.single(): Int
+fun LongArray.single(): Long
+fun FloatArray.single(): Float
+fun DoubleArray.single(): Double
+fun BooleanArray.single(): Boolean
+fun CharArray.single(): Char
+fun <T> Array<out T>.single(predicate: (T) -> Boolean): T
+fun ByteArray.single(predicate: (Byte) -> Boolean): Byte
+fun ShortArray.single(predicate: (Short) -> Boolean): Short
+fun IntArray.single(predicate: (Int) -> Boolean): Int
+fun LongArray.single(predicate: (Long) -> Boolean): Long
+fun FloatArray.single(predicate: (Float) -> Boolean): Float
+fun DoubleArray.single(predicate: (Double) -> Boolean): Double
+fun BooleanArray.single(predicate: (Boolean) -> Boolean): Boolean
+fun CharArray.single(predicate: (Char) -> Boolean): Char
+fun UIntArray.single(predicate: (UInt) -> Boolean): UInt
+fun ULongArray.single(predicate: (ULong) -> Boolean): ULong
+fun UByteArray.single(predicate: (UByte) -> Boolean): UByte
+fun UShortArray.single(predicate: (UShort) -> Boolean): UShort
+fun CharSequence.single(predicate: (Char) -> Boolean): Char
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/scoring/ScoreMultiplierCalculator.kt:35:9 Unresolved reference 'combination'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/scoring/ScoreMultiplierCalculator.kt:35:54 Cannot infer type for this parameter. Please specify it explicitly.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/scoring/ScoreMultiplierCalculator.kt:35:66 Cannot infer type for this parameter. Please specify it explicitly.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/scoring/ScoreMultiplierCalculator.kt:36:9 None of the following candidates is applicable:
+fun <T> Array<out T>.single(): T
+fun ByteArray.single(): Byte
+fun ShortArray.single(): Short
+fun IntArray.single(): Int
+fun LongArray.single(): Long
+fun FloatArray.single(): Float
+fun DoubleArray.single(): Double
+fun BooleanArray.single(): Boolean
+fun CharArray.single(): Char
+fun <T> Array<out T>.single(predicate: (T) -> Boolean): T
+fun ByteArray.single(predicate: (Byte) -> Boolean): Byte
+fun ShortArray.single(predicate: (Short) -> Boolean): Short
+fun IntArray.single(predicate: (Int) -> Boolean): Int
+fun LongArray.single(predicate: (Long) -> Boolean): Long
+fun FloatArray.single(predicate: (Float) -> Boolean): Float
+fun DoubleArray.single(predicate: (Double) -> Boolean): Double
+fun BooleanArray.single(predicate: (Boolean) -> Boolean): Boolean
+fun CharArray.single(predicate: (Char) -> Boolean): Char
+fun UIntArray.single(predicate: (UInt) -> Boolean): UInt
+fun ULongArray.single(predicate: (ULong) -> Boolean): ULong
+fun UByteArray.single(predicate: (UByte) -> Boolean): UByte
+fun UShortArray.single(predicate: (UShort) -> Boolean): UShort
+fun CharSequence.single(predicate: (Char) -> Boolean): Char
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/scoring/ScoreMultiplierCalculator.kt:36:33 Unresolved reference. None of the following candidates is applicable because of a receiver type mismatch:
+fun ModFlashlight.flashlightMultiplier(): Double
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/scoring/ScoreMultiplierCalculator.kt:42:9 None of the following candidates is applicable:
+fun <T> Array<out T>.single(): T
+fun ByteArray.single(): Byte
+fun ShortArray.single(): Short
+fun IntArray.single(): Int
+fun LongArray.single(): Long
+fun FloatArray.single(): Float
+fun DoubleArray.single(): Double
+fun BooleanArray.single(): Boolean
+fun CharArray.single(): Char
+fun <T> Array<out T>.single(predicate: (T) -> Boolean): T
+fun ByteArray.single(predicate: (Byte) -> Boolean): Byte
+fun ShortArray.single(predicate: (Short) -> Boolean): Short
+fun IntArray.single(predicate: (Int) -> Boolean): Int
+fun LongArray.single(predicate: (Long) -> Boolean): Long
+fun FloatArray.single(predicate: (Float) -> Boolean): Float
+fun DoubleArray.single(predicate: (Double) -> Boolean): Double
+fun BooleanArray.single(predicate: (Boolean) -> Boolean): Boolean
+fun CharArray.single(predicate: (Char) -> Boolean): Char
+fun UIntArray.single(predicate: (UInt) -> Boolean): UInt
+fun ULongArray.single(predicate: (ULong) -> Boolean): ULong
+fun UByteArray.single(predicate: (UByte) -> Boolean): UByte
+fun UShortArray.single(predicate: (UShort) -> Boolean): UShort
+fun CharSequence.single(predicate: (Char) -> Boolean): Char
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/scoring/ScoreMultiplierCalculator.kt:42:39 Unresolved reference. None of the following candidates is applicable because of a receiver type mismatch:
+fun ModDifficultyAdjust.difficultyAdjustMultiplier(): Double
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/scoring/ScoreMultiplierCalculator.kt:43:9 Unresolved reference 'group'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/scoring/ScoreMultiplierCalculator.kt:43:32 Unresolved reference. None of the following candidates is applicable because of a receiver type mismatch:
+fun Iterable<ModRateAdjust>.rateAdjustMultiplier(): Double
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/scoring/ScoreMultiplierCalculator.kt:49:9 None of the following candidates is applicable:
+fun <T> Array<out T>.single(): T
+fun ByteArray.single(): Byte
+fun ShortArray.single(): Short
+fun IntArray.single(): Int
+fun LongArray.single(): Long
+fun FloatArray.single(): Float
+fun DoubleArray.single(): Double
+fun BooleanArray.single(): Boolean
+fun CharArray.single(): Char
+fun <T> Array<out T>.single(predicate: (T) -> Boolean): T
+fun ByteArray.single(predicate: (Byte) -> Boolean): Byte
+fun ShortArray.single(predicate: (Short) -> Boolean): Short
+fun IntArray.single(predicate: (Int) -> Boolean): Int
+fun LongArray.single(predicate: (Long) -> Boolean): Long
+fun FloatArray.single(predicate: (Float) -> Boolean): Float
+fun DoubleArray.single(predicate: (Double) -> Boolean): Double
+fun BooleanArray.single(predicate: (Boolean) -> Boolean): Boolean
+fun CharArray.single(predicate: (Char) -> Boolean): Char
+fun UIntArray.single(predicate: (UInt) -> Boolean): UInt
+fun ULongArray.single(predicate: (ULong) -> Boolean): ULong
+fun UByteArray.single(predicate: (UByte) -> Boolean): UByte
+fun UShortArray.single(predicate: (UShort) -> Boolean): UShort
+fun CharSequence.single(predicate: (Char) -> Boolean): Char
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/scoring/ScoreMultiplierCalculator.kt:50:9 None of the following candidates is applicable:
+fun <T> Array<out T>.single(): T
+fun ByteArray.single(): Byte
+fun ShortArray.single(): Short
+fun IntArray.single(): Int
+fun LongArray.single(): Long
+fun FloatArray.single(): Float
+fun DoubleArray.single(): Double
+fun BooleanArray.single(): Boolean
+fun CharArray.single(): Char
+fun <T> Array<out T>.single(predicate: (T) -> Boolean): T
+fun ByteArray.single(predicate: (Byte) -> Boolean): Byte
+fun ShortArray.single(predicate: (Short) -> Boolean): Short
+fun IntArray.single(predicate: (Int) -> Boolean): Int
+fun LongArray.single(predicate: (Long) -> Boolean): Long
+fun FloatArray.single(predicate: (Float) -> Boolean): Float
+fun DoubleArray.single(predicate: (Double) -> Boolean): Double
+fun BooleanArray.single(predicate: (Boolean) -> Boolean): Boolean
+fun CharArray.single(predicate: (Char) -> Boolean): Char
+fun UIntArray.single(predicate: (UInt) -> Boolean): UInt
+fun ULongArray.single(predicate: (ULong) -> Boolean): ULong
+fun UByteArray.single(predicate: (UByte) -> Boolean): UByte
+fun UShortArray.single(predicate: (UShort) -> Boolean): UShort
+fun CharSequence.single(predicate: (Char) -> Boolean): Char
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/scoring/ScoreMultiplierCalculator.kt:56:9 None of the following candidates is applicable:
+fun <T> Array<out T>.single(): T
+fun ByteArray.single(): Byte
+fun ShortArray.single(): Short
+fun IntArray.single(): Int
+fun LongArray.single(): Long
+fun FloatArray.single(): Float
+fun DoubleArray.single(): Double
+fun BooleanArray.single(): Boolean
+fun CharArray.single(): Char
+fun <T> Array<out T>.single(predicate: (T) -> Boolean): T
+fun ByteArray.single(predicate: (Byte) -> Boolean): Byte
+fun ShortArray.single(predicate: (Short) -> Boolean): Short
+fun IntArray.single(predicate: (Int) -> Boolean): Int
+fun LongArray.single(predicate: (Long) -> Boolean): Long
+fun FloatArray.single(predicate: (Float) -> Boolean): Float
+fun DoubleArray.single(predicate: (Double) -> Boolean): Double
+fun BooleanArray.single(predicate: (Boolean) -> Boolean): Boolean
+fun CharArray.single(predicate: (Char) -> Boolean): Char
+fun UIntArray.single(predicate: (UInt) -> Boolean): UInt
+fun ULongArray.single(predicate: (ULong) -> Boolean): ULong
+fun UByteArray.single(predicate: (UByte) -> Boolean): UByte
+fun UShortArray.single(predicate: (UShort) -> Boolean): UShort
+fun CharSequence.single(predicate: (Char) -> Boolean): Char
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/scoring/ScoreMultiplierCalculator.kt:56:29 Unresolved reference. None of the following candidates is applicable because of a receiver type mismatch:
+fun ModTimeRamp.timeRampMultiplier(): Double
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/scoring/ScoreMultiplierCalculator.kt:57:9 None of the following candidates is applicable:
+fun <T> Array<out T>.single(): T
+fun ByteArray.single(): Byte
+fun ShortArray.single(): Short
+fun IntArray.single(): Int
+fun LongArray.single(): Long
+fun FloatArray.single(): Float
+fun DoubleArray.single(): Double
+fun BooleanArray.single(): Boolean
+fun CharArray.single(): Char
+fun <T> Array<out T>.single(predicate: (T) -> Boolean): T
+fun ByteArray.single(predicate: (Byte) -> Boolean): Byte
+fun ShortArray.single(predicate: (Short) -> Boolean): Short
+fun IntArray.single(predicate: (Int) -> Boolean): Int
+fun LongArray.single(predicate: (Long) -> Boolean): Long
+fun FloatArray.single(predicate: (Float) -> Boolean): Float
+fun DoubleArray.single(predicate: (Double) -> Boolean): Double
+fun BooleanArray.single(predicate: (Boolean) -> Boolean): Boolean
+fun CharArray.single(predicate: (Char) -> Boolean): Char
+fun UIntArray.single(predicate: (UInt) -> Boolean): UInt
+fun ULongArray.single(predicate: (ULong) -> Boolean): ULong
+fun UByteArray.single(predicate: (UByte) -> Boolean): UByte
+fun UShortArray.single(predicate: (UShort) -> Boolean): UShort
+fun CharSequence.single(predicate: (Char) -> Boolean): Char
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/scoring/ScoreMultiplierCalculator.kt:57:31 Unresolved reference. None of the following candidates is applicable because of a receiver type mismatch:
+fun ModTimeRamp.timeRampMultiplier(): Double
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/scoring/ScoreMultiplierCalculator.kt:58:9 None of the following candidates is applicable:
+fun <T> Array<out T>.single(): T
+fun ByteArray.single(): Byte
+fun ShortArray.single(): Short
+fun IntArray.single(): Int
+fun LongArray.single(): Long
+fun FloatArray.single(): Float
+fun DoubleArray.single(): Double
+fun BooleanArray.single(): Boolean
+fun CharArray.single(): Char
+fun <T> Array<out T>.single(predicate: (T) -> Boolean): T
+fun ByteArray.single(predicate: (Byte) -> Boolean): Byte
+fun ShortArray.single(predicate: (Short) -> Boolean): Short
+fun IntArray.single(predicate: (Int) -> Boolean): Int
+fun LongArray.single(predicate: (Long) -> Boolean): Long
+fun FloatArray.single(predicate: (Float) -> Boolean): Float
+fun DoubleArray.single(predicate: (Double) -> Boolean): Double
+fun BooleanArray.single(predicate: (Boolean) -> Boolean): Boolean
+fun CharArray.single(predicate: (Char) -> Boolean): Char
+fun UIntArray.single(predicate: (UInt) -> Boolean): UInt
+fun ULongArray.single(predicate: (ULong) -> Boolean): ULong
+fun UByteArray.single(predicate: (UByte) -> Boolean): UByte
+fun UShortArray.single(predicate: (UShort) -> Boolean): UShort
+fun CharSequence.single(predicate: (Char) -> Boolean): Char
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/scoring/ScoreMultiplierCalculator.kt:59:9 None of the following candidates is applicable:
+fun <T> Array<out T>.single(): T
+fun ByteArray.single(): Byte
+fun ShortArray.single(): Short
+fun IntArray.single(): Int
+fun LongArray.single(): Long
+fun FloatArray.single(): Float
+fun DoubleArray.single(): Double
+fun BooleanArray.single(): Boolean
+fun CharArray.single(): Char
+fun <T> Array<out T>.single(predicate: (T) -> Boolean): T
+fun ByteArray.single(predicate: (Byte) -> Boolean): Byte
+fun ShortArray.single(predicate: (Short) -> Boolean): Short
+fun IntArray.single(predicate: (Int) -> Boolean): Int
+fun LongArray.single(predicate: (Long) -> Boolean): Long
+fun FloatArray.single(predicate: (Float) -> Boolean): Float
+fun DoubleArray.single(predicate: (Double) -> Boolean): Double
+fun BooleanArray.single(predicate: (Boolean) -> Boolean): Boolean
+fun CharArray.single(predicate: (Char) -> Boolean): Char
+fun UIntArray.single(predicate: (UInt) -> Boolean): UInt
+fun ULongArray.single(predicate: (ULong) -> Boolean): ULong
+fun UByteArray.single(predicate: (UByte) -> Boolean): UByte
+fun UShortArray.single(predicate: (UShort) -> Boolean): UShort
+fun CharSequence.single(predicate: (Char) -> Boolean): Char
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/scoring/ScoreMultiplierCalculator.kt:60:9 None of the following candidates is applicable:
+fun <T> Array<out T>.single(): T
+fun ByteArray.single(): Byte
+fun ShortArray.single(): Short
+fun IntArray.single(): Int
+fun LongArray.single(): Long
+fun FloatArray.single(): Float
+fun DoubleArray.single(): Double
+fun BooleanArray.single(): Boolean
+fun CharArray.single(): Char
+fun <T> Array<out T>.single(predicate: (T) -> Boolean): T
+fun ByteArray.single(predicate: (Byte) -> Boolean): Byte
+fun ShortArray.single(predicate: (Short) -> Boolean): Short
+fun IntArray.single(predicate: (Int) -> Boolean): Int
+fun LongArray.single(predicate: (Long) -> Boolean): Long
+fun FloatArray.single(predicate: (Float) -> Boolean): Float
+fun DoubleArray.single(predicate: (Double) -> Boolean): Double
+fun BooleanArray.single(predicate: (Boolean) -> Boolean): Boolean
+fun CharArray.single(predicate: (Char) -> Boolean): Char
+fun UIntArray.single(predicate: (UInt) -> Boolean): UInt
+fun ULongArray.single(predicate: (ULong) -> Boolean): ULong
+fun UByteArray.single(predicate: (UByte) -> Boolean): UByte
+fun UShortArray.single(predicate: (UShort) -> Boolean): UShort
+fun CharSequence.single(predicate: (Char) -> Boolean): Char
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/scoring/ScoreMultiplierCalculator.kt:65:5 'calculateFor' overrides nothing.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/scoring/ScoreMultiplierCalculator.kt:66:33 Unresolved reference 'difficulty'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/scoring/ScoreMultiplierCalculator.kt:69:31 Unresolved reference. None of the following candidates is applicable because of a receiver type mismatch:
+fun BeatmapDifficulty.applyMods(mode: GameMode, mods: Iterable<Mod>, withRateChange: Boolean = ..., scope: CoroutineScope? = ...): Unit
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/scoring/ScoreMultiplierCalculator.kt:70:38 Assignment type mismatch: actual type is 'kotlin.Any', but 'com.osudroid.beatmaps.sections.BeatmapDifficulty?' was expected.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/scoring/ScoreMultiplierCalculator.kt:73:16 Unresolved reference 'BaseScoreMultiplierCalculator'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/scoring/ScoreMultiplierCalculator.kt:73:22 Unresolved reference 'calculateFor'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/scoring/ScoreMultiplierCalculator.kt:76:5 'defaultMultiplier' overrides nothing.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/scoring/ScoreMultiplierCalculator.kt:77:5 'multiply' overrides nothing.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/scoring/ScoreMultiplierCalculator.kt:83:36 Unresolved reference 'difficulty'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/scoring/ScoreMultiplierCalculator.kt:91:36 Unresolved reference 'difficulty'.
 e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ModHashMap.kt:7:8 Unresolved reference 'java'.
 e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ModHashMap.kt:10:23 Unresolved reference 'full'.
 e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ModHashMap.kt:16:25 Unresolved reference 'ConcurrentHashMap'.
@@ -645,18 +820,11 @@ fun <K, V> MutableMap<K, V>.iterator(): MutableIterator<MutableMap.MutableEntry<
 e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ModHashMap.kt:296:13 Unresolved reference. None of the following candidates is applicable because of a receiver type mismatch:
 fun StringBuilder.set(index: Int, value: Char): Unit
 e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/ModHashMap.kt:296:23 Unresolved reference 'deepCopy'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/PathApproximation.kt:6:8 Unresolved reference 'java'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/PathApproximation.kt:51:19 Unresolved reference 'push'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/PathApproximation.kt:58:36 Unresolved reference 'pop'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/PathApproximation.kt:66:29 Unresolved reference 'push'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/PathApproximation.kt:72:72 Unresolved reference 'pop'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/PathApproximation.kt:72:83 Cannot infer type for this parameter. Please specify it explicitly.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/PathApproximation.kt:81:23 Unresolved reference 'push'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/PathApproximation.kt:82:23 Unresolved reference 'push'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/utils/PathApproximation.kt:273:13 Unresolved reference 'System'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/reco1l/framework/ColorComponent.kt:10:6 Unresolved reference 'JvmOverloads'.
+e: file:///Users/runner/work/port-test/port-test/core-import/com/reco1l/framework/ColorComponent.kt:13:6 Unresolved reference 'JvmOverloads'.
 
 > Task :shared:compileKotlinIosArm64 FAILED
-gradle/actions: Writing build results to /Users/runner/work/_temp/.gradle-actions/build-results/__run-1796593411582.json
+gradle/actions: Writing build results to /Users/runner/work/_temp/.gradle-actions/build-results/__run-1796593811758.json
 
 FAILURE: Build failed with an exception.
 
@@ -670,5 +838,5 @@ Execution failed for task ':shared:compileKotlinIosArm64'.
 > Run with --scan to get full insights.
 > Get more help at https://help.gradle.org.
 
-BUILD FAILED in 1m 2s
+BUILD FAILED in 1m 7s
 1 actionable task: 1 executed
