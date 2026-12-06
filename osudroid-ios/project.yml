@@ -1,0 +1,27 @@
+name: OsuDroidIOS
+options:
+  deploymentTarget:
+    iOS: "16.6"
+targets:
+  OsuDroidIOS:
+    type: application
+    platform: iOS
+    sources:
+      - iosApp/Sources
+    info:
+      path: iosApp/Info.plist
+      properties:
+        CFBundleDisplayName: osu!droid
+        UILaunchScreen: {}
+        UIFileSharingEnabled: true
+        LSSupportsOpeningDocumentsInPlace: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.osudroid.ios
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        FRAMEWORK_SEARCH_PATHS: "$(SRCROOT)/shared/build/bin/iosArm64/releaseFramework"
+        OTHER_LDFLAGS: "-framework OsuCore"
+        CODE_SIGNING_ALLOWED: "NO"
+        CODE_SIGNING_REQUIRED: "NO"
+        CODE_SIGN_IDENTITY: ""
