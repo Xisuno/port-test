@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 import UniformTypeIdentifiers
 import ZIPFoundation
 import OsuCore
@@ -125,11 +126,17 @@ struct ContentView: View {
             .toolbar {
                 Button("Import") { showImporter = true }
             }
-            .fileImporter(isPresented: $showImporter, allowedContentTypes: importTypes, allowsMultipleSelection: true) { result in
-                switch result {
-                case .success(let urls): library.importFiles(urls)
-                case .failure(let error): library.message = "Could not open file: \(error.localizedDescription)"
-                }
+            .sheet(isPresented: $showImporter) {
+                DocumentPicker(
+                    types: importTypes,
+                    onPick: { urls in
+                        showImporter = false
+                        library.message = "Picker returned \(urls.count) file(s), importing..."
+                        library.importFiles(urls)
+                    },
+                    onCancel: { showImporter = false }
+                )
+                .ignoresSafeArea()
             }
         }
     }
@@ -146,5 +153,42 @@ struct BeatmapDetail: View {
         }
         .navigationTitle("Beatmap")
         .navigationBarTitleDisplayMode(.inline)
+    }
+}
+
+/// UIKit document picker. With `asCopy: true` the system hands the app a copy of each chosen file inside the app's
+/// sandbox, so no security scoped access to the original location (for example Downloads) is needed.
+struct DocumentPicker: UIViewControllerRepresentable {
+    let types: [UTType]
+    let onPick: ([URL]) -> Void
+    let onCancel: () -> Void
+
+    func makeUIViewController(context: Context) -> UIDocumentPickerViewController {
+        let picker = UIDocumentPickerViewController(forOpeningContentTypes: types, asCopy: true)
+        picker.allowsMultipleSelection = true
+        picker.delegate = context.coordinator
+        return picker
+    }
+
+    func updateUIViewController(_ controller: UIDocumentPickerViewController, context: Context) {}
+
+    func makeCoordinator() -> Coordinator { Coordinator(onPick: onPick, onCancel: onCancel) }
+
+    final class Coordinator: NSObject, UIDocumentPickerDelegate {
+        let onPick: ([URL]) -> Void
+        let onCancel: () -> Void
+
+        init(onPick: @escaping ([URL]) -> Void, onCancel: @escaping () -> Void) {
+            self.onPick = onPick
+            self.onCancel = onCancel
+        }
+
+        func documentPicker(_ controller: UIDocumentPickerViewController, didPickDocumentsAt urls: [URL]) {
+            onPick(urls)
+        }
+
+        func documentPickerWasCancelled(_ controller: UIDocumentPickerViewController) {
+            onCancel()
+        }
     }
 }
