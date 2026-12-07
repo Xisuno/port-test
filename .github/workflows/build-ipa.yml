@@ -64,6 +64,12 @@ jobs:
         run: |
           set -o pipefail
           gradle :shared:macosArm64Test --stacktrace --info 2>&1 | tee tests.log
+          {
+            echo "== test results"
+            for f in shared/build/test-results/macosArm64Test/*.xml; do
+              echo "$f"; grep -E "<testsuite |<testcase |<failure|<skipped" "$f" | cut -c1-300
+            done
+          } 2>&1 | tee -a tests.log
       - name: Publish log
         if: always()
         env:
