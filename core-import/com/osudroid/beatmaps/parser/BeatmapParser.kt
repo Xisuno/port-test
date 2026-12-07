@@ -16,6 +16,7 @@ import com.osudroid.beatmaps.parser.sections.BeatmapMetadataParser
 import okio.BufferedSource
 import okio.buffer
 import com.osudroid.compat.io.source
+import com.osudroid.compat.io.use
 import ru.nsu.ccfit.zuev.osu.helper.FileUtils
 import com.osudroid.compat.io.File
 import com.osudroid.compat.io.IOException

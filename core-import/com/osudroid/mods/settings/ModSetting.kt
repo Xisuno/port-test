@@ -97,7 +97,7 @@ abstract class ModSetting<T>(
      */
     operator fun provideDelegate(thisRef: Any?, property: KProperty<*>): ModSetting<T> {
         if (thisRef is Mod) {
-            thisRef.registerSetting(this)
+            thisRef.registerSetting(this, property.name)
         }
 
         return this

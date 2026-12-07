@@ -22,3 +22,24 @@ class File(val path: String) {
 
 /** Opens [File] for reading. Throws [IOException] if it cannot be opened. */
 fun File.source(): Source = FileSystem.SYSTEM.source(path.toPath())
+
+/**
+ * `use` for okio's [okio.Closeable] (okio keeps its own multiplatform version internal). Closes the resource whether
+ * or not [block] throws; an exception from `close` after a failed [block] is added as suppressed.
+ */
+inline fun <T : okio.Closeable?, R> T.use(block: (T) -> R): R {
+    var failure: Throwable? = null
+
+    try {
+        return block(this)
+    } catch (e: Throwable) {
+        failure = e
+        throw e
+    } finally {
+        try {
+            this?.close()
+        } catch (closeFailure: Throwable) {
+            if (failure == null) throw closeFailure else failure.addSuppressed(closeFailure)
+        }
+    }
+}

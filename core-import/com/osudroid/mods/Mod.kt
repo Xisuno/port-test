@@ -2,6 +2,7 @@ package com.osudroid.mods
 
 import com.osudroid.mods.settings.*
 import com.osudroid.utils.createInstance
+import kotlin.reflect.KProperty0
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.buildJsonObject
 
@@ -85,14 +86,16 @@ abstract class Mod {
     open val isValidForMultiplayerAsFreeMod = true
 
     private val registeredSettings = mutableListOf<ModSetting<Any?>>()
+    private val settingsByPropertyName = mutableMapOf<String, ModSetting<*>>()
     private var settingsBacking: List<ModSetting<Any?>>? = null
 
     /**
      * Called by [ModSetting.provideDelegate] while this [Mod] is being constructed.
      */
     @Suppress("UNCHECKED_CAST")
-    internal fun registerSetting(setting: ModSetting<*>) {
+    internal fun registerSetting(setting: ModSetting<*>, propertyName: String) {
         registeredSettings.add(setting as ModSetting<Any?>)
+        settingsByPropertyName[propertyName] = setting
         settingsBacking = null
     }
 
@@ -161,10 +164,11 @@ abstract class Mod {
      */
     @Throws(ClassCastException::class)
     fun <T : ModSetting<*>> getModSettingDelegate(setting: KProperty0<*>): T {
-        setting.isAccessible = true
+        val delegate = settingsByPropertyName[setting.name]
+            ?: throw IllegalArgumentException("Property \"${setting.name}\" is not a ModSetting of ${this::class.simpleName}.")
 
         @Suppress("UNCHECKED_CAST")
-        return setting.getDelegate() as T
+        return delegate as T
     }
 
     /**
