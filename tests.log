@@ -5,8 +5,8 @@ Removing 0 daemon stop events from registry
 Starting a Gradle Daemon (subsequent builds will be faster)
 Starting process 'Gradle build daemon'. Working directory: /Users/runner/.gradle/daemon/8.10.2 Command: /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-100000002/arm64/Contents/Home/bin/java --add-opens=java.base/java.util=ALL-UNNAMED --add-opens=java.base/java.lang=ALL-UNNAMED --add-opens=java.base/java.lang.invoke=ALL-UNNAMED --add-opens=java.prefs/java.util.prefs=ALL-UNNAMED --add-exports=jdk.compiler/com.sun.tools.javac.api=ALL-UNNAMED --add-exports=jdk.compiler/com.sun.tools.javac.util=ALL-UNNAMED --add-opens=java.base/java.nio.charset=ALL-UNNAMED --add-opens=java.base/java.net=ALL-UNNAMED --add-opens=java.base/java.util.concurrent.atomic=ALL-UNNAMED -Xmx4g -Dfile.encoding=UTF-8 -Duser.country=US -Duser.language=en -Duser.variant -cp /Users/runner/work/_temp/.gradle-actions/gradle-installations/installs/gradle-8.10.2/lib/gradle-daemon-main-8.10.2.jar -javaagent:/Users/runner/work/_temp/.gradle-actions/gradle-installations/installs/gradle-8.10.2/lib/agents/gradle-instrumentation-agent-8.10.2.jar org.gradle.launcher.daemon.bootstrap.GradleDaemon 8.10.2
 Successfully started process 'Gradle build daemon'
-An attempt to start the daemon took 0.952 secs.
-The client will now receive all logging from the daemon (pid: 1501). The daemon log file: /Users/runner/.gradle/daemon/8.10.2/daemon-1501.out.log
+An attempt to start the daemon took 0.944 secs.
+The client will now receive all logging from the daemon (pid: 1565). The daemon log file: /Users/runner/.gradle/daemon/8.10.2/daemon-1565.out.log
 Starting build in new daemon [memory: 4 GiB]
 Using 3 worker leases.
 Received JVM installation metadata from '/Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-100000002/arm64/Contents/Home': {JAVA_HOME=/Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-100000002/arm64/Contents/Home, JAVA_VERSION=17.0.21.1, JAVA_VENDOR=Eclipse Adoptium, RUNTIME_NAME=OpenJDK Runtime Environment, RUNTIME_VERSION=17.0.21.1+2, VM_NAME=OpenJDK 64-Bit Server VM, VM_VERSION=17.0.21.1+2, VM_VENDOR=Eclipse Adoptium, OS_ARCH=aarch64}
@@ -20,6 +20,8 @@ Included projects: [root project 'osudroid-ios', project ':shared']
 
 > Configure project :
 Evaluating root project 'osudroid-ios' using build file '/Users/runner/work/port-test/port-test/build.gradle.kts'.
+Resource missing. [HTTP HEAD: https://plugins.gradle.org/m2/org/jetbrains/kotlin/multiplatform/org.jetbrains.kotlin.multiplatform.gradle.plugin/2.1.10/org.jetbrains.kotlin.multiplatform.gradle.plugin-2.1.10.jar]
+Resource missing. [HTTP HEAD: https://plugins.gradle.org/m2/org/jetbrains/kotlin/plugin/serialization/org.jetbrains.kotlin.plugin.serialization.gradle.plugin/2.1.10/org.jetbrains.kotlin.plugin.serialization.gradle.plugin-2.1.10.jar]
 Transforming kotlin-serialization-2.1.10-gradle85.jar (org.jetbrains.kotlin:kotlin-serialization:2.1.10) with InstrumentationAnalysisTransform
 Transforming kotlin-gradle-plugin-model-2.1.10.jar (org.jetbrains.kotlin:kotlin-gradle-plugin-model:2.1.10) with InstrumentationAnalysisTransform
 Transforming kotlin-gradle-plugin-api-2.1.10.jar (org.jetbrains.kotlin:kotlin-gradle-plugin-api:2.1.10) with InstrumentationAnalysisTransform
@@ -47,11 +49,11 @@ Transforming kotlin-gradle-plugin-model-2.1.10.jar (org.jetbrains.kotlin:kotlin-
 Transforming kotlin-gradle-plugin-api-2.1.10.jar (org.jetbrains.kotlin:kotlin-gradle-plugin-api:2.1.10) with InstrumentationAnalysisTransform
 Transforming kotlin-gradle-plugin-api-2.1.10.jar (org.jetbrains.kotlin:kotlin-gradle-plugin-api:2.1.10) with MergeInstrumentationAnalysisTransform
 Transforming kotlin-gradle-plugin-api-2.1.10-gradle85.jar (org.jetbrains.kotlin:kotlin-gradle-plugin-api:2.1.10) with InstrumentationAnalysisTransform
-Transforming kotlin-gradle-plugin-model-2.1.10.jar (org.jetbrains.kotlin:kotlin-gradle-plugin-model:2.1.10) with ExternalDependencyInstrumentingArtifactTransform
-Transforming kotlin-serialization-2.1.10-gradle85.jar (org.jetbrains.kotlin:kotlin-serialization:2.1.10) with ExternalDependencyInstrumentingArtifactTransform
 Transforming kotlin-gradle-plugin-api-2.1.10-gradle85.jar (org.jetbrains.kotlin:kotlin-gradle-plugin-api:2.1.10) with MergeInstrumentationAnalysisTransform
 Transforming kotlin-gradle-plugin-2.1.10-gradle85.jar (org.jetbrains.kotlin:kotlin-gradle-plugin:2.1.10) with InstrumentationAnalysisTransform
 Transforming kotlin-gradle-plugin-2.1.10-gradle85.jar (org.jetbrains.kotlin:kotlin-gradle-plugin:2.1.10) with MergeInstrumentationAnalysisTransform
+Transforming kotlin-gradle-plugin-model-2.1.10.jar (org.jetbrains.kotlin:kotlin-gradle-plugin-model:2.1.10) with ExternalDependencyInstrumentingArtifactTransform
+Transforming kotlin-serialization-2.1.10-gradle85.jar (org.jetbrains.kotlin:kotlin-serialization:2.1.10) with ExternalDependencyInstrumentingArtifactTransform
 Transforming kotlin-gradle-plugin-idea-proto-2.1.10.jar (org.jetbrains.kotlin:kotlin-gradle-plugin-idea-proto:2.1.10) with InstrumentationAnalysisTransform
 Transforming kotlin-gradle-plugin-idea-proto-2.1.10.jar (org.jetbrains.kotlin:kotlin-gradle-plugin-idea-proto:2.1.10) with MergeInstrumentationAnalysisTransform
 Transforming kotlin-gradle-plugin-idea-2.1.10.jar (org.jetbrains.kotlin:kotlin-gradle-plugin-idea:2.1.10) with InstrumentationAnalysisTransform
@@ -63,38 +65,38 @@ Transforming kotlin-build-statistics-2.1.10.jar (org.jetbrains.kotlin:kotlin-bui
 Transforming kotlin-util-klib-metadata-2.1.10.jar (org.jetbrains.kotlin:kotlin-util-klib-metadata:2.1.10) with InstrumentationAnalysisTransform
 Transforming kotlin-util-klib-metadata-2.1.10.jar (org.jetbrains.kotlin:kotlin-util-klib-metadata:2.1.10) with MergeInstrumentationAnalysisTransform
 Transforming kotlin-compiler-runner-2.1.10.jar (org.jetbrains.kotlin:kotlin-compiler-runner:2.1.10) with InstrumentationAnalysisTransform
-Transforming kotlin-gradle-plugin-api-2.1.10-gradle85.jar (org.jetbrains.kotlin:kotlin-gradle-plugin-api:2.1.10) with ExternalDependencyInstrumentingArtifactTransform
-Transforming kotlin-gradle-plugin-api-2.1.10.jar (org.jetbrains.kotlin:kotlin-gradle-plugin-api:2.1.10) with ExternalDependencyInstrumentingArtifactTransform
 Transforming kotlin-compiler-runner-2.1.10.jar (org.jetbrains.kotlin:kotlin-compiler-runner:2.1.10) with MergeInstrumentationAnalysisTransform
 Transforming kotlin-gradle-plugin-annotations-2.1.10.jar (org.jetbrains.kotlin:kotlin-gradle-plugin-annotations:2.1.10) with InstrumentationAnalysisTransform
 Transforming kotlin-gradle-plugin-annotations-2.1.10.jar (org.jetbrains.kotlin:kotlin-gradle-plugin-annotations:2.1.10) with MergeInstrumentationAnalysisTransform
 Transforming kotlin-native-utils-2.1.10.jar (org.jetbrains.kotlin:kotlin-native-utils:2.1.10) with InstrumentationAnalysisTransform
 Transforming kotlin-native-utils-2.1.10.jar (org.jetbrains.kotlin:kotlin-native-utils:2.1.10) with MergeInstrumentationAnalysisTransform
+Transforming kotlin-gradle-plugin-api-2.1.10-gradle85.jar (org.jetbrains.kotlin:kotlin-gradle-plugin-api:2.1.10) with ExternalDependencyInstrumentingArtifactTransform
+Transforming kotlin-gradle-plugin-api-2.1.10.jar (org.jetbrains.kotlin:kotlin-gradle-plugin-api:2.1.10) with ExternalDependencyInstrumentingArtifactTransform
 Transforming kotlin-tooling-core-2.1.10.jar (org.jetbrains.kotlin:kotlin-tooling-core:2.1.10) with InstrumentationAnalysisTransform
 Transforming kotlin-tooling-core-2.1.10.jar (org.jetbrains.kotlin:kotlin-tooling-core:2.1.10) with MergeInstrumentationAnalysisTransform
+Transforming kotlin-gradle-plugin-2.1.10-gradle85.jar (org.jetbrains.kotlin:kotlin-gradle-plugin:2.1.10) with ExternalDependencyInstrumentingArtifactTransform
+Transforming kotlin-gradle-plugin-idea-proto-2.1.10.jar (org.jetbrains.kotlin:kotlin-gradle-plugin-idea-proto:2.1.10) with ExternalDependencyInstrumentingArtifactTransform
 Transforming kotlin-build-tools-api-2.1.10.jar (org.jetbrains.kotlin:kotlin-build-tools-api:2.1.10) with InstrumentationAnalysisTransform
 Transforming kotlin-build-tools-api-2.1.10.jar (org.jetbrains.kotlin:kotlin-build-tools-api:2.1.10) with MergeInstrumentationAnalysisTransform
-Transforming kotlin-gradle-plugin-2.1.10-gradle85.jar (org.jetbrains.kotlin:kotlin-gradle-plugin:2.1.10) with ExternalDependencyInstrumentingArtifactTransform
 Transforming gson-2.8.9.jar (com.google.code.gson:gson:2.8.9) with InstrumentationAnalysisTransform
 Transforming gson-2.8.9.jar (com.google.code.gson:gson:2.8.9) with MergeInstrumentationAnalysisTransform
 Transforming kotlin-util-klib-2.1.10.jar (org.jetbrains.kotlin:kotlin-util-klib:2.1.10) with InstrumentationAnalysisTransform
 Transforming kotlin-util-klib-2.1.10.jar (org.jetbrains.kotlin:kotlin-util-klib:2.1.10) with MergeInstrumentationAnalysisTransform
 Transforming kotlin-util-io-2.1.10.jar (org.jetbrains.kotlin:kotlin-util-io:2.1.10) with InstrumentationAnalysisTransform
-Transforming kotlin-gradle-plugin-idea-proto-2.1.10.jar (org.jetbrains.kotlin:kotlin-gradle-plugin-idea-proto:2.1.10) with ExternalDependencyInstrumentingArtifactTransform
 Transforming kotlin-util-io-2.1.10.jar (org.jetbrains.kotlin:kotlin-util-io:2.1.10) with MergeInstrumentationAnalysisTransform
+Transforming kotlin-gradle-plugin-idea-2.1.10.jar (org.jetbrains.kotlin:kotlin-gradle-plugin-idea:2.1.10) with ExternalDependencyInstrumentingArtifactTransform
+Transforming kotlin-klib-commonizer-api-2.1.10.jar (org.jetbrains.kotlin:kotlin-klib-commonizer-api:2.1.10) with ExternalDependencyInstrumentingArtifactTransform
 Transforming kotlin-daemon-client-2.1.10.jar (org.jetbrains.kotlin:kotlin-daemon-client:2.1.10) with InstrumentationAnalysisTransform
+Transforming kotlin-util-klib-metadata-2.1.10.jar (org.jetbrains.kotlin:kotlin-util-klib-metadata:2.1.10) with ExternalDependencyInstrumentingArtifactTransform
+Transforming kotlin-build-statistics-2.1.10.jar (org.jetbrains.kotlin:kotlin-build-statistics:2.1.10) with ExternalDependencyInstrumentingArtifactTransform
 Transforming kotlin-daemon-client-2.1.10.jar (org.jetbrains.kotlin:kotlin-daemon-client:2.1.10) with MergeInstrumentationAnalysisTransform
 Transforming kotlinx-coroutines-core-jvm-1.6.4.jar (org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.6.4) with InstrumentationAnalysisTransform
 Transforming kotlinx-coroutines-core-jvm-1.6.4.jar (org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.6.4) with MergeInstrumentationAnalysisTransform
-Transforming kotlin-gradle-plugin-idea-2.1.10.jar (org.jetbrains.kotlin:kotlin-gradle-plugin-idea:2.1.10) with ExternalDependencyInstrumentingArtifactTransform
-Transforming kotlin-build-statistics-2.1.10.jar (org.jetbrains.kotlin:kotlin-build-statistics:2.1.10) with ExternalDependencyInstrumentingArtifactTransform
-Transforming kotlin-klib-commonizer-api-2.1.10.jar (org.jetbrains.kotlin:kotlin-klib-commonizer-api:2.1.10) with ExternalDependencyInstrumentingArtifactTransform
-Transforming kotlin-util-klib-metadata-2.1.10.jar (org.jetbrains.kotlin:kotlin-util-klib-metadata:2.1.10) with ExternalDependencyInstrumentingArtifactTransform
 Transforming kotlin-gradle-plugin-annotations-2.1.10.jar (org.jetbrains.kotlin:kotlin-gradle-plugin-annotations:2.1.10) with ExternalDependencyInstrumentingArtifactTransform
-Transforming kotlin-compiler-runner-2.1.10.jar (org.jetbrains.kotlin:kotlin-compiler-runner:2.1.10) with ExternalDependencyInstrumentingArtifactTransform
 Transforming kotlin-native-utils-2.1.10.jar (org.jetbrains.kotlin:kotlin-native-utils:2.1.10) with ExternalDependencyInstrumentingArtifactTransform
-Transforming kotlin-build-tools-api-2.1.10.jar (org.jetbrains.kotlin:kotlin-build-tools-api:2.1.10) with ExternalDependencyInstrumentingArtifactTransform
+Transforming kotlin-compiler-runner-2.1.10.jar (org.jetbrains.kotlin:kotlin-compiler-runner:2.1.10) with ExternalDependencyInstrumentingArtifactTransform
 Transforming kotlin-tooling-core-2.1.10.jar (org.jetbrains.kotlin:kotlin-tooling-core:2.1.10) with ExternalDependencyInstrumentingArtifactTransform
+Transforming kotlin-build-tools-api-2.1.10.jar (org.jetbrains.kotlin:kotlin-build-tools-api:2.1.10) with ExternalDependencyInstrumentingArtifactTransform
 Transforming gson-2.8.9.jar (com.google.code.gson:gson:2.8.9) with ExternalDependencyInstrumentingArtifactTransform
 Transforming kotlin-util-klib-2.1.10.jar (org.jetbrains.kotlin:kotlin-util-klib:2.1.10) with ExternalDependencyInstrumentingArtifactTransform
 Transforming kotlin-util-io-2.1.10.jar (org.jetbrains.kotlin:kotlin-util-io:2.1.10) with ExternalDependencyInstrumentingArtifactTransform
@@ -130,15 +132,13 @@ Kotlin Native Bundle: Lock acquired: /Users/runner/.konan/kotlin-native-prebuilt
 Kotlin Native Bundle: Lock released: /Users/runner/.konan/kotlin-native-prebuilt-macos-aarch64-2.1.10/.lock
 Downloading native dependencies (LLVM, sysroot etc). This is a one-time action performed only on the first run of the compiler.
 Downloading dependency for Kotlin Native: https://download.jetbrains.com/kotlin/native/lldb-4-macos.tar.gz (0/64230999). 
-Downloading dependency for Kotlin Native: https://download.jetbrains.com/kotlin/native/lldb-4-macos.tar.gz (32390570/64230999). 
-Downloading dependency for Kotlin Native: https://download.jetbrains.com/kotlin/native/lldb-4-macos.tar.gz (63323562/64230999). 
+Downloading dependency for Kotlin Native: https://download.jetbrains.com/kotlin/native/lldb-4-macos.tar.gz (31260074/64230999). 
 Downloading dependency for Kotlin Native: https://download.jetbrains.com/kotlin/native/lldb-4-macos.tar.gz (64230999/64230999). 
 Done.
 Extracting dependency: /Users/runner/.konan/dependencies/cache/lldb-4-macos.tar.gz into /Users/runner/.konan/dependencies
 Downloading dependency for Kotlin Native: https://download.jetbrains.com/kotlin/native/resources/llvm/16.0.0-aarch64-macos/llvm-16.0.0-aarch64-macos-essentials-63.tar.gz (0/115136612). 
-Downloading dependency for Kotlin Native: https://download.jetbrains.com/kotlin/native/resources/llvm/16.0.0-aarch64-macos/llvm-16.0.0-aarch64-macos-essentials-63.tar.gz (35300216/115136612). 
-Downloading dependency for Kotlin Native: https://download.jetbrains.com/kotlin/native/resources/llvm/16.0.0-aarch64-macos/llvm-16.0.0-aarch64-macos-essentials-63.tar.gz (66023392/115136612). 
-Downloading dependency for Kotlin Native: https://download.jetbrains.com/kotlin/native/resources/llvm/16.0.0-aarch64-macos/llvm-16.0.0-aarch64-macos-essentials-63.tar.gz (92296280/115136612). 
+Downloading dependency for Kotlin Native: https://download.jetbrains.com/kotlin/native/resources/llvm/16.0.0-aarch64-macos/llvm-16.0.0-aarch64-macos-essentials-63.tar.gz (40595932/115136612). 
+Downloading dependency for Kotlin Native: https://download.jetbrains.com/kotlin/native/resources/llvm/16.0.0-aarch64-macos/llvm-16.0.0-aarch64-macos-essentials-63.tar.gz (86757756/115136612). 
 Downloading dependency for Kotlin Native: https://download.jetbrains.com/kotlin/native/resources/llvm/16.0.0-aarch64-macos/llvm-16.0.0-aarch64-macos-essentials-63.tar.gz (115136612/115136612). 
 Done.
 Extracting dependency: /Users/runner/.konan/dependencies/cache/llvm-16.0.0-aarch64-macos-essentials-63.tar.gz into /Users/runner/.konan/dependencies
@@ -251,23 +251,23 @@ Task ':shared:macosArm64Test' is not up-to-date because:
   No history is available.
 Starting process 'command '/Users/runner/work/port-test/port-test/shared/build/bin/macosArm64/debugTest/test.kexe''. Working directory: /Users/runner/work/port-test/port-test/shared Command: /Users/runner/work/port-test/port-test/shared/build/bin/macosArm64/debugTest/test.kexe --ktest_no_exit_code --ktest_logger=TEAMCITY
 Successfully started process 'command '/Users/runner/work/port-test/port-test/shared/build/bin/macosArm64/debugTest/test.kexe''
-Finished generating test XML results (0.021 secs) into: /Users/runner/work/port-test/port-test/shared/build/test-results/macosArm64Test
+Finished generating test XML results (0.013 secs) into: /Users/runner/work/port-test/port-test/shared/build/test-results/macosArm64Test
 Generating HTML test report...
-Finished generating test html results (0.049 secs) into: /Users/runner/work/port-test/port-test/shared/build/reports/tests/macosArm64Test
-gradle/actions: Writing build results to /Users/runner/work/_temp/.gradle-actions/build-results/__run-1796669819643.json
+Finished generating test html results (0.03 secs) into: /Users/runner/work/port-test/port-test/shared/build/reports/tests/macosArm64Test
+gradle/actions: Writing build results to /Users/runner/work/_temp/.gradle-actions/build-results/__run-1796679913544.json
 
-BUILD SUCCESSFUL in 2m 3s
+BUILD SUCCESSFUL in 1m 47s
 4 actionable tasks: 4 executed
 Watched directory hierarchies: [/Users/runner/work/port-test/port-test]
 == test results
 shared/build/test-results/macosArm64Test/TEST-osudroid.ios.CoreTest.xml
-<testsuite name="osudroid.ios.CoreTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-07T18:59:00" hostname="sjc22-bt144-a188f834-99dd-487a-9976-14ff19a6a25d-A209F226BF60.local" time="0.016">
-  <testcase name="md5MatchesPythonHashlib[macosArm64]" classname="osudroid.ios.CoreTest" time="0.008"/>
+<testsuite name="osudroid.ios.CoreTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-07T21:46:57" hostname="sjc20-bb710-dc7d8797-c966-4a50-85e8-5810360a1cb7-9A8087BDE5E9.local" time="0.008">
+  <testcase name="md5MatchesPythonHashlib[macosArm64]" classname="osudroid.ios.CoreTest" time="0.002"/>
   <testcase name="parsesMetadataAndHitObjects[macosArm64]" classname="osudroid.ios.CoreTest" time="0.0"/>
-  <testcase name="formatsLikeJava[macosArm64]" classname="osudroid.ios.CoreTest" time="0.0"/>
-  <testcase name="preciseRounding[macosArm64]" classname="osudroid.ios.CoreTest" time="0.001"/>
+  <testcase name="formatsLikeJava[macosArm64]" classname="osudroid.ios.CoreTest" time="0.001"/>
+  <testcase name="preciseRounding[macosArm64]" classname="osudroid.ios.CoreTest" time="0.0"/>
 shared/build/test-results/macosArm64Test/TEST-osudroid.ios.PlayfieldExportTest.xml
-<testsuite name="osudroid.ios.PlayfieldExportTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-07T18:59:00" hostname="sjc22-bt144-a188f834-99dd-487a-9976-14ff19a6a25d-A209F226BF60.local" time="0.004">
-  <testcase name="exportsObjectsAsJson[macosArm64]" classname="osudroid.ios.PlayfieldExportTest" time="0.001"/>
-  <testcase name="sliderPathIsAbsoluteAndEndsAtSliderEnd[macosArm64]" classname="osudroid.ios.PlayfieldExportTest" time="0.001"/>
+<testsuite name="osudroid.ios.PlayfieldExportTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-07T21:46:57" hostname="sjc20-bb710-dc7d8797-c966-4a50-85e8-5810360a1cb7-9A8087BDE5E9.local" time="0.001">
+  <testcase name="exportsObjectsAsJson[macosArm64]" classname="osudroid.ios.PlayfieldExportTest" time="0.0"/>
+  <testcase name="sliderPathIsAbsoluteAndEndsAtSliderEnd[macosArm64]" classname="osudroid.ios.PlayfieldExportTest" time="0.0"/>
   <testcase name="reportsErrorsAsJson[macosArm64]" classname="osudroid.ios.PlayfieldExportTest" time="0.0"/>
