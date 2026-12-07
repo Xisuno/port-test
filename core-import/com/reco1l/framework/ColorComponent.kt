@@ -1,5 +1,6 @@
 package com.reco1l.framework
 
+import kotlin.jvm.JvmOverloads
 import kotlin.math.*
 
 data class Color4(private val hex: Long) {

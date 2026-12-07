@@ -2,7 +2,6 @@ package com.osudroid.difficulty.calculator
 
 import kotlin.jvm.JvmField
 import com.osudroid.replay.SliderCheesePenalty
-import ru.nsu.ccfit.zuev.osu.scoring.StatisticV2
 
 /**
  * A class for specifying parameters for osu!droid performance calculation.
@@ -26,14 +25,4 @@ class DroidPerformanceCalculationParameters : PerformanceCalculationParameters()
     @JvmField
     var totalScore = 0L
 
-    override fun populate(stat: StatisticV2, sliderCount: Int, sliderTickCount: Int, sliderRepeatCount: Int) {
-        super.populate(stat, sliderCount, sliderTickCount, sliderRepeatCount)
-
-        totalScore = stat.totalScoreWithMultiplier
-
-        comboBreakingSliderNestedMisses = if (stat.sliderHeadHits >= 0 && stat.sliderTickHits >= 0 && stat.sliderRepeatHits >= 0) {
-            sliderCount + sliderTickCount + sliderRepeatCount -
-                    (stat.sliderHeadHits + stat.sliderTickHits + stat.sliderRepeatHits)
-        } else null
-    }
 }

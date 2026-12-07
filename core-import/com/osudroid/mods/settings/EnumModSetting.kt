@@ -14,7 +14,7 @@ class EnumModSetting<T : Enum<*>>(
     /**
      * The list of possible values for this [EnumModSetting].
      */
-    val entries: List<T> = defaultValue.javaClass.enumConstants?.toList() ?: emptyList()
+    val entries: List<T>
 
 ) : ModSetting<T>(name, key, valueFormatter, defaultValue) {
     override fun load(json: JsonObject) {

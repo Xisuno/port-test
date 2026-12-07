@@ -9,7 +9,7 @@ import com.osudroid.utils.ModHashMap
 import com.osudroid.utils.toFloatWithCommaSeparator
 import kotlin.collections.forEach
 import kotlin.reflect.KClass
-import kotlin.reflect.full.createInstance
+import com.osudroid.utils.createInstance
 import ru.nsu.ccfit.zuev.osu.game.mods.GameMod
 
 /**

@@ -26,7 +26,8 @@ class ModMirror : Mod(), IModApplicableToHitObject {
         name = "Flipped axes",
         key = "flippedAxes",
         valueFormatter = { it.name },
-        defaultValue = MirrorType.Horizontal
+        defaultValue = MirrorType.Horizontal,
+        entries = MirrorType.entries
     )
 
     override fun applyToHitObject(

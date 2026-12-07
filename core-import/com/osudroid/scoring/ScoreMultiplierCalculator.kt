@@ -1,5 +1,6 @@
 package com.osudroid.scoring
 
+import kotlin.jvm.JvmOverloads
 import com.osudroid.GameMode
 import com.osudroid.beatmaps.sections.BeatmapDifficulty
 import com.osudroid.mods.*

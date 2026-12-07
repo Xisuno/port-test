@@ -1,9 +1,7 @@
 package com.osudroid.mods
 
 import com.osudroid.mods.settings.*
-import kotlin.reflect.*
-import kotlin.reflect.full.*
-import kotlin.reflect.jvm.*
+import com.osudroid.utils.createInstance
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.buildJsonObject
 
@@ -86,18 +84,23 @@ abstract class Mod {
      */
     open val isValidForMultiplayerAsFreeMod = true
 
+    private val registeredSettings = mutableListOf<ModSetting<Any?>>()
     private var settingsBacking: List<ModSetting<Any?>>? = null
 
     /**
-     * The mod specific settings.
+     * Called by [ModSetting.provideDelegate] while this [Mod] is being constructed.
      */
     @Suppress("UNCHECKED_CAST")
+    internal fun registerSetting(setting: ModSetting<*>) {
+        registeredSettings.add(setting as ModSetting<Any?>)
+        settingsBacking = null
+    }
+
+    /**
+     * The mod specific settings, in declaration order, stably sorted by [ModSetting.orderPosition].
+     */
     val settings: List<ModSetting<Any?>>
-        get() = settingsBacking ?: this::class.memberProperties.mapNotNull { property ->
-            property as KProperty1<Mod, Any?>
-            property.isAccessible = true
-            property.getDelegate(this) as? ModSetting<Any?>
-        }.sorted().also { settingsBacking = it }
+        get() = settingsBacking ?: registeredSettings.sorted().also { settingsBacking = it }
 
     /**
      * Whether all [ModSetting]s in this [Mod] are set to their default values.
@@ -125,7 +128,7 @@ abstract class Mod {
     @Throws(IllegalArgumentException::class)
     fun copyFrom(other: Mod) {
         if (this::class != other::class) {
-            throw IllegalArgumentException("Expected mod of type ${this::class.java.simpleName}, got ${other::class.java.simpleName}.")
+            throw IllegalArgumentException("Expected mod of type ${this::class.simpleName}, got ${other::class.simpleName}.")
         }
 
         // Because settings are stably sorted, we can safely assume that the settings at the same index correspond to each other.

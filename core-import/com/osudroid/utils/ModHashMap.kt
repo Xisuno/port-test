@@ -1,28 +1,47 @@
 package com.osudroid.utils
 
 import com.osudroid.compat.format
-import kotlin.jvm.JvmOverloads
-import kotlin.jvm.JvmName
 import com.osudroid.mods.*
-import java.util.concurrent.ConcurrentHashMap
-import kotlin.collections.iterator
+import kotlin.jvm.JvmOverloads
 import kotlin.reflect.KClass
-import kotlin.reflect.full.createInstance
+import kotlinx.atomicfu.locks.reentrantLock
+import kotlinx.atomicfu.locks.withLock
 import kotlinx.serialization.SerializationException
 
 /**
- * A [ConcurrentHashMap] of [Mod]s with additional functionalities.
+ * A thread-safe map of [Mod]s keyed by their type, with additional functionalities.
+ *
+ * Unlike the JVM original this does not extend `ConcurrentHashMap`: single operations are synchronized, and
+ * [keys], [values] and [entries] return snapshots, so changing them does not change this [ModHashMap].
  */
-open class ModHashMap : ConcurrentHashMap<Class<out Mod>, Mod> {
-    constructor() : super()
-    constructor(map: Map<out Class<out Mod>, Mod>) : super(map)
-    constructor(mods: Collection<Mod>) : this(mods as Iterable<Mod>)
-    constructor(initialCapacity: Int) : super(initialCapacity)
-    constructor(initialCapacity: Int, loadFactor: Float) : super(initialCapacity, loadFactor)
+open class ModHashMap() {
+    private val lock = reentrantLock()
+    private val map = LinkedHashMap<KClass<out Mod>, Mod>()
 
-    constructor(mods: Iterable<Mod>?) : super() {
-        mods?.forEach { put(it::class.java, it) }
+    constructor(mods: Iterable<Mod>?) : this() {
+        mods?.forEach { put(it) }
     }
+
+    /**
+     * Copies a map of [Mod]s without removing incompatible [Mod]s, like the `ConcurrentHashMap` copy constructor.
+     */
+    constructor(mods: Map<out KClass<out Mod>, Mod>) : this() {
+        map.putAll(mods)
+    }
+
+    val size: Int get() = lock.withLock { map.size }
+
+    fun isEmpty() = size == 0
+
+    fun isNotEmpty() = !isEmpty()
+
+    val keys: Set<KClass<out Mod>> get() = lock.withLock { LinkedHashSet(map.keys) }
+
+    val values: Collection<Mod> get() = lock.withLock { ArrayList(map.values) }
+
+    val entries: Set<Map.Entry<KClass<out Mod>, Mod>> get() = lock.withLock { LinkedHashMap(map).entries }
+
+    operator fun iterator(): Iterator<Map.Entry<KClass<out Mod>, Mod>> = entries.iterator()
 
     /**
      * Inserts the specified [Mod] into this [ModHashMap].
@@ -33,141 +52,79 @@ open class ModHashMap : ConcurrentHashMap<Class<out Mod>, Mod> {
      * @return The [Mod] instance that was previously in this [ModHashMap], or `null` if there was no such [Mod].
      */
     @Suppress("UNCHECKED_CAST")
-    fun <T : Mod> put(mod: T) = put(mod::class.java, mod) as? T
+    fun <T : Mod> put(mod: T) = put(mod::class, mod) as? T
 
     /**
      * Inserts a new instance of the specified [Mod] type into this [ModHashMap].
      *
-     * Do note that this method will remove any [Mod]s that are incompatible with the specified [Mod].
+     * Do note that this method will remove any [Mod]s that are incompatible with the new [Mod].
      *
      * @param mod The [Mod] type to insert.
      * @return The [Mod] instance that was previously in this [ModHashMap], or `null` if there was no such [Mod].
      */
     @Suppress("UNCHECKED_CAST")
-    fun <T : Mod> put(mod: KClass<out T>) = put(mod.java, mod.createInstance()) as? T
+    fun <T : Mod> put(mod: KClass<out T>) = put(mod, mod.createInstance()) as? T
 
     /**
-     * Inserts a new instance of the specified [Mod] type into this [ModHashMap].
+     * Inserts [value] under [key], removing every [Mod] that is incompatible with it.
      *
-     * Do note that this method will remove any [Mod]s that are incompatible with the specified [Mod].
-     *
-     * @param mod The [Mod] type to insert.
-     * @return The [Mod] instance that was previously in this [ModHashMap], or `null` if there was no such [Mod].
+     * @throws IllegalArgumentException If [key] is not the type of [value].
      */
-    @Suppress("UNCHECKED_CAST")
-    fun <T : Mod> put(mod: Class<out T>) = put(mod, mod.getDeclaredConstructor().newInstance()) as? T
-
-    override fun put(key: Class<out Mod>, value: Mod): Mod? {
+    fun put(key: KClass<out Mod>, value: Mod): Mod? {
         // Ensure the mod class corresponds to the mod itself.
-        if (key != value::class.java) {
+        if (key != value::class) {
             throw IllegalArgumentException("The key class must correspond to the value class.")
         }
 
-        // Check if there are any mods that are incompatible with the new mod. Both directions are checked since
-        // isCompatibleWith is not guaranteed to be symmetric between two mods.
-        val iterator = iterator()
-        while (iterator.hasNext()) {
-            val (_, mod) = iterator.next()
+        return lock.withLock {
+            // Both directions are checked since isCompatibleWith is not guaranteed to be symmetric.
+            val incompatible = map.filterValues { !value.isCompatibleWith(it) || !it.isCompatibleWith(value) }.keys
+            incompatible.forEach { map.remove(it) }
 
-            if (!value.isCompatibleWith(mod) || !mod.isCompatibleWith(value)) {
-                iterator.remove()
-            }
+            map.put(key, value)
         }
-
-        return super.put(key, value)
     }
 
-    /**
-     * Checks if this [ModHashMap] contains a [Mod] of the specified type.
-     *
-     * @param key The [Mod] type to check for.
-     * @return `true` if this [ModHashMap] contains a [Mod] of the specified type, `false` otherwise.
-     */
-    operator fun contains(key: KClass<out Mod>) = containsKey(key.java)
+    operator fun set(key: KClass<out Mod>, value: Mod) {
+        put(key, value)
+    }
+
+    fun putAll(mods: Map<out KClass<out Mod>, Mod>) {
+        for ((k, v) in mods) {
+            put(k, v)
+        }
+    }
+
+    fun clear() = lock.withLock { map.clear() }
+
+    fun containsKey(key: KClass<out Mod>) = lock.withLock { map.containsKey(key) }
 
     /**
      * Checks if this [ModHashMap] contains a [Mod] of the specified type.
-     *
-     * @param key The [Mod] type to check for.
-     * @return `true` if this [ModHashMap] contains a [Mod] of the specified type, `false` otherwise.
      */
-    operator fun contains(key: Class<out Mod>) = containsKey(key)
+    operator fun contains(key: KClass<out Mod>) = containsKey(key)
 
     /**
      * Checks if this [ModHashMap] contains a [Mod].
      *
-     * Unlike other [contains] methods, this checks for both the type and the instance of the [Mod].
-     *
-     * @param value The [Mod] to check for.
-     * @return `true` if this [ModHashMap] contains the [Mod], `false` otherwise.
+     * Unlike the other [contains] method, this checks for both the type and the instance of the [Mod].
      */
     operator fun contains(value: Mod) = value::class in this && this[value::class] == value
 
     /**
-     * Gets a [Mod] of the specified type from this [ModHashMap].
-     *
-     * @param key The [Mod] type to get.
-     * @return The [Mod] of the specified type, or `null` if no such [Mod] exists.
+     * Gets a [Mod] of the specified type from this [ModHashMap], or `null` if no such [Mod] exists.
      */
-    @JvmName("ofType")
     @Suppress("UNCHECKED_CAST")
-    operator fun <T : Mod> get(key: KClass<out T>) = get(key.java) as? T
+    operator fun <T : Mod> get(key: KClass<out T>) = lock.withLock { map[key] } as? T
 
-    /**
-     * Gets a [Mod] of the specified type from this [ModHashMap].
-     *
-     * @param key The [Mod] type to get.
-     * @return The [Mod] of the specified type, or `null` if no such [Mod] exists.
-     */
-    @JvmName("ofType")
-    @Suppress("UNCHECKED_CAST")
-    operator fun <T : Mod> get(key: Class<out T>) = get(key) as? T
-
-    /**
-     * Gets a [Mod] of the specified type from this [ModHashMap].
-     *
-     * @return The [Mod] of the specified type, or `null` if no such [Mod] exists.
-     */
     inline fun <reified T : Mod> ofType() = get(T::class)
 
-    /**
-     * Removes a [Mod] from this [ModHashMap].
-     *
-     * @param mod The [Mod] to remove.
-     * @return The removed [Mod] instance, or `null` if the [Mod] does not exist in this [ModHashMap].
-     */
     @Suppress("UNCHECKED_CAST")
-    fun <T : Mod> remove(mod: T) = if (this[mod::class] == mod) remove(mod::class.java) as? T else null
+    fun <T : Mod> remove(mod: T) = if (this[mod::class] == mod) remove(mod::class) as? T else null
 
-    /**
-     * Removes a [Mod] of the specified type from this [ModHashMap].
-     *
-     * @param key The [Mod] type to remove.
-     * @return The removed [Mod] instance, or `null` if the [Mod] does not exist in this [ModHashMap].
-     */
     @Suppress("UNCHECKED_CAST")
-    fun <T : Mod> remove(key: KClass<out T>) = remove(key.java) as? T
+    fun <T : Mod> remove(key: KClass<out T>) = lock.withLock { map.remove(key) } as? T
 
-    /**
-     * Removes a [Mod] of the specified type from this [ModHashMap].
-     *
-     * @param key The [Mod] type to remove.
-     * @return The removed [Mod] instance, or `null` if the [Mod] does not exist in this [ModHashMap].
-     */
-    @JvmName("removeOfType")
-    @Suppress("UNCHECKED_CAST")
-    fun <T : Mod> remove(key: Class<out T>) = remove(key) as? T
-
-    /**
-     * Serializes all [Mod]s in this [ModHashMap] into a list of [APIMod]s, contained within a JSON string.
-     *
-     * The result can be deserialized using [deserializeMods].
-     *
-     * @param includeNonUserPlayable Whether to include [Mod]s whose [Mod.isUserPlayable] is `false`. Defaults to `true`.
-     * @param includeIrrelevantMods Whether to include [Mod]s whose [Mod.isRelevant] is `false`. Defaults to `false`.
-     * @return The list of [APIMod]s as a JSON string.
-     * @throws SerializationException If there is an error during serialization.
-     */
     @JvmOverloads
     @Throws(SerializationException::class)
     fun serializeMods(includeNonUserPlayable: Boolean = true, includeIrrelevantMods: Boolean = false) =
@@ -284,7 +241,7 @@ open class ModHashMap : ConcurrentHashMap<Class<out Mod>, Mod> {
         if (isEmpty()) {
             append('-')
         } else {
-            deleteCharAt(length - 1)
+            deleteAt(length - 1)
         }
     }
 

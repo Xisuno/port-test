@@ -6,7 +6,6 @@ import com.osudroid.mods.Mod
 import kotlin.properties.*
 import kotlin.reflect.*
 import kotlinx.serialization.json.*
-import org.json.JSONObject
 
 /**
  * Represents a [Mod] specific setting.
@@ -90,6 +89,18 @@ abstract class ModSetting<T>(
     open fun copyFrom(other: ModSetting<T>) {
         defaultValue = other.defaultValue
         value = other.value
+    }
+
+    /**
+     * Registers this [ModSetting] to the [Mod] that declares it as a delegate. This replaces the reflection based
+     * discovery of settings, which is unavailable on Kotlin/Native.
+     */
+    operator fun provideDelegate(thisRef: Any?, property: KProperty<*>): ModSetting<T> {
+        if (thisRef is Mod) {
+            thisRef.registerSetting(this)
+        }
+
+        return this
     }
 
     override fun getValue(thisRef: Any?, property: KProperty<*>): T {

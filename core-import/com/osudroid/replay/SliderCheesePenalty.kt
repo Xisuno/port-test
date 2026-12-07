@@ -1,5 +1,6 @@
 package com.osudroid.replay
 
+import kotlin.jvm.JvmField
 import com.osudroid.difficulty.calculator.DroidPerformanceCalculationParameters
 import com.osudroid.difficulty.calculator.DroidPerformanceCalculator
 

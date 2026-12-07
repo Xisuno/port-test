@@ -17,41 +17,56 @@ import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
 
 /**
+ * Factories of all available [Mod]s. Kotlin/Native has no reflection, so mods are instantiated through this list
+ * instead of `KClass.createInstance`. Every new [Mod] must be added here.
+ */
+private val modFactories: List<() -> Mod> = listOf(
+    { ModApproachDifferent() },
+    { ModAutoplay() },
+    { ModAutopilot() },
+    { ModCustomSpeed() },
+    { ModDifficultyAdjust() },
+    { ModDoubleTime() },
+    { ModEasy() },
+    { ModFlashlight() },
+    { ModFreezeFrame() },
+    { ModHalfTime() },
+    { ModHardRock() },
+    { ModHidden() },
+    { ModMirror() },
+    { ModMuted() },
+    { ModNightCore() },
+    { ModNoFail() },
+    { ModPerfect() },
+    { ModPrecise() },
+    { ModRandom() },
+    { ModReallyEasy() },
+    { ModRelax() },
+    { ModReplayV6() },
+    { ModScoreV2() },
+    { ModSmallCircle() },
+    { ModSuddenDeath() },
+    { ModSynesthesia() },
+    { ModTraceable() },
+    { ModWindDown() },
+    { ModWindUp() }
+)
+
+/**
  * All available [Mod]s.
  */
-val allModsInstances by lazy {
-    arrayOf(
-        ModApproachDifferent(),
-        ModAutoplay(),
-        ModAutopilot(),
-        ModCustomSpeed(),
-        ModDifficultyAdjust(),
-        ModDoubleTime(),
-        ModEasy(),
-        ModFlashlight(),
-        ModFreezeFrame(),
-        ModHalfTime(),
-        ModHardRock(),
-        ModHidden(),
-        ModMirror(),
-        ModMuted(),
-        ModNightCore(),
-        ModNoFail(),
-        ModPerfect(),
-        ModPrecise(),
-        ModRandom(),
-        ModReallyEasy(),
-        ModRelax(),
-        ModReplayV6(),
-        ModScoreV2(),
-        ModSmallCircle(),
-        ModSuddenDeath(),
-        ModSynesthesia(),
-        ModTraceable(),
-        ModWindDown(),
-        ModWindUp()
-    )
-}
+val allModsInstances: Array<Mod> by lazy { modFactories.map { it() }.toTypedArray() }
+
+private val modFactoryByClass: Map<KClass<out Mod>, () -> Mod> by lazy { modFactories.associateBy { it()::class } }
+
+/**
+ * Creates a new instance of this [Mod] type.
+ *
+ * @throws IllegalArgumentException If this type is not registered in the mod list.
+ */
+@Suppress("UNCHECKED_CAST")
+fun <T : Mod> KClass<out T>.createInstance(): T =
+    (modFactoryByClass[this] ?: throw IllegalArgumentException("${this.simpleName} is not a registered mod")).invoke() as T
 
 /**
  * All [Mod] classes by their acronym.

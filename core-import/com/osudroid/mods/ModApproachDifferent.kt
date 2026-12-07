@@ -42,6 +42,7 @@ class ModApproachDifferent : Mod() {
         key = "style",
         valueFormatter = { it.name },
         defaultValue = AnimationStyle.Gravity,
+        entries = AnimationStyle.entries,
     )
 
     /**

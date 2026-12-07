@@ -40,16 +40,16 @@ open class Beatmap(mode: GameMode) : IBeatmap {
         private set
 
     override var formatVersion = 14
-    override var general = BeatmapGeneral()
+    final override var general = BeatmapGeneral()
         private set
-    override var metadata = BeatmapMetadata()
+    final override var metadata = BeatmapMetadata()
         private set
     override var difficulty = BeatmapDifficulty()
-    override var events = BeatmapEvents()
+    final override var events = BeatmapEvents()
         private set
-    override var colors = BeatmapColor()
+    final override var colors = BeatmapColor()
         private set
-    override var controlPoints = BeatmapControlPoints()
+    final override var controlPoints = BeatmapControlPoints()
         private set
     override var hitObjects = BeatmapHitObjects()
     override var filePath = ""
