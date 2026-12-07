@@ -1,36 +1,13 @@
 Starting a Gradle Daemon (subsequent builds will be faster)
 > Task :shared:checkKotlinGradlePluginConfigurationErrors SKIPPED
+
 > Task :shared:compileKotlinIosArm64
 Downloading native dependencies (LLVM, sysroot etc). This is a one-time action performed only on the first run of the compiler.
 Done.
 Extracting dependency: /Users/runner/.konan/dependencies/cache/llvm-16.0.0-aarch64-macos-essentials-63.tar.gz into /Users/runner/.konan/dependencies
 Done.
 Extracting dependency: /Users/runner/.konan/dependencies/cache/libffi-3.3-1-macos-arm64.tar.gz into /Users/runner/.konan/dependencies
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/parser/BeatmapParser.kt:77:89 Cannot infer type for this parameter. Please specify it explicitly.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/beatmaps/parser/BeatmapParser.kt:77:89 Unresolved reference. None of the following candidates is applicable because of a receiver type mismatch:
-fun <T : AutoCloseable?, R> T.use(block: (T) -> R): R
-    [R|Contract description]
-     <
-        CallsInPlace(block, EXACTLY_ONCE)
-    >
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/Mod.kt:163:60 Unresolved reference 'KProperty0'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/Mod.kt:164:17 Unresolved reference 'isAccessible'.
-e: file:///Users/runner/work/port-test/port-test/core-import/com/osudroid/mods/Mod.kt:167:24 Unresolved reference 'getDelegate'.
+gradle/actions: Writing build results to /Users/runner/work/_temp/.gradle-actions/build-results/__run-1796613458084.json
 
-> Task :shared:compileKotlinIosArm64 FAILED
-gradle/actions: Writing build results to /Users/runner/work/_temp/.gradle-actions/build-results/__run-1796613214552.json
-
-FAILURE: Build failed with an exception.
-
-* What went wrong:
-Execution failed for task ':shared:compileKotlinIosArm64'.
-> Compilation finished with errors
-
-* Try:
-> Run with --stacktrace option to get the stack trace.
-> Run with --info or --debug option to get more log output.
-> Run with --scan to get full insights.
-> Get more help at https://help.gradle.org.
-
-BUILD FAILED in 1m 15s
+BUILD SUCCESSFUL in 46s
 1 actionable task: 1 executed
