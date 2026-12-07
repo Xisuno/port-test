@@ -3,11 +3,10 @@ plugins {
     kotlin("plugin.serialization")
 }
 
-// -PincludeCore=true adds the code imported from osu!droid (core-import/) to the build.
-// It is off by default so the IPA job builds while the core is still being ported.
-val includeCore = providers.gradleProperty("includeCore").map { it.toBoolean() }.orElse(false)
-
 kotlin {
+    // macosArm64 exists only so the shared tests can run natively on a macOS CI runner.
+    macosArm64()
+
     listOf(iosArm64(), iosSimulatorArm64()).forEach { target ->
         target.binaries.framework {
             baseName = "OsuCore"
@@ -16,10 +15,11 @@ kotlin {
     }
 
     sourceSets {
+        commonTest.dependencies {
+            implementation(kotlin("test"))
+        }
         commonMain {
-            if (includeCore.get()) {
-                kotlin.srcDir(rootProject.layout.projectDirectory.dir("core-import"))
-            }
+            kotlin.srcDir(rootProject.layout.projectDirectory.dir("core-import"))
             dependencies {
                 implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.10.1")
                 implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.8.0")

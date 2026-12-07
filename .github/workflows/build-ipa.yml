@@ -48,10 +48,9 @@ jobs:
           name: osudroid-unsigned-ipa
           path: osudroid-unsigned.ipa
 
-  core-compile:
-    # Compiles the code imported from osu!droid for iOS and reports every error.
+  tests:
+    # Runs the shared Kotlin tests natively on macOS (Kotlin/Native), so the core is executed, not only compiled.
     runs-on: macos-15
-    continue-on-error: true
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -61,12 +60,12 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.10.2"
-      - name: Compile imported core
+      - name: Run tests
         run: |
           set -o pipefail
-          gradle :shared:compileKotlinIosArm64 -PincludeCore=true --continue 2>&1 | tee core-compile.log
+          gradle :shared:macosArm64Test --stacktrace --info 2>&1 | tee tests.log
       - name: Publish log
         if: always()
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: .github/scripts/publish-log.sh core-compile core-compile.log "${{ job.status }}"
+        run: .github/scripts/publish-log.sh tests tests.log "${{ job.status }}"
