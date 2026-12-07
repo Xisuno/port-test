@@ -27,7 +27,6 @@ struct PlayfieldView: View {
 struct GameView: View {
     let engine: GameEngine
     @Environment(\.dismiss) private var dismiss
-    @State private var dragging = false
 
     var body: some View {
         GeometryReader { geometry in
@@ -37,19 +36,12 @@ struct GameView: View {
                     Canvas { context, size in
                         engine.draw(&context, size: size)
                     }
-                    .gesture(
-                        DragGesture(minimumDistance: 0)
-                            .onChanged { value in
-                                if !dragging {
-                                    dragging = true
-                                    engine.touchDown(at: value.startLocation)
-                                }
-                                engine.touchMove(to: value.location)
-                            }
-                            .onEnded { _ in
-                                dragging = false
-                                engine.touchUp()
-                            }
+
+                    MultiTouchView(
+                        onDown: { engine.touchDown(id: $0, at: $1) },
+                        onMove: { engine.touchMove(id: $0, to: $1) },
+                        onUp: { engine.touchUp(id: $0) },
+                        onCancel: { engine.cancelTouches() }
                     )
 
                     hud

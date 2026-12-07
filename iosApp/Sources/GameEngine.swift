@@ -20,9 +20,23 @@ final class GameEngine {
     private let lastEndTime: Double
     private var startWall: Date?
     private var cursor = 0
-    private var touching = false
-    private var touchPoint = CGPoint.zero
-    private var lastAngle: Double?
+    /// One cursor per finger on the screen, keyed by the touch slot reported by the touch view. Like osu!droid, every
+    /// finger keeps its own position; no finger replaces another.
+    private final class TouchCursor {
+        var position: CGPoint
+        var lastAngle: Double?
+        let pressOrder: Int
+
+        init(position: CGPoint, pressOrder: Int) {
+            self.position = position
+            self.pressOrder = pressOrder
+        }
+    }
+
+    private var cursors: [Int: TouchCursor] = [:]
+    private var pressCount = 0
+    private var lastUpdate = Date()
+    private static let maxCursors = 10
     private var scale: CGFloat = 1
     private var origin = CGPoint.zero
 
@@ -58,8 +72,7 @@ final class GameEngine {
         count100 = 0
         count50 = 0
         countMiss = 0
-        touching = false
-        lastAngle = nil
+        cursors.removeAll()
     }
 
     var accuracy: Double {
@@ -100,6 +113,7 @@ final class GameEngine {
         let newTime = baseTime + now.timeIntervalSince(wallStart) * 1000
         let delta = max(0, min(100, newTime - time))
         time = newTime
+        lastUpdate = now
 
         guard !finished else { return }
         if auto { runAutoplay() }
@@ -129,7 +143,7 @@ final class GameEngine {
                 if time >= d.time && time <= d.endTime {
                     let ball = object.sliderPosition(at: time)
                     let followRadius = d.radius * GameEngine.followFactor
-                    if auto || (touching && distance(touchPoint, ball) <= followRadius) {
+                    if auto || cursors.values.contains(where: { distance($0.position, ball) <= followRadius }) {
                         object.trackedMs += delta
                     }
                 }
@@ -210,21 +224,38 @@ final class GameEngine {
 
     // MARK: Input
 
-    func touchDown(at location: CGPoint) {
-        touching = true
-        touchPoint = toField(location)
-        lastAngle = nil
+    /// The gameplay time right now, including the time since the last frame, so presses are not rounded to frames.
+    private var currentTime: Double {
+        time + max(0, min(100, Date().timeIntervalSince(lastUpdate) * 1000))
+    }
+
+    /// Whether a press by `presser` lands on `object`: either the pressing finger is on the object, or any other
+    /// finger that is held down is. This is osu!droid's rule (`GameObject.isPressOnObject`), which lets one finger
+    /// aim while the others only tap.
+    private func pressLands(on object: RuntimeObject, by presser: TouchCursor) -> Bool {
+        let radius = object.data.radius
+        if distance(presser.position, object.start) <= radius { return true }
+        return cursors.values.contains { $0 !== presser && distance($0.position, object.start) <= radius }
+    }
+
+    func touchDown(id: Int, at location: CGPoint) {
+        guard cursors[id] == nil, cursors.count < GameEngine.maxCursors else { return }
+
+        pressCount += 1
+        let pressing = TouchCursor(position: toField(location), pressOrder: pressCount)
+        cursors[id] = pressing
         guard !auto, !finished else { return }
 
+        let now = currentTime
         var index = cursor
         while index < objects.count {
             let object = objects[index]
             index += 1
             if object.judgement != .none || object.headDone || object.data.type == 2 { continue }
 
-            let offset = time - object.data.time
+            let offset = now - object.data.time
             if offset < -data.mehWindow { return }
-            guard distance(touchPoint, object.start) <= object.data.radius else { return }
+            guard pressLands(on: object, by: pressing) else { return }
 
             let absolute = abs(offset)
             let result: Judgement = absolute <= data.greatWindow ? .great
@@ -243,14 +274,15 @@ final class GameEngine {
         }
     }
 
-    func touchMove(to location: CGPoint) {
-        touchPoint = toField(location)
-        guard touching, !auto else { return }
+    func touchMove(id: Int, to location: CGPoint) {
+        guard let moving = cursors[id] else { return }
+        moving.position = toField(location)
+        guard !auto else { return }
 
         let center = CGPoint(x: GameEngine.fieldWidth / 2, y: GameEngine.fieldHeight / 2)
-        let angle = Double(atan2(touchPoint.y - center.y, touchPoint.x - center.x))
-        defer { lastAngle = angle }
-        guard let previous = lastAngle else { return }
+        let angle = Double(atan2(moving.position.y - center.y, moving.position.x - center.x))
+        defer { moving.lastAngle = angle }
+        guard let previous = moving.lastAngle else { return }
 
         var change = angle - previous
         if change > Double.pi { change -= 2 * Double.pi }
@@ -266,9 +298,12 @@ final class GameEngine {
         }
     }
 
-    func touchUp() {
-        touching = false
-        lastAngle = nil
+    func touchUp(id: Int) {
+        cursors[id] = nil
+    }
+
+    func cancelTouches() {
+        cursors.removeAll()
     }
 
     private func distance(_ a: CGPoint, _ b: CGPoint) -> Double {
@@ -324,11 +359,14 @@ final class GameEngine {
             }
         }
 
-        if touching {
-            let point = toScreen(touchPoint)
+        // Every finger has its own cursor; the first finger that was pressed is drawn larger and brighter.
+        let held = cursors.values.sorted { $0.pressOrder < $1.pressOrder }
+        for (position, cursor) in held.enumerated() {
+            let point = toScreen(cursor.position)
+            let size: CGFloat = position == 0 ? 44 : 32
             context.stroke(
-                Path(ellipseIn: CGRect(x: point.x - 18, y: point.y - 18, width: 36, height: 36)),
-                with: .color(.white.opacity(0.6)), lineWidth: 2
+                Path(ellipseIn: CGRect(x: point.x - size / 2, y: point.y - size / 2, width: size, height: size)),
+                with: .color(.white.opacity(position == 0 ? 0.9 : 0.55)), lineWidth: 2
             )
         }
     }
@@ -352,7 +390,9 @@ final class GameEngine {
         let d = object.data
         guard time < d.time, object.headDone == false else { return }
         let progress = min(1, max(0, (time - (d.time - d.preempt)) / max(1, d.preempt)))
-        let approachRadius = radius * CGFloat(1 + 3 * (1 - progress))
+        // osu!droid starts the approach circle at 3x the circle size (GameplayHitCircle), not the 4x of osu!standard,
+        // and shrinks it linearly. With no speed-changing mods the preempt ratio in that formula is 1.
+        let approachRadius = radius * CGFloat(1 + 2 * (1 - progress))
         let rect = CGRect(
             x: center.x - approachRadius, y: center.y - approachRadius,
             width: approachRadius * 2, height: approachRadius * 2
