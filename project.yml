@@ -1,4 +1,8 @@
 name: OsuDroidIOS
+packages:
+  ZIPFoundation:
+    url: https://github.com/weichsel/ZIPFoundation
+    exactVersion: 0.9.19
 options:
   deploymentTarget:
     iOS: "16.6"
@@ -8,6 +12,8 @@ targets:
     platform: iOS
     sources:
       - iosApp/Sources
+    dependencies:
+      - package: ZIPFoundation
     info:
       path: iosApp/Info.plist
       properties:
@@ -15,6 +21,21 @@ targets:
         UILaunchScreen: {}
         UIFileSharingEnabled: true
         LSSupportsOpeningDocumentsInPlace: true
+        UTImportedTypeDeclarations:
+          - UTTypeIdentifier: com.osudroid.osz
+            UTTypeDescription: osu! beatmap package
+            UTTypeConformsTo: [public.zip-archive, public.data]
+            UTTypeTagSpecification:
+              public.filename-extension: [osz]
+          - UTTypeIdentifier: com.osudroid.osu
+            UTTypeDescription: osu! beatmap
+            UTTypeConformsTo: [public.data]
+            UTTypeTagSpecification:
+              public.filename-extension: [osu]
+        CFBundleDocumentTypes:
+          - CFBundleTypeName: osu! beatmap
+            LSHandlerRank: Alternate
+            LSItemContentTypes: [com.osudroid.osz, com.osudroid.osu]
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.example.osudroid.ios
