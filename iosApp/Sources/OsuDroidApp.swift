@@ -147,9 +147,13 @@ struct BeatmapDetail: View {
 
     var body: some View {
         ScrollView {
-            Text(OsuCoreInfo.shared.summarizeBeatmap(path: entry.path))
-                .padding()
-                .frame(maxWidth: .infinity, alignment: .leading)
+            VStack(alignment: .leading, spacing: 16) {
+                NavigationLink("Play") { PlayfieldView(path: entry.path) }
+                    .buttonStyle(.borderedProminent)
+                Text(OsuCoreInfo.shared.summarizeBeatmap(path: entry.path))
+            }
+            .padding()
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
         .navigationTitle("Beatmap")
         .navigationBarTitleDisplayMode(.inline)
