@@ -80,8 +80,8 @@ struct GameView: View {
             Text("300: \(engine.count300)   100: \(engine.count100)   50: \(engine.count50)   Miss: \(engine.countMiss)")
             Text("Max combo \(engine.maxCombo)   Accuracy \(String(format: "%.2f", engine.accuracy * 100))%")
             Text(engine.hasAudio
-                 ? "Slider and spinner judgement is simplified. There are no hitsounds yet."
-                 : "Slider and spinner judgement is simplified. The music file was not found, so this ran silent.")
+                 ? "Spinner judgement is simplified. Hit sounds come from the default skin only."
+                 : "Spinner judgement is simplified. The music file was not found, so this ran silent.")
                 .font(.footnote)
                 .foregroundColor(.secondary)
         }
