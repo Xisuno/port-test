@@ -1,7 +1,7 @@
 package osudroid.ios
 
 import com.osudroid.GameMode
-import com.osudroid.beatmaps.StandardHitWindow
+import com.osudroid.beatmaps.DroidHitWindow
 import com.osudroid.beatmaps.hitobjects.BankHitSampleInfo
 import com.osudroid.beatmaps.hitobjects.HitSampleInfo
 import com.osudroid.beatmaps.hitobjects.Slider
@@ -109,7 +109,8 @@ object PlayfieldExport {
         val beatmap = BeatmapParser(path).parse(withHitObjects = true, mode = GameMode.Standard)
         val playable = beatmap.createStandardPlayableBeatmap()
         val od = playable.difficulty.od
-        val window = StandardHitWindow(od)
+        // osu!droid judges with its own hit windows (DroidPlayableBeatmap.createHitWindow), not osu!standard's.
+        val window = DroidHitWindow(od)
 
         val objects = playable.hitObjects.objects.map { obj ->
             val stacked = obj.gameplayStackedPosition

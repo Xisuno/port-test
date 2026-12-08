@@ -10,6 +10,14 @@ final class GameEngine {
     private(set) var time: Double
     private(set) var finished = false
     private(set) var combo = 0
+    /// Offset in ms of the last press that landed on an object; negative is early.
+    private(set) var lastOffset: Double?
+
+    var timingText: String {
+        let windows = String(format: "±%.0f/%.0f/%.0f ms", data.greatWindow, data.okWindow, data.mehWindow)
+        guard let lastOffset else { return windows }
+        return windows + String(format: "  last %+.0f", lastOffset)
+    }
     private(set) var maxCombo = 0
     private(set) var count300 = 0
     private(set) var count100 = 0
@@ -48,6 +56,8 @@ final class GameEngine {
     private static let fieldHeight: CGFloat = 384
     private static let fieldPadding: CGFloat = 40
     private static let fadeOutMs = 260.0
+    /// osu!droid's HitWindow.MISS_WINDOW: how early an object can already be pressed.
+    private static let missWindow = 400.0
     private static let followFactor = 2.4
 
     private let fallbackColors: [Color] = [
@@ -89,6 +99,7 @@ final class GameEngine {
         count50 = 0
         countMiss = 0
         cursors.removeAll()
+        lastOffset = nil
     }
 
     var accuracy: Double {
@@ -306,14 +317,25 @@ final class GameEngine {
             if object.judgement != .none || object.headDone || object.data.type == 2 { continue }
 
             let offset = now - object.data.time
-            if offset < -data.mehWindow { return }
+            // Like osu!droid, an object can be pressed up to 400 ms early, and a press outside the 50 window counts
+            // as a miss on that object instead of being ignored.
+            if offset < -GameEngine.missWindow { return }
             guard pressLands(on: object, by: pressing) else { return }
 
+            lastOffset = offset
             let absolute = abs(offset)
             let result: Judgement = absolute <= data.greatWindow ? .great
                 : absolute <= data.okWindow ? .ok
                 : absolute <= data.mehWindow ? .meh : .miss
-            if result == .miss { return }
+            if result == .miss {
+                if object.data.type == 0 {
+                    judge(object, .miss, breaksCombo: true)
+                } else {
+                    object.headDone = true
+                    combo = 0
+                }
+                return
+            }
 
             sounds.play(object.data.headSamples)
             if object.data.type == 0 {

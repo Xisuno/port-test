@@ -65,6 +65,7 @@ struct GameView: View {
             Button("Close") { dismiss() }
             Button(engine.auto ? "Auto: on" : "Auto: off") { engine.auto.toggle() }
             Button("Restart") { engine.restart() }
+            Text(engine.timingText).font(.system(size: 11, design: .monospaced))
             Spacer()
             Text("\(engine.combo)x  \(String(format: "%.2f", engine.accuracy * 100))%")
                 .font(.system(.title3, design: .monospaced))

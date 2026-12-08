@@ -72,4 +72,14 @@ class PlayfieldExportTest {
         assertEquals(slider.endTime, slider.events[0].time)
         assertTrue(data.objects[0].events.isEmpty())
     }
+
+    @Test
+    fun usesDroidHitWindows() {
+        val data = Json.decodeFromString<PlayfieldData>(PlayfieldExport.load(writeSample()))
+
+        // The sample map has OD 6: droid windows are 75 + 5 * (5 - OD), 150 + 10 * (5 - OD) and 250 + 10 * (5 - OD).
+        assertEquals(70.0, data.greatWindow)
+        assertEquals(140.0, data.okWindow)
+        assertEquals(240.0, data.mehWindow)
+    }
 }
