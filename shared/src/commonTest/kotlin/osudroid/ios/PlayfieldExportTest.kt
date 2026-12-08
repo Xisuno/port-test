@@ -1,5 +1,7 @@
 package osudroid.ios
 
+import com.osudroid.beatmaps.DroidHitWindow
+import com.osudroid.utils.CircleSizeCalculator
 import kotlinx.serialization.json.Json
 import okio.FileSystem
 import kotlin.test.Test
@@ -81,5 +83,16 @@ class PlayfieldExportTest {
         assertEquals(70.0, data.greatWindow)
         assertEquals(140.0, data.okWindow)
         assertEquals(240.0, data.mehWindow)
+    }
+
+    @Test
+    fun usesDroidHitWindowsAndDroidObjectSize() {
+        val data = Json.decodeFromString<PlayfieldData>(PlayfieldExport.load(writeSample()))
+        val window = DroidHitWindow(6f)
+
+        assertEquals(window.greatWindow, data.greatWindow)
+        assertEquals(window.okWindow, data.okWindow)
+        assertEquals(window.mehWindow, data.mehWindow)
+        assertEquals(64f * CircleSizeCalculator.droidCSToDroidScale(4f), data.objects[0].radius, 0.01f)
     }
 }

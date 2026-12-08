@@ -40,14 +40,14 @@ struct GameView: View {
     var body: some View {
         GeometryReader { geometry in
             TimelineView(.animation) { timeline in
-                let _ = engine.update(now: timeline.date, size: geometry.size)
+                let _ = engine.update(size: geometry.size, insets: geometry.safeAreaInsets)
                 ZStack(alignment: .top) {
                     Canvas { context, size in
                         engine.draw(&context, size: size)
                     }
 
                     MultiTouchView(
-                        onDown: { engine.touchDown(id: $0, at: $1) },
+                        onDown: { engine.touchDown(id: $0, at: $1, timestamp: $2) },
                         onMove: { engine.touchMove(id: $0, to: $1) },
                         onUp: { engine.touchUp(id: $0) },
                         onCancel: { engine.cancelTouches() }

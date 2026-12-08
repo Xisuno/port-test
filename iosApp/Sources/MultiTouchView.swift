@@ -4,7 +4,8 @@ import UIKit
 /// Reports every finger on the screen separately (SwiftUI's DragGesture tracks only one). Each finger gets a stable
 /// slot number from 0 to 9 for as long as it stays on the screen.
 struct MultiTouchView: UIViewRepresentable {
-    let onDown: (Int, CGPoint) -> Void
+    /// The third argument is the touch timestamp in seconds of system uptime.
+    let onDown: (Int, CGPoint, TimeInterval) -> Void
     let onMove: (Int, CGPoint) -> Void
     let onUp: (Int) -> Void
     let onCancel: () -> Void
@@ -24,7 +25,7 @@ struct MultiTouchView: UIViewRepresentable {
     }
 
     final class TouchView: UIView {
-        var onDown: (Int, CGPoint) -> Void = { _, _ in }
+        var onDown: (Int, CGPoint, TimeInterval) -> Void = { _, _, _ in }
         var onMove: (Int, CGPoint) -> Void = { _, _ in }
         var onUp: (Int) -> Void = { _ in }
         var onCancel: () -> Void = {}
@@ -45,7 +46,7 @@ struct MultiTouchView: UIViewRepresentable {
         override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
             // Fingers that land in the same event are reported in the order they touched.
             for touch in touches.sorted(by: { $0.timestamp < $1.timestamp }) {
-                if let id = slot(for: touch) { onDown(id, touch.location(in: self)) }
+                if let id = slot(for: touch) { onDown(id, touch.location(in: self), touch.timestamp) }
             }
         }
 

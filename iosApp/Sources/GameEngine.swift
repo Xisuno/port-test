@@ -30,7 +30,8 @@ final class GameEngine {
     /// The game clock is only corrected when it differs from the music by more than this, in milliseconds.
     private static let audioResyncMs = 60.0
     private let lastEndTime: Double
-    private var startWall: Date?
+    /// System uptime at which gameplay time was `baseTime`. UITouch timestamps use the same clock.
+    private var startUptime: TimeInterval?
     private var cursor = 0
     /// One cursor per finger on the screen, keyed by the touch slot reported by the touch view. Like osu!droid, every
     /// finger keeps its own position; no finger replaces another.
@@ -47,14 +48,16 @@ final class GameEngine {
 
     private var cursors: [Int: TouchCursor] = [:]
     private var pressCount = 0
-    private var lastUpdate = Date()
     private static let maxCursors = 10
     private var scale: CGFloat = 1
     private var origin = CGPoint.zero
 
     private static let fieldWidth: CGFloat = 512
     private static let fieldHeight: CGFloat = 384
-    private static let fieldPadding: CGFloat = 40
+    /// osu!droid draws the 512x384 field at 80% of the screen height, which leaves (480 - 384) / 2 osu!pixels above and
+    /// below it. It draws no border, and hit objects can lie outside the field: the parser allows Y up to 512.
+    private static let fieldPadding: CGFloat = 48
+    private static let drawFieldOutline = false
     private static let fadeOutMs = 260.0
     /// osu!droid's HitWindow.MISS_WINDOW: how early an object can already be pressed.
     private static let missWindow = 400.0
@@ -89,7 +92,7 @@ final class GameEngine {
         stopAudio()
         objects = data.objects.map(RuntimeObject.init)
         time = baseTime
-        startWall = nil
+        startUptime = nil
         cursor = 0
         finished = false
         combo = 0
@@ -110,14 +113,18 @@ final class GameEngine {
 
     // MARK: Layout
 
-    /// Maps the 512x384 osu!pixel field into the view, keeping the 4:3 ratio and a margin around it.
-    func updateLayout(size: CGSize) {
+    /// Maps the 512x384 osu!pixel field onto the screen like osu!droid: one osu!pixel is height / 480 screen points
+    /// and the field is centered on the whole screen, not only on the safe area. `size` is the view size inside the
+    /// safe area, so the insets are added back and the origin is shifted by the leading and top inset.
+    func updateLayout(size: CGSize, insets: EdgeInsets) {
+        let screenWidth = size.width + insets.leading + insets.trailing
+        let screenHeight = size.height + insets.top + insets.bottom
         let width = GameEngine.fieldWidth + 2 * GameEngine.fieldPadding
         let height = GameEngine.fieldHeight + 2 * GameEngine.fieldPadding
-        scale = max(0.1, min(size.width / width, size.height / height))
+        scale = max(0.1, min(screenWidth / width, screenHeight / height))
         origin = CGPoint(
-            x: (size.width - GameEngine.fieldWidth * scale) / 2,
-            y: (size.height - GameEngine.fieldHeight * scale) / 2
+            x: (screenWidth - GameEngine.fieldWidth * scale) / 2 - insets.leading,
+            y: (screenHeight - GameEngine.fieldHeight * scale) / 2 - insets.top
         )
     }
 
@@ -131,13 +138,14 @@ final class GameEngine {
 
     // MARK: Clock and rules
 
-    func update(now: Date, size: CGSize) {
-        updateLayout(size: size)
+    func update(size: CGSize, insets: EdgeInsets) {
+        updateLayout(size: size, insets: insets)
 
-        let wallStart = startWall ?? now
-        startWall = wallStart
+        let uptime = ProcessInfo.processInfo.systemUptime
+        let start = startUptime ?? uptime
+        startUptime = start
 
-        var newTime = baseTime + now.timeIntervalSince(wallStart) * 1000
+        var newTime = baseTime + (uptime - start) * 1000
         if let audio = audio, !finished {
             if !audioStarted && newTime >= 0 {
                 audio.play()
@@ -145,14 +153,13 @@ final class GameEngine {
             } else if audioStarted && audio.isPlaying {
                 let audioTime = audio.positionMs
                 if abs(audioTime - newTime) > GameEngine.audioResyncMs {
-                    startWall = now.addingTimeInterval(-(audioTime - baseTime) / 1000)
+                    startUptime = uptime - (audioTime - baseTime) / 1000
                     newTime = audioTime
                 }
             }
         }
         let delta = max(0, min(100, newTime - time))
         time = newTime
-        lastUpdate = now
 
         guard !finished else { return }
         if auto { runAutoplay() }
@@ -287,9 +294,11 @@ final class GameEngine {
 
     // MARK: Input
 
-    /// The gameplay time right now, including the time since the last frame, so presses are not rounded to frames.
-    private var currentTime: Double {
-        time + max(0, min(100, Date().timeIntervalSince(lastUpdate) * 1000))
+    /// Gameplay time of a moment given as system uptime. A press is timed when the finger landed (UITouch.timestamp),
+    /// not when the frame that handles it runs, like osu!droid's CursorEvent.getHitTime.
+    private func gameTime(atUptime uptime: TimeInterval) -> Double {
+        guard let start = startUptime else { return time }
+        return baseTime + (min(uptime, ProcessInfo.processInfo.systemUptime) - start) * 1000
     }
 
     /// Whether a press by `presser` lands on `object`: either the pressing finger is on the object, or any other
@@ -301,7 +310,7 @@ final class GameEngine {
         return cursors.values.contains { $0 !== presser && distance($0.position, object.start) <= radius }
     }
 
-    func touchDown(id: Int, at location: CGPoint) {
+    func touchDown(id: Int, at location: CGPoint, timestamp: TimeInterval) {
         guard cursors[id] == nil, cursors.count < GameEngine.maxCursors else { return }
 
         pressCount += 1
@@ -309,7 +318,7 @@ final class GameEngine {
         cursors[id] = pressing
         guard !auto, !finished else { return }
 
-        let now = currentTime
+        let now = gameTime(atUptime: timestamp)
         var index = cursor
         while index < objects.count {
             let object = objects[index]
@@ -415,7 +424,9 @@ final class GameEngine {
             x: origin.x, y: origin.y,
             width: GameEngine.fieldWidth * scale, height: GameEngine.fieldHeight * scale
         )
-        context.stroke(Path(field), with: .color(.white.opacity(0.12)), lineWidth: 1)
+        if GameEngine.drawFieldOutline {
+            context.stroke(Path(field), with: .color(.white.opacity(0.12)), lineWidth: 1)
+        }
 
         var visible: [RuntimeObject] = []
         for object in objects {

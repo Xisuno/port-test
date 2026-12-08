@@ -1,7 +1,6 @@
 package osudroid.ios
 
 import com.osudroid.GameMode
-import com.osudroid.beatmaps.DroidHitWindow
 import com.osudroid.beatmaps.hitobjects.BankHitSampleInfo
 import com.osudroid.beatmaps.hitobjects.HitSampleInfo
 import com.osudroid.beatmaps.hitobjects.Slider
@@ -106,11 +105,12 @@ object PlayfieldExport {
     }
 
     fun build(path: String): PlayfieldData {
-        val beatmap = BeatmapParser(path).parse(withHitObjects = true, mode = GameMode.Standard)
-        val playable = beatmap.createStandardPlayableBeatmap()
+        // osu!droid converts beatmaps for its own game mode: larger objects (droidCSToDroidScale), its own stack
+        // offset and its own hit windows. Using the Standard conversion made hit circles smaller and harder to hit.
+        val beatmap = BeatmapParser(path).parse(withHitObjects = true, mode = GameMode.Droid)
+        val playable = beatmap.createDroidPlayableBeatmap()
         val od = playable.difficulty.od
-        // osu!droid judges with its own hit windows (DroidPlayableBeatmap.createHitWindow), not osu!standard's.
-        val window = DroidHitWindow(od)
+        val window = playable.hitWindow
 
         val objects = playable.hitObjects.objects.map { obj ->
             val stacked = obj.gameplayStackedPosition
