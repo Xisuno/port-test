@@ -3,22 +3,31 @@ import SwiftUI
 /// Loads a beatmap through the shared core and plays it.
 struct PlayfieldView: View {
     let path: String
-    @State private var result: PlayfieldLoadResult?
+    @State private var engine: GameEngine?
+    @State private var failure: String?
 
     var body: some View {
         Group {
-            switch result {
-            case .none:
+            if let engine = engine {
+                GameView(engine: engine)
+            } else if let failure = failure {
+                Text(failure).padding()
+            } else {
                 ProgressView("Loading beatmap...")
-            case .some(.failed(let message)):
-                Text(message).padding()
-            case .some(.loaded(let data)):
-                GameView(engine: GameEngine(data: data))
             }
         }
         .onAppear {
-            if result == nil { result = loadPlayfield(path: path) }
+            guard engine == nil, failure == nil else { return }
+            switch loadPlayfield(path: path) {
+            case .failed(let message):
+                failure = message
+            case .loaded(let data):
+                let directory = URL(fileURLWithPath: path).deletingLastPathComponent()
+                let audio = AudioTrack(directory: directory, filename: data.audioFilename)
+                engine = GameEngine(data: data, audio: audio)
+            }
         }
+        .onDisappear { engine?.stopAudio() }
         .toolbar(.hidden, for: .navigationBar)
         .background(Color.black.ignoresSafeArea())
     }
@@ -70,7 +79,9 @@ struct GameView: View {
             Text("\(engine.data.artist) - \(engine.data.title) [\(engine.data.version)]").font(.headline)
             Text("300: \(engine.count300)   100: \(engine.count100)   50: \(engine.count50)   Miss: \(engine.countMiss)")
             Text("Max combo \(engine.maxCombo)   Accuracy \(String(format: "%.2f", engine.accuracy * 100))%")
-            Text("Slider and spinner judgement is simplified and there is no audio yet.")
+            Text(engine.hasAudio
+                 ? "Slider and spinner judgement is simplified. There are no hitsounds yet."
+                 : "Slider and spinner judgement is simplified. The music file was not found, so this ran silent.")
                 .font(.footnote)
                 .foregroundColor(.secondary)
         }

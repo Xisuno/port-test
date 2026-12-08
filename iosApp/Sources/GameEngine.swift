@@ -17,6 +17,10 @@ final class GameEngine {
     private(set) var countMiss = 0
 
     private let baseTime: Double
+    private let audio: AudioTrack?
+    private var audioStarted = false
+    /// The game clock is only corrected when it differs from the music by more than this, in milliseconds.
+    private static let audioResyncMs = 60.0
     private let lastEndTime: Double
     private var startWall: Date?
     private var cursor = 0
@@ -51,8 +55,11 @@ final class GameEngine {
         Color(red: 0.5, green: 1.0, blue: 0.5), Color(red: 1.0, green: 0.85, blue: 0.4)
     ]
 
-    init(data: PlayfieldData) {
+    var hasAudio: Bool { audio != nil }
+
+    init(data: PlayfieldData, audio: AudioTrack? = nil) {
         self.data = data
+        self.audio = audio
         self.objects = data.objects.map(RuntimeObject.init)
         let first = data.objects[0]
         self.baseTime = min(0, first.time - first.preempt) - 500
@@ -60,7 +67,13 @@ final class GameEngine {
         self.lastEndTime = data.objects.map { $0.endTime }.max() ?? 0
     }
 
+    func stopAudio() {
+        audio?.stop()
+        audioStarted = false
+    }
+
     func restart() {
+        stopAudio()
         objects = data.objects.map(RuntimeObject.init)
         time = baseTime
         startWall = nil
@@ -110,7 +123,19 @@ final class GameEngine {
         let wallStart = startWall ?? now
         startWall = wallStart
 
-        let newTime = baseTime + now.timeIntervalSince(wallStart) * 1000
+        var newTime = baseTime + now.timeIntervalSince(wallStart) * 1000
+        if let audio = audio, !finished {
+            if !audioStarted && newTime >= 0 {
+                audio.play()
+                audioStarted = true
+            } else if audioStarted && audio.isPlaying {
+                let audioTime = audio.positionMs
+                if abs(audioTime - newTime) > GameEngine.audioResyncMs {
+                    startWall = now.addingTimeInterval(-(audioTime - baseTime) / 1000)
+                    newTime = audioTime
+                }
+            }
+        }
         let delta = max(0, min(100, newTime - time))
         time = newTime
         lastUpdate = now
@@ -119,7 +144,10 @@ final class GameEngine {
         if auto { runAutoplay() }
         process(delta: delta)
 
-        if time > lastEndTime + 1000 { finished = true }
+        if time > lastEndTime + 1000 {
+            finished = true
+            stopAudio()
+        }
     }
 
     private func process(delta: Double) {
