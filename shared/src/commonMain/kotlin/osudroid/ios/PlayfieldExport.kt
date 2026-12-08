@@ -2,8 +2,11 @@ package osudroid.ios
 
 import com.osudroid.GameMode
 import com.osudroid.beatmaps.StandardHitWindow
+import com.osudroid.beatmaps.hitobjects.BankHitSampleInfo
+import com.osudroid.beatmaps.hitobjects.HitSampleInfo
 import com.osudroid.beatmaps.hitobjects.Slider
 import com.osudroid.beatmaps.hitobjects.Spinner
+import com.osudroid.beatmaps.hitobjects.sliderobject.SliderTick
 import com.osudroid.beatmaps.parser.BeatmapParser
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.encodeToString
@@ -13,6 +16,13 @@ import kotlinx.serialization.json.Json
  * One hit object ready to be drawn by the iOS playfield. All positions are in osu!pixels (512x384 field) with stacking
  * already applied. [type] is 0 for a circle, 1 for a slider and 2 for a spinner.
  */
+/**
+ * A slider event after its head: a tick, a repeat or the tail. [kind] is 0 for a tick, 1 for a repeat and 2 for the
+ * tail. [samples] are default skin sample names such as `normal-slidertick`.
+ */
+@Serializable
+class SliderEvent(val time: Double, val kind: Int, val samples: List<String>)
+
 @Serializable
 class PlayfieldObject(
     val type: Int,
@@ -28,7 +38,11 @@ class PlayfieldObject(
     val radius: Float,
     val spans: Int,
     /** Slider path as absolute x, y pairs in osu!pixels. Empty for circles and spinners. */
-    val path: List<Float>
+    val path: List<Float>,
+    /** Default skin sample names played when the circle or slider head is hit, such as `normal-hitnormal`. */
+    val headSamples: List<String> = emptyList(),
+    /** Ticks, repeats and tail of a slider in time order. Empty for circles and spinners. */
+    val events: List<SliderEvent> = emptyList()
 )
 
 @Serializable
@@ -62,6 +76,33 @@ object PlayfieldExport {
         json.encodeToString(build(path))
     } catch (e: Exception) {
         json.encodeToString(PlayfieldError(e.message ?: e::class.simpleName ?: "unknown error"))
+    }
+
+    private fun sampleNames(samples: List<HitSampleInfo>) =
+        samples.filterIsInstance<BankHitSampleInfo>().map { "${it.bank.prefix.ifEmpty { "normal" }}-${it.name}" }
+
+    private fun sliderEvents(slider: Slider): List<SliderEvent> {
+        val bank = slider.samples.filterIsInstance<BankHitSampleInfo>().firstOrNull()?.bank?.prefix
+            ?.ifEmpty { "normal" } ?: "normal"
+        val spanDuration = (slider.endTime - slider.startTime) / slider.spanCount
+        val events = ArrayList<SliderEvent>()
+
+        for (tick in slider.nestedHitObjects.filterIsInstance<SliderTick>()) {
+            events.add(SliderEvent(tick.startTime, 0, listOf("$bank-slidertick")))
+        }
+
+        for (node in 1..slider.spanCount) {
+            val last = node == slider.spanCount
+            events.add(
+                SliderEvent(
+                    if (last) slider.endTime else slider.startTime + node * spanDuration,
+                    if (last) 2 else 1,
+                    sampleNames(slider.nodeSamples.getOrNull(node) ?: slider.samples)
+                )
+            )
+        }
+
+        return events.sortedBy { it.time }
     }
 
     fun build(path: String): PlayfieldData {
@@ -100,7 +141,9 @@ object PlayfieldExport {
                 fadeIn = obj.timeFadeIn,
                 radius = obj.gameplayRadius.toFloat(),
                 spans = spans,
-                path = path
+                path = path,
+                headSamples = sampleNames(if (obj is Slider) obj.nodeSamples.getOrNull(0) ?: obj.samples else obj.samples),
+                events = if (obj is Slider) sliderEvents(obj) else emptyList()
             )
         }
 

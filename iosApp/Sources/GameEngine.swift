@@ -57,9 +57,12 @@ final class GameEngine {
 
     var hasAudio: Bool { audio != nil }
 
+    private let sounds = SoundBank()
+
     init(data: PlayfieldData, audio: AudioTrack? = nil) {
         self.data = data
         self.audio = audio
+        sounds.preload(Set(data.objects.flatMap { $0.headSamples + $0.events.flatMap { $0.samples } }))
         self.objects = data.objects.map(RuntimeObject.init)
         let first = data.objects[0]
         self.baseTime = min(0, first.time - first.preempt) - 500
@@ -168,13 +171,7 @@ final class GameEngine {
                     object.headDone = true
                     combo = 0
                 }
-                if time >= d.time && time <= d.endTime {
-                    let ball = object.sliderPosition(at: time)
-                    let followRadius = d.radius * GameEngine.followFactor
-                    if auto || cursors.values.contains(where: { distance($0.position, ball) <= followRadius }) {
-                        object.trackedMs += delta
-                    }
-                }
+                processSliderEvents(object)
                 if time >= d.endTime { finishSlider(object) }
             case 2:
                 if time >= d.endTime { finishSpinner(object) }
@@ -184,12 +181,36 @@ final class GameEngine {
         }
     }
 
+    /// Judges the ticks, repeats and tail whose time has come: each one is hit when a finger is on the slider ball at
+    /// that moment, which adds to the combo and plays its sound; otherwise it breaks the combo.
+    private func processSliderEvents(_ object: RuntimeObject) {
+        let d = object.data
+        while object.eventIndex < d.events.count && d.events[object.eventIndex].time <= time {
+            let event = d.events[object.eventIndex]
+            object.eventIndex += 1
+
+            let ball = object.sliderPosition(at: event.time)
+            let followRadius = d.radius * GameEngine.followFactor
+            if auto || cursors.values.contains(where: { distance($0.position, ball) <= followRadius }) {
+                object.eventHits += 1
+                combo += 1
+                maxCombo = max(maxCombo, combo)
+                sounds.play(event.samples)
+            } else {
+                combo = 0
+            }
+        }
+    }
+
+    /// A slider is judged by how many of its elements (head, ticks, repeats and tail) were hit: all is 300, at least
+    /// half is 100, any is 50 and none is a miss.
     private func finishSlider(_ object: RuntimeObject) {
-        let duration = max(1, object.data.endTime - object.data.time)
-        let ratio = object.trackedMs / duration
-        let result: Judgement = ratio >= 0.9 ? .great : ratio >= 0.6 ? .ok : ratio >= 0.3 ? .meh : .miss
+        processSliderEvents(object)
+
+        let total = object.data.events.count + 1
+        let hits = object.eventHits + (object.headHit ? 1 : 0)
+        let result: Judgement = hits == total ? .great : hits * 2 >= total ? .ok : hits > 0 ? .meh : .miss
         judge(object, result, breaksCombo: false)
-        if result == .miss { combo = 0 }
     }
 
     private func finishSpinner(_ object: RuntimeObject) {
@@ -236,11 +257,14 @@ final class GameEngine {
             switch object.data.type {
             case 0:
                 judge(object, .great, breaksCombo: true)
+                sounds.play(object.data.headSamples)
             case 1:
                 if !object.headDone {
                     object.headDone = true
+                    object.headHit = true
                     combo += 1
                     maxCombo = max(maxCombo, combo)
+                    sounds.play(object.data.headSamples)
                 }
             case 2:
                 object.spun = requiredSpin(object)
@@ -291,10 +315,12 @@ final class GameEngine {
                 : absolute <= data.mehWindow ? .meh : .miss
             if result == .miss { return }
 
+            sounds.play(object.data.headSamples)
             if object.data.type == 0 {
                 judge(object, result, breaksCombo: true)
             } else {
                 object.headDone = true
+                object.headHit = true
                 combo += 1
                 maxCombo = max(maxCombo, combo)
             }

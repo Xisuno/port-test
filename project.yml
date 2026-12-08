@@ -12,6 +12,7 @@ targets:
     platform: iOS
     sources:
       - iosApp/Sources
+      - iosApp/Resources
     dependencies:
       - package: ZIPFoundation
     info:

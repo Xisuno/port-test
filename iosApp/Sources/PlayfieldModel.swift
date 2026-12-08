@@ -2,6 +2,13 @@ import OsuCore
 import Foundation
 import CoreGraphics
 
+/// A slider tick (kind 0), repeat (1) or tail (2) after the head, with the samples to play when it is hit.
+struct SliderEvent: Decodable {
+    let time: Double
+    let kind: Int
+    let samples: [String]
+}
+
 struct PlayfieldObject: Decodable {
     let type: Int
     let time: Double
@@ -16,6 +23,8 @@ struct PlayfieldObject: Decodable {
     let radius: Double
     let spans: Int
     let path: [Double]
+    let headSamples: [String]
+    let events: [SliderEvent]
 }
 
 struct PlayfieldData: Decodable {
@@ -70,6 +79,11 @@ final class RuntimeObject {
     /// True once the circle or slider head was hit or its window passed.
     var headDone = false
     var trackedMs: Double = 0
+    /// True when the slider head was actually hit, not only when its window passed.
+    var headHit = false
+    /// Index of the next slider event to judge, and how many were tracked.
+    var eventIndex = 0
+    var eventHits = 0
     var spun: Double = 0
 
     init(_ data: PlayfieldObject) {

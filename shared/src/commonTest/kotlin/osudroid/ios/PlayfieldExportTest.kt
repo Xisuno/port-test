@@ -56,4 +56,20 @@ class PlayfieldExportTest {
         val result = PlayfieldExport.load("/nonexistent/file.osu")
         assertTrue(result.startsWith("{\"error\""), result)
     }
+
+    @Test
+    fun exportsSamplesAndSliderEvents() {
+        val data = Json.decodeFromString<PlayfieldData>(PlayfieldExport.load(writeSample()))
+
+        // Every circle plays a hitnormal sample from some bank; a sample name is "<bank>-<name>".
+        assertTrue(data.objects[0].headSamples.any { it.endsWith("-hitnormal") }, data.objects[0].headSamples.toString())
+        assertTrue(data.objects[2].headSamples.any { it.endsWith("-hitnormal") }, data.objects[2].headSamples.toString())
+
+        // The sample slider is 100 px long, shorter than one tick distance, so it has only its tail as an event.
+        val slider = data.objects[2]
+        assertEquals(1, slider.events.size)
+        assertEquals(2, slider.events[0].kind)
+        assertEquals(slider.endTime, slider.events[0].time)
+        assertTrue(data.objects[0].events.isEmpty())
+    }
 }
