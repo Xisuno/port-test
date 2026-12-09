@@ -63,6 +63,16 @@ final class GameEngine {
     private static let missWindow = 400.0
     private static let followFactor = 2.4
 
+    // The hit radius is the full 64 px of osu!droid's 128 px skin textures, but the drawn shapes are smaller. These
+    // fractions of the hit radius were measured from the default skin and the droid source, not guessed:
+    // hitcircleoverlay.png has its opaque ring between 52 and 60 px from the center (alpha row at y = 64), and
+    // GameplaySlider sets the slider body radius to sliderBodyWidth 61 * scale and the border to 5.2 * scale
+    // (DrawLinePath uses the width as a radius).
+    private static let circleOuterFraction: CGFloat = 60.0 / 64.0
+    private static let circleRingFraction: CGFloat = 8.0 / 64.0
+    private static let sliderBodyOuterFraction: CGFloat = 61.0 / 64.0
+    private static let sliderBorderFraction: CGFloat = 5.2 / 64.0
+
     private let fallbackColors: [Color] = [
         Color(red: 1.0, green: 0.4, blue: 0.4), Color(red: 0.4, green: 0.8, blue: 1.0),
         Color(red: 0.5, green: 1.0, blue: 0.5), Color(red: 1.0, green: 0.85, blue: 0.4)
@@ -462,12 +472,19 @@ final class GameEngine {
         _ context: inout GraphicsContext, center: CGPoint, radius: CGFloat,
         color: Color, label: String?
     ) {
-        let rect = CGRect(x: center.x - radius, y: center.y - radius, width: radius * 2, height: radius * 2)
+        // `radius` is the hit radius. The drawn disc is the ring's outer edge, a little inside it.
+        let ring = radius * GameEngine.circleRingFraction
+        let ringCenter = radius * GameEngine.circleOuterFraction - ring / 2
+        let rect = CGRect(
+            x: center.x - ringCenter, y: center.y - ringCenter, width: ringCenter * 2, height: ringCenter * 2
+        )
         context.fill(Path(ellipseIn: rect), with: .color(color))
-        context.stroke(Path(ellipseIn: rect), with: .color(.white), lineWidth: max(2, radius * 0.09))
+        context.stroke(Path(ellipseIn: rect), with: .color(.white), lineWidth: max(2, ring))
         if let label = label {
             context.draw(
-                Text(label).font(.system(size: radius * 0.9, weight: .semibold)).foregroundColor(.white),
+                Text(label)
+                    .font(.system(size: radius * GameEngine.circleOuterFraction * 0.9, weight: .semibold))
+                    .foregroundColor(.white),
                 at: center
             )
         }
@@ -515,8 +532,10 @@ final class GameEngine {
             var body = Path()
             body.addLines(object.points.map { toScreen($0) })
             let style = { (width: CGFloat) in StrokeStyle(lineWidth: width, lineCap: .round, lineJoin: .round) }
-            context.stroke(body, with: .color(.white.opacity(0.9)), style: style(radius * 2))
-            context.stroke(body, with: .color(Color(white: 0.12)), style: style(radius * 2 * 0.86))
+            let outer = radius * GameEngine.sliderBodyOuterFraction
+            let border = radius * GameEngine.sliderBorderFraction
+            context.stroke(body, with: .color(.white.opacity(0.9)), style: style(outer * 2))
+            context.stroke(body, with: .color(Color(white: 0.12)), style: style((outer - border) * 2))
         }
 
         let head = toScreen(object.start)
