@@ -34,6 +34,7 @@ struct PlayfieldData: Decodable {
     let creator: String
     let audioFilename: String
     let od: Double
+    let ar: Double
     let cs: Double
     let greatWindow: Double
     let okWindow: Double

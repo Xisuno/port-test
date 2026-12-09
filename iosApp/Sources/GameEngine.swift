@@ -13,10 +13,16 @@ final class GameEngine {
     /// Offset in ms of the last press that landed on an object; negative is early.
     private(set) var lastOffset: Double?
 
+    /// Frames per second, averaged over the last frames (shown on the HUD to tell stutter from a timing problem).
+    private(set) var fps = 0.0
+    private var lastFrameUptime: Double?
+
     var timingText: String {
-        let windows = String(format: "±%.0f/%.0f/%.0f ms", data.greatWindow, data.okWindow, data.mehWindow)
-        guard let lastOffset else { return windows }
-        return windows + String(format: "  last %+.0f", lastOffset)
+        let preempt = data.objects.first?.preempt ?? 0
+        var text = String(format: "AR %.1f (%.0f ms)  ±%.0f/%.0f/%.0f ms  %.0f fps",
+                          data.ar, preempt, data.greatWindow, data.okWindow, data.mehWindow, fps)
+        if let lastOffset { text += String(format: "  last %+.0f", lastOffset) }
+        return text
     }
     private(set) var maxCombo = 0
     private(set) var count300 = 0
@@ -154,6 +160,12 @@ final class GameEngine {
         let uptime = ProcessInfo.processInfo.systemUptime
         let start = startUptime ?? uptime
         startUptime = start
+
+        if let previous = lastFrameUptime, uptime > previous {
+            let instant = 1 / (uptime - previous)
+            fps = fps == 0 ? instant : fps * 0.95 + instant * 0.05
+        }
+        lastFrameUptime = uptime
 
         var newTime = baseTime + (uptime - start) * 1000
         if let audio = audio, !finished {
