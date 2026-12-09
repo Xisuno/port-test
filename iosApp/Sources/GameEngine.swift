@@ -14,13 +14,29 @@ final class GameEngine {
     private(set) var lastOffset: Double?
 
     /// Frames per second, averaged over the last frames (shown on the HUD to tell stutter from a timing problem).
+    /// Calibration of how long objects are visible before their hit time, as a multiplier of the beatmap's preempt.
+    /// 1.0 is the exact osu!droid value. It changes only what is drawn and when objects appear, never the hit windows,
+    /// and is remembered between launches.
+    var approachScale: Double = {
+        let stored = UserDefaults.standard.double(forKey: "approachScale")
+        return stored > 0 ? stored : 1.0
+    }() {
+        didSet { UserDefaults.standard.set(approachScale, forKey: "approachScale") }
+    }
+    static let maxApproachScale = 1.6
+
+    /// Fraction of the exact osu!droid size that circles and slider bodies are drawn at. Hit areas keep the exact size.
+    private static let drawScale: CGFloat = 0.92
+
+    private func preempt(_ d: PlayfieldObject) -> Double { d.preempt * approachScale }
+
     private(set) var fps = 0.0
     private var lastFrameUptime: Double?
 
     var timingText: String {
         let preempt = data.objects.first?.preempt ?? 0
-        var text = String(format: "AR %.1f (%.0f ms)  ±%.0f/%.0f/%.0f ms  %.0f fps",
-                          data.ar, preempt, data.greatWindow, data.okWindow, data.mehWindow, fps)
+        var text = String(format: "AR %.1f (%.0f ms x%.2f)  ±%.0f/%.0f/%.0f ms  %.0f fps",
+                          data.ar, preempt, approachScale, data.greatWindow, data.okWindow, data.mehWindow, fps)
         if let lastOffset { text += String(format: "  last %+.0f", lastOffset) }
         return text
     }
@@ -94,7 +110,7 @@ final class GameEngine {
         sounds.preload(Set(data.objects.flatMap { $0.headSamples + $0.events.flatMap { $0.samples } }))
         self.objects = data.objects.map(RuntimeObject.init)
         let first = data.objects[0]
-        self.baseTime = min(0, first.time - first.preempt) - 500
+        self.baseTime = min(0, first.time - first.preempt * GameEngine.maxApproachScale) - 500
         self.time = baseTime
         self.lastEndTime = data.objects.map { $0.endTime }.max() ?? 0
     }
@@ -433,7 +449,7 @@ final class GameEngine {
 
     private func fadeIn(_ object: RuntimeObject) -> Double {
         let d = object.data
-        return min(1, max(0, (time - (d.time - d.preempt)) / max(1, d.fadeIn)))
+        return min(1, max(0, (time - (d.time - preempt(d))) / max(1, d.fadeIn)))
     }
 
     private func fadeOut(_ object: RuntimeObject) -> Double {
@@ -453,7 +469,7 @@ final class GameEngine {
         var visible: [RuntimeObject] = []
         for object in objects {
             let d = object.data
-            if d.time - d.preempt > time { break }
+            if d.time - preempt(d) > time { break }
             if time > d.endTime + GameEngine.fadeOutMs { continue }
             if object.judgement != .none && time - object.judgedAt > GameEngine.fadeOutMs { continue }
             visible.append(object)
@@ -505,7 +521,7 @@ final class GameEngine {
     private func drawApproach(_ context: inout GraphicsContext, _ object: RuntimeObject, center: CGPoint, radius: CGFloat) {
         let d = object.data
         guard time < d.time, object.headDone == false else { return }
-        let progress = min(1, max(0, (time - (d.time - d.preempt)) / max(1, d.preempt)))
+        let progress = min(1, max(0, (time - (d.time - preempt(d))) / max(1, preempt(d))))
         // osu!droid starts the approach circle at 3x the circle size (GameplayHitCircle), not the 4x of osu!standard,
         // and shrinks it linearly. With no speed-changing mods the preempt ratio in that formula is 1.
         let approachRadius = radius * CGFloat(1 + 2 * (1 - progress))
@@ -519,7 +535,7 @@ final class GameEngine {
     private func drawCircle(_ context: inout GraphicsContext, _ object: RuntimeObject) {
         let d = object.data
         let center = toScreen(object.start)
-        var radius = CGFloat(d.radius) * scale
+        var radius = CGFloat(d.radius) * scale * GameEngine.drawScale
         var alpha = fadeIn(object) * fadeOut(object)
 
         if object.judgement == .miss {
@@ -536,7 +552,7 @@ final class GameEngine {
 
     private func drawSlider(_ context: inout GraphicsContext, _ object: RuntimeObject) {
         let d = object.data
-        let radius = CGFloat(d.radius) * scale
+        let radius = CGFloat(d.radius) * scale * GameEngine.drawScale
         let alpha = fadeIn(object) * fadeOut(object)
         context.opacity = alpha
 
@@ -570,7 +586,7 @@ final class GameEngine {
 
     private func drawSpinner(_ context: inout GraphicsContext, _ object: RuntimeObject) {
         let d = object.data
-        guard time >= d.time - d.preempt else { return }
+        guard time >= d.time - preempt(d) else { return }
 
         let center = toScreen(CGPoint(x: GameEngine.fieldWidth / 2, y: GameEngine.fieldHeight / 2))
         let radius = 150 * scale

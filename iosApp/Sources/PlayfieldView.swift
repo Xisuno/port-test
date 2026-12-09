@@ -65,6 +65,8 @@ struct GameView: View {
             Button("Close") { dismiss() }
             Button(engine.auto ? "Auto: on" : "Auto: off") { engine.auto.toggle() }
             Button("Restart") { engine.restart() }
+            Button("Approach -") { engine.approachScale = max(0.8, ((engine.approachScale - 0.05) * 100).rounded() / 100) }
+            Button("+") { engine.approachScale = min(GameEngine.maxApproachScale, ((engine.approachScale + 0.05) * 100).rounded() / 100) }
             Text(engine.timingText).font(.system(size: 11, design: .monospaced))
             Spacer()
             Text("\(engine.combo)x  \(String(format: "%.2f", engine.accuracy * 100))%")
