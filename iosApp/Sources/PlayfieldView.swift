@@ -65,13 +65,14 @@ struct GameView: View {
             Button("Close") { dismiss() }
             Button(engine.auto ? "Auto: on" : "Auto: off") { engine.auto.toggle() }
             Button("Restart") { engine.restart() }
-            Button("Approach -") { engine.approachScale = max(0.8, ((engine.approachScale - 0.05) * 100).rounded() / 100) }
-            Button("+") { engine.approachScale = min(GameEngine.maxApproachScale, ((engine.approachScale + 0.05) * 100).rounded() / 100) }
+            Button("Approach −") { engine.approachScale = max(0.8, ((engine.approachScale - 0.05) * 100).rounded() / 100) }
+            Button("Approach +") { engine.approachScale = min(GameEngine.maxApproachScale, ((engine.approachScale + 0.05) * 100).rounded() / 100) }
             Text(engine.timingText).font(.system(size: 11, design: .monospaced))
             Spacer()
             Text("\(engine.combo)x  \(String(format: "%.2f", engine.accuracy * 100))%")
                 .font(.system(.title3, design: .monospaced))
         }
+        .buttonStyle(HUDButtonStyle())
         .padding(.horizontal)
         .padding(.top, 8)
         .foregroundColor(.white)
@@ -93,5 +94,17 @@ struct GameView: View {
         .background(Color.black.opacity(0.75))
         .cornerRadius(12)
         .frame(maxHeight: .infinity)
+    }
+}
+
+/// Text buttons for the HUD with a touch target of at least 44 points, so short labels such as "Approach +" are easy
+/// to hit while playing.
+struct HUDButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .padding(.horizontal, 10)
+            .frame(minHeight: 44)
+            .contentShape(Rectangle())
+            .opacity(configuration.isPressed ? 0.5 : 1)
     }
 }
