@@ -14,12 +14,17 @@ final class GameEngine {
     private(set) var lastOffset: Double?
 
     /// Frames per second, averaged over the last frames (shown on the HUD to tell stutter from a timing problem).
-    /// Calibration of how long objects are visible before their hit time, as a multiplier of the beatmap's preempt.
-    /// 1.0 is the exact osu!droid value. It changes only what is drawn and when objects appear, never the hit windows,
-    /// and is remembered between launches.
+    /// How long objects are visible before their hit time, as a multiplier of the beatmap's preempt. It changes only
+    /// what is drawn and when objects appear, never the hit windows, and is remembered between launches.
+    ///
+    /// The default 1.15 is measured, not derived: on a map with AR 9.8 (479 ms by the formula) it matched the approach
+    /// speed of osu!droid without mods (1.15), and 1.05 matched osu!droid with Hard Rock. The cause in osu!droid's
+    /// code is unknown; see the HANDOFF notes before relying on it for other approach rates.
+    static let defaultApproachScale = 1.15
+
     var approachScale: Double = {
         let stored = UserDefaults.standard.double(forKey: "approachScale")
-        return stored > 0 ? stored : 1.0
+        return stored > 0 ? stored : GameEngine.defaultApproachScale
     }() {
         didSet { UserDefaults.standard.set(approachScale, forKey: "approachScale") }
     }
