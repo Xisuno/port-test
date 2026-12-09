@@ -13,9 +13,9 @@ Extracting dependency: /Users/runner/.konan/dependencies/cache/libffi-3.3-1-maco
 
 > Task :shared:linkReleaseFrameworkIosArm64
 w: Cannot infer a bundle ID from packages of source files and exported dependencies, use the bundle name instead: OsuCore. Please specify the bundle ID explicitly using the -Xbinary=bundleId=<id> compiler flag.
-gradle/actions: Writing build results to /Users/runner/work/_temp/.gradle-actions/build-results/__run-1796782652570.json
+gradle/actions: Writing build results to /Users/runner/work/_temp/.gradle-actions/build-results/__run-1796783847656.json
 
-BUILD SUCCESSFUL in 3m 35s
+BUILD SUCCESSFUL in 3m 14s
 2 actionable tasks: 2 executed
 == xcodegen
 [32m==>[0m [1mDownloading bottle manifests[0m
@@ -83,8 +83,12 @@ ExecuteExternalTool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/X
 
 ExecuteExternalTool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
 
-Build description signature: 5130a4a2760bf165b765e6612422f9a3
-Build description path: /Users/runner/work/port-test/port-test/build/Build/Intermediates.noindex/XCBuildData/5130a4a2760bf165b765e6612422f9a3.xcbuilddata
+Build description signature: 79e1abbeaf90c7d86ce58adc6f979b1d
+Build description path: /Users/runner/work/port-test/port-test/build/Build/Intermediates.noindex/XCBuildData/79e1abbeaf90c7d86ce58adc6f979b1d.xcbuilddata
+ClangStatCache /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk /Users/runner/work/port-test/port-test/build/SDKStatCaches.noindex/iphoneos18.5-22F76-a529daf784b3616c7c04a36aeb7f5c05.sdkstatcache
+    cd /Users/runner/work/port-test/port-test/OsuDroidIOS.xcodeproj
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk -o /Users/runner/work/port-test/port-test/build/SDKStatCaches.noindex/iphoneos18.5-22F76-a529daf784b3616c7c04a36aeb7f5c05.sdkstatcache
+
 CreateBuildDirectory /Users/runner/work/port-test/port-test/build/Build/Products
     cd /Users/runner/work/port-test/port-test/OsuDroidIOS.xcodeproj
     builtin-create-build-directory /Users/runner/work/port-test/port-test/build/Build/Products
@@ -93,9 +97,9 @@ CreateBuildDirectory /Users/runner/work/port-test/port-test/build/Build/Intermed
     cd /Users/runner/work/port-test/port-test/OsuDroidIOS.xcodeproj
     builtin-create-build-directory /Users/runner/work/port-test/port-test/build/Build/Intermediates.noindex
 
-ClangStatCache /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk /Users/runner/work/port-test/port-test/build/SDKStatCaches.noindex/iphoneos18.5-22F76-a529daf784b3616c7c04a36aeb7f5c05.sdkstatcache
+CreateBuildDirectory /Users/runner/work/port-test/port-test/build/Build/Intermediates.noindex/EagerLinkingTBDs/Release-iphoneos
     cd /Users/runner/work/port-test/port-test/OsuDroidIOS.xcodeproj
-    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk -o /Users/runner/work/port-test/port-test/build/SDKStatCaches.noindex/iphoneos18.5-22F76-a529daf784b3616c7c04a36aeb7f5c05.sdkstatcache
+    builtin-create-build-directory /Users/runner/work/port-test/port-test/build/Build/Intermediates.noindex/EagerLinkingTBDs/Release-iphoneos
 
 WriteAuxiliaryFile /Users/runner/work/port-test/port-test/build/Build/Intermediates.noindex/OsuDroidIOS.build/Release-iphoneos/OsuDroidIOS-6971d15e46376f0cf2ec8e7cb410331b-VFS-iphoneos/all-product-headers.yaml
     cd /Users/runner/work/port-test/port-test/OsuDroidIOS.xcodeproj
@@ -104,10 +108,6 @@ WriteAuxiliaryFile /Users/runner/work/port-test/port-test/build/Build/Intermedia
 CreateBuildDirectory /Users/runner/work/port-test/port-test/build/Build/Products/Release-iphoneos
     cd /Users/runner/work/port-test/port-test/OsuDroidIOS.xcodeproj
     builtin-create-build-directory /Users/runner/work/port-test/port-test/build/Build/Products/Release-iphoneos
-
-CreateBuildDirectory /Users/runner/work/port-test/port-test/build/Build/Intermediates.noindex/EagerLinkingTBDs/Release-iphoneos
-    cd /Users/runner/work/port-test/port-test/OsuDroidIOS.xcodeproj
-    builtin-create-build-directory /Users/runner/work/port-test/port-test/build/Build/Intermediates.noindex/EagerLinkingTBDs/Release-iphoneos
 
 CreateBuildDirectory /Users/runner/work/port-test/port-test/build/Build/Products/Release-iphoneos/PackageFrameworks
     cd /Users/runner/work/port-test/port-test/OsuDroidIOS.xcodeproj
@@ -265,13 +265,13 @@ SwiftMergeGeneratedHeaders /Users/runner/work/port-test/port-test/build/Build/In
     cd /Users/runner/work/port-test/port-test/build/SourcePackages/checkouts/ZIPFoundation
     builtin-swiftHeaderTool -arch arm64 /Users/runner/work/port-test/port-test/build/Build/Intermediates.noindex/ZIPFoundation.build/Release-iphoneos/ZIPFoundation.build/Objects-normal/arm64/ZIPFoundation-Swift.h -o /Users/runner/work/port-test/port-test/build/Build/Intermediates.noindex/GeneratedModuleMaps-iphoneos/ZIPFoundation-Swift.h
 
-Copy /Users/runner/work/port-test/port-test/build/Build/Products/Release-iphoneos/ZIPFoundation.swiftmodule/arm64-apple-ios.swiftdoc /Users/runner/work/port-test/port-test/build/Build/Intermediates.noindex/ZIPFoundation.build/Release-iphoneos/ZIPFoundation.build/Objects-normal/arm64/ZIPFoundation.swiftdoc (in target 'ZIPFoundation' from project 'ZIPFoundation')
-    cd /Users/runner/work/port-test/port-test/build/SourcePackages/checkouts/ZIPFoundation
-    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks -rename /Users/runner/work/port-test/port-test/build/Build/Intermediates.noindex/ZIPFoundation.build/Release-iphoneos/ZIPFoundation.build/Objects-normal/arm64/ZIPFoundation.swiftdoc /Users/runner/work/port-test/port-test/build/Build/Products/Release-iphoneos/ZIPFoundation.swiftmodule/arm64-apple-ios.swiftdoc
-
 Copy /Users/runner/work/port-test/port-test/build/Build/Products/Release-iphoneos/ZIPFoundation.swiftmodule/arm64-apple-ios.swiftmodule /Users/runner/work/port-test/port-test/build/Build/Intermediates.noindex/ZIPFoundation.build/Release-iphoneos/ZIPFoundation.build/Objects-normal/arm64/ZIPFoundation.swiftmodule (in target 'ZIPFoundation' from project 'ZIPFoundation')
     cd /Users/runner/work/port-test/port-test/build/SourcePackages/checkouts/ZIPFoundation
     builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks -rename /Users/runner/work/port-test/port-test/build/Build/Intermediates.noindex/ZIPFoundation.build/Release-iphoneos/ZIPFoundation.build/Objects-normal/arm64/ZIPFoundation.swiftmodule /Users/runner/work/port-test/port-test/build/Build/Products/Release-iphoneos/ZIPFoundation.swiftmodule/arm64-apple-ios.swiftmodule
+
+Copy /Users/runner/work/port-test/port-test/build/Build/Products/Release-iphoneos/ZIPFoundation.swiftmodule/arm64-apple-ios.swiftdoc /Users/runner/work/port-test/port-test/build/Build/Intermediates.noindex/ZIPFoundation.build/Release-iphoneos/ZIPFoundation.build/Objects-normal/arm64/ZIPFoundation.swiftdoc (in target 'ZIPFoundation' from project 'ZIPFoundation')
+    cd /Users/runner/work/port-test/port-test/build/SourcePackages/checkouts/ZIPFoundation
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks -rename /Users/runner/work/port-test/port-test/build/Build/Intermediates.noindex/ZIPFoundation.build/Release-iphoneos/ZIPFoundation.build/Objects-normal/arm64/ZIPFoundation.swiftdoc /Users/runner/work/port-test/port-test/build/Build/Products/Release-iphoneos/ZIPFoundation.swiftmodule/arm64-apple-ios.swiftdoc
 
 Copy /Users/runner/work/port-test/port-test/build/Build/Products/Release-iphoneos/ZIPFoundation.swiftmodule/arm64-apple-ios.abi.json /Users/runner/work/port-test/port-test/build/Build/Intermediates.noindex/ZIPFoundation.build/Release-iphoneos/ZIPFoundation.build/Objects-normal/arm64/ZIPFoundation.abi.json (in target 'ZIPFoundation' from project 'ZIPFoundation')
     cd /Users/runner/work/port-test/port-test/build/SourcePackages/checkouts/ZIPFoundation
@@ -301,20 +301,20 @@ SwiftDriver\ Compilation OsuDroidIOS normal arm64 com.apple.xcode.tools.swift.co
 ExtractAppIntentsMetadata (in target 'ZIPFoundation' from project 'ZIPFoundation')
     cd /Users/runner/work/port-test/port-test/build/SourcePackages/checkouts/ZIPFoundation
     /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name ZIPFoundation --sdk-root /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk --xcode-version 16F6 --platform-family iOS --deployment-target 12.0 --bundle-identifier zipfoundation.ZIPFoundation --output /Users/runner/work/port-test/port-test/build/Build/Products/Release-iphoneos/ZIPFoundation.appintents --target-triple arm64-apple-ios12.0 --binary-file /Users/runner/work/port-test/port-test/build/Build/Products/Release-iphoneos/ZIPFoundation.o --dependency-file /Users/runner/work/port-test/port-test/build/Build/Intermediates.noindex/ZIPFoundation.build/Release-iphoneos/ZIPFoundation.build/Objects-normal/arm64/ZIPFoundation_dependency_info.dat --stringsdata-file /Users/runner/work/port-test/port-test/build/Build/Intermediates.noindex/ZIPFoundation.build/Release-iphoneos/ZIPFoundation.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/port-test/port-test/build/Build/Intermediates.noindex/ZIPFoundation.build/Release-iphoneos/ZIPFoundation.build/Objects-normal/arm64/ZIPFoundation.SwiftFileList --metadata-file-list /Users/runner/work/port-test/port-test/build/Build/Intermediates.noindex/ZIPFoundation.build/Release-iphoneos/ZIPFoundation.build/ZIPFoundation.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/port-test/port-test/build/Build/Intermediates.noindex/ZIPFoundation.build/Release-iphoneos/ZIPFoundation.build/ZIPFoundation.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/port-test/port-test/build/Build/Intermediates.noindex/ZIPFoundation.build/Release-iphoneos/ZIPFoundation.build/Objects-normal/arm64/ZIPFoundation.SwiftConstValuesFileList --force --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
-2026-12-09 02:22:00.311 appintentsmetadataprocessor[6638:22241] Starting appintentsmetadataprocessor export
-2026-12-09 02:22:00.388 appintentsmetadataprocessor[6638:22241] Extracted no relevant App Intents symbols, skipping writing output
+2026-12-09 02:41:38.565 appintentsmetadataprocessor[5509:19953] Starting appintentsmetadataprocessor export
+2026-12-09 02:41:38.740 appintentsmetadataprocessor[5509:19953] Extracted no relevant App Intents symbols, skipping writing output
 
 RegisterExecutionPolicyException /Users/runner/work/port-test/port-test/build/Build/Products/Release-iphoneos/ZIPFoundation.o (in target 'ZIPFoundation' from project 'ZIPFoundation')
     cd /Users/runner/work/port-test/port-test/build/SourcePackages/checkouts/ZIPFoundation
     builtin-RegisterExecutionPolicyException /Users/runner/work/port-test/port-test/build/Build/Products/Release-iphoneos/ZIPFoundation.o
 
-CpResource /Users/runner/work/port-test/port-test/build/Build/Products/Release-iphoneos/OsuDroidIOS.app/soft-slidertick.wav /Users/runner/work/port-test/port-test/iosApp/Resources/soft-slidertick.wav (in target 'OsuDroidIOS' from project 'OsuDroidIOS')
-    cd /Users/runner/work/port-test/port-test
-    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/port-test/port-test/iosApp/Resources/soft-slidertick.wav /Users/runner/work/port-test/port-test/build/Build/Products/Release-iphoneos/OsuDroidIOS.app
-
 CpResource /Users/runner/work/port-test/port-test/build/Build/Products/Release-iphoneos/OsuDroidIOS.app/soft-sliderwhistle.wav /Users/runner/work/port-test/port-test/iosApp/Resources/soft-sliderwhistle.wav (in target 'OsuDroidIOS' from project 'OsuDroidIOS')
     cd /Users/runner/work/port-test/port-test
     builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/port-test/port-test/iosApp/Resources/soft-sliderwhistle.wav /Users/runner/work/port-test/port-test/build/Build/Products/Release-iphoneos/OsuDroidIOS.app
+
+CpResource /Users/runner/work/port-test/port-test/build/Build/Products/Release-iphoneos/OsuDroidIOS.app/soft-slidertick.wav /Users/runner/work/port-test/port-test/iosApp/Resources/soft-slidertick.wav (in target 'OsuDroidIOS' from project 'OsuDroidIOS')
+    cd /Users/runner/work/port-test/port-test
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/port-test/port-test/iosApp/Resources/soft-slidertick.wav /Users/runner/work/port-test/port-test/build/Build/Products/Release-iphoneos/OsuDroidIOS.app
 
 CpResource /Users/runner/work/port-test/port-test/build/Build/Products/Release-iphoneos/OsuDroidIOS.app/soft-sliderslide.wav /Users/runner/work/port-test/port-test/iosApp/Resources/soft-sliderslide.wav (in target 'OsuDroidIOS' from project 'OsuDroidIOS')
     cd /Users/runner/work/port-test/port-test
@@ -443,21 +443,21 @@ CopySwiftLibs /Users/runner/work/port-test/port-test/build/Build/Products/Releas
     builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/work/port-test/port-test/build/Build/Products/Release-iphoneos/OsuDroidIOS.app/OsuDroidIOS --scan-folder /Users/runner/work/port-test/port-test/build/Build/Products/Release-iphoneos/OsuDroidIOS.app/Frameworks --scan-folder /Users/runner/work/port-test/port-test/build/Build/Products/Release-iphoneos/OsuDroidIOS.app/PlugIns --scan-folder /Users/runner/work/port-test/port-test/build/Build/Products/Release-iphoneos/OsuDroidIOS.app/SystemExtensions --scan-folder /Users/runner/work/port-test/port-test/build/Build/Products/Release-iphoneos/OsuDroidIOS.app/Extensions --platform iphoneos --toolchain /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/port-test/port-test/build/Build/Products/Release-iphoneos/OsuDroidIOS.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/port-test/port-test/build/Build/Intermediates.noindex/OsuDroidIOS.build/Release-iphoneos/OsuDroidIOS.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
 Ignoring --strip-bitcode because --sign was not passed
 
-ExtractAppIntentsMetadata (in target 'OsuDroidIOS' from project 'OsuDroidIOS')
-    cd /Users/runner/work/port-test/port-test
-    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name OsuDroidIOS --sdk-root /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk --xcode-version 16F6 --platform-family iOS --deployment-target 16.6 --bundle-identifier com.example.osudroid.ios --output /Users/runner/work/port-test/port-test/build/Build/Products/Release-iphoneos/OsuDroidIOS.app --target-triple arm64-apple-ios16.6 --binary-file /Users/runner/work/port-test/port-test/build/Build/Products/Release-iphoneos/OsuDroidIOS.app/OsuDroidIOS --dependency-file /Users/runner/work/port-test/port-test/build/Build/Intermediates.noindex/OsuDroidIOS.build/Release-iphoneos/OsuDroidIOS.build/Objects-normal/arm64/OsuDroidIOS_dependency_info.dat --stringsdata-file /Users/runner/work/port-test/port-test/build/Build/Intermediates.noindex/OsuDroidIOS.build/Release-iphoneos/OsuDroidIOS.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/port-test/port-test/build/Build/Intermediates.noindex/OsuDroidIOS.build/Release-iphoneos/OsuDroidIOS.build/Objects-normal/arm64/OsuDroidIOS.SwiftFileList --metadata-file-list /Users/runner/work/port-test/port-test/build/Build/Intermediates.noindex/OsuDroidIOS.build/Release-iphoneos/OsuDroidIOS.build/OsuDroidIOS.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/port-test/port-test/build/Build/Intermediates.noindex/OsuDroidIOS.build/Release-iphoneos/OsuDroidIOS.build/OsuDroidIOS.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/port-test/port-test/build/Build/Intermediates.noindex/OsuDroidIOS.build/Release-iphoneos/OsuDroidIOS.build/Objects-normal/arm64/OsuDroidIOS.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
-2026-12-09 02:22:19.474 appintentsmetadataprocessor[7128:23676] Starting appintentsmetadataprocessor export
-2026-12-09 02:22:19.481 appintentsmetadataprocessor[7128:23676] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
-
 GenerateDSYMFile /Users/runner/work/port-test/port-test/build/Build/Products/Release-iphoneos/OsuDroidIOS.app.dSYM /Users/runner/work/port-test/port-test/build/Build/Products/Release-iphoneos/OsuDroidIOS.app/OsuDroidIOS (in target 'OsuDroidIOS' from project 'OsuDroidIOS')
     cd /Users/runner/work/port-test/port-test
     /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/dsymutil /Users/runner/work/port-test/port-test/build/Build/Products/Release-iphoneos/OsuDroidIOS.app/OsuDroidIOS -o /Users/runner/work/port-test/port-test/build/Build/Products/Release-iphoneos/OsuDroidIOS.app.dSYM
 
+ExtractAppIntentsMetadata (in target 'OsuDroidIOS' from project 'OsuDroidIOS')
+    cd /Users/runner/work/port-test/port-test
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name OsuDroidIOS --sdk-root /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk --xcode-version 16F6 --platform-family iOS --deployment-target 16.6 --bundle-identifier com.example.osudroid.ios --output /Users/runner/work/port-test/port-test/build/Build/Products/Release-iphoneos/OsuDroidIOS.app --target-triple arm64-apple-ios16.6 --binary-file /Users/runner/work/port-test/port-test/build/Build/Products/Release-iphoneos/OsuDroidIOS.app/OsuDroidIOS --dependency-file /Users/runner/work/port-test/port-test/build/Build/Intermediates.noindex/OsuDroidIOS.build/Release-iphoneos/OsuDroidIOS.build/Objects-normal/arm64/OsuDroidIOS_dependency_info.dat --stringsdata-file /Users/runner/work/port-test/port-test/build/Build/Intermediates.noindex/OsuDroidIOS.build/Release-iphoneos/OsuDroidIOS.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/port-test/port-test/build/Build/Intermediates.noindex/OsuDroidIOS.build/Release-iphoneos/OsuDroidIOS.build/Objects-normal/arm64/OsuDroidIOS.SwiftFileList --metadata-file-list /Users/runner/work/port-test/port-test/build/Build/Intermediates.noindex/OsuDroidIOS.build/Release-iphoneos/OsuDroidIOS.build/OsuDroidIOS.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/port-test/port-test/build/Build/Intermediates.noindex/OsuDroidIOS.build/Release-iphoneos/OsuDroidIOS.build/OsuDroidIOS.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/port-test/port-test/build/Build/Intermediates.noindex/OsuDroidIOS.build/Release-iphoneos/OsuDroidIOS.build/Objects-normal/arm64/OsuDroidIOS.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-09 02:42:02.008 appintentsmetadataprocessor[6357:22808] Starting appintentsmetadataprocessor export
+2026-12-09 02:42:02.018 appintentsmetadataprocessor[6357:22808] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+
 AppIntentsSSUTraining (in target 'OsuDroidIOS' from project 'OsuDroidIOS')
     cd /Users/runner/work/port-test/port-test
     /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/work/port-test/port-test/build/Build/Products/Release-iphoneos/OsuDroidIOS.app/Info.plist --temp-dir-path /Users/runner/work/port-test/port-test/build/Build/Intermediates.noindex/OsuDroidIOS.build/Release-iphoneos/OsuDroidIOS.build/ssu --bundle-id com.example.osudroid.ios --product-path /Users/runner/work/port-test/port-test/build/Build/Products/Release-iphoneos/OsuDroidIOS.app --extracted-metadata-path /Users/runner/work/port-test/port-test/build/Build/Products/Release-iphoneos/OsuDroidIOS.app/Metadata.appintents --metadata-file-list /Users/runner/work/port-test/port-test/build/Build/Intermediates.noindex/OsuDroidIOS.build/Release-iphoneos/OsuDroidIOS.build/OsuDroidIOS.DependencyMetadataFileList --archive-ssu-assets
-2026-12-09 02:22:19.548 appintentsnltrainingprocessor[7133:23684] Parsing options for appintentsnltrainingprocessor
-2026-12-09 02:22:19.592 appintentsnltrainingprocessor[7133:23684] No AppShortcuts found - Skipping.
+2026-12-09 02:42:02.109 appintentsnltrainingprocessor[6369:22843] Parsing options for appintentsnltrainingprocessor
+2026-12-09 02:42:02.113 appintentsnltrainingprocessor[6369:22843] No AppShortcuts found - Skipping.
 
 RegisterExecutionPolicyException /Users/runner/work/port-test/port-test/build/Build/Products/Release-iphoneos/OsuDroidIOS.app (in target 'OsuDroidIOS' from project 'OsuDroidIOS')
     cd /Users/runner/work/port-test/port-test
@@ -477,4 +477,4 @@ note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEV
 ** BUILD SUCCEEDED **
 
 == package
--rw-r--r--  1 runner  staff  4959205 Dec  9 02:22 osudroid-unsigned.ipa
+-rw-r--r--  1 runner  staff  4959043 Dec  9 02:42 osudroid-unsigned.ipa
